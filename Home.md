@@ -1,5 +1,15 @@
 # やること・検討事項
 
+## 雑多なTodo
+
+* TRACE_PRINTFの改善
+* Rubyコードにrequire 'numo/narray'が必要なのを修正
+* float, int32などの型に対応
+* メモリリークのチェック
+* -Wallをつけて警告をなくす
+* READMEのMatrix libraryの項目をアップデート
+* READMEその他修正
+
 ## 行列ライブラリ
 
 Python APIでは`cv::Mat`の代わりにnumpyの`ndarray`が使われている。例えば`imread`の戻り値は、C++では`cv::Mat`だが、Pythonでは`ndarray`になっている。
