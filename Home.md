@@ -41,13 +41,43 @@ CV2::putText(img, "Hello OpenCV Ruby", [100, 200], CV2::FONT_HERSHEY_PLAIN, 2, [
 CV2::imwrite("out.jpg", img)
 ```
 
-2行目の`$:unshift(__dir__)`はRubyのライブラリパスの設定で、そのrubyファイルがあるディレクトリをパスに加えている（`cv2.so`がそのディレクトリにあるはず）。
+2行目の`$:.unshift(__dir__)`はRubyのライブラリパスの設定で、そのrubyファイルがあるディレクトリをパスに加えている（`cv2.so`がそのディレクトリにあるはず）。
 
 実行すると`out.jpg`が生成され、横600縦400ピクセルで黒背景に水色で"Hello OpenCV Ruby"と書かれているはず。
 
 ## バインディング規則
 
+Python版とだいたい同じ。
 
+```c++
+// C++
+cv::Mat img = cv::imread("input.jpg", cv::IMREAD_COLOR);
+```
+
+```python
+# Python
+img = cv2.imead("input.jpg", cv2.IMREAD_COLOR)
+```
+
+```ruby
+# Ruby
+img = CV2::imread("input.jpg", CV2::IMREAD_COLOR)
+```
+
+* クラス名、メソッド名はC++, Pythonと同じ。
+* C++でオプショナルになっている引数はRubyでも省略可能。
+* オプショナルの引数はキーワード引数も使用可能。キーワードはC++の仮引数と同じ。
+* 必須引数はキーワードにはできない。
+* トップのモジュールは`CV2`、それ以外は1文字目を大文字にしたもの。
+  * 例えばC++の`cv.xphoto.oilPainting()`はRubyでは`CV2::Xphoto::oilPainting()`。
+* `cv::Mat`はNumo::NArrayになる。Python版においてnumpy.ndarrayが使われているのと同様。
+* `cv::Size`, `cv::Point`, `cv::Rect`などは`Array`になる。 
+  * 例えば`cv::Size`は数値2つを持つ`Array`、`cv::Rect`は数値4つを持つ`Array`。
+* 引数が出力に使われる場合（引数が非const参照など）、結果は戻り値として返る。
+
+OpenCVのAPIは[公式サイト](http://d.hatena.ne.jp/keyword/API) を参照。Ruby版はPython版とほぼ同じ。例えば以下の`cv::clipLine()`は、C++では3つの引数`imgSize`, `pt1`, `pt2`を受け取り`bool`を返すが、`pt1`, `pt2`は非const参照で出力にも使われる。そのためPython/Rubyでは戻り値が3つになる。
+
+![api-sample1](https://user-images.githubusercontent.com/12276122/227715848-446d9ba4-25e2-4bd3-b785-9a9e626f8900.png)
 
 # やること・検討事項
 
