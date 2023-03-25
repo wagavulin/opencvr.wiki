@@ -64,16 +64,19 @@ img = cv2.imead("input.jpg", cv2.IMREAD_COLOR)
 img = CV2::imread("input.jpg", CV2::IMREAD_COLOR)
 ```
 
-* クラス名、メソッド名はC++, Pythonと同じ。
-* C++でオプショナルになっている引数はRubyでも省略可能。
-* オプショナルの引数はキーワード引数も使用可能。キーワードはC++の仮引数と同じ。
-* 必須引数はキーワードにはできない。
-* トップのモジュールは`CV2`、それ以外は1文字目を大文字にしたもの。
-  * 例えばC++の`cv.xphoto.oilPainting()`はRubyでは`CV2::Xphoto::oilPainting()`。
-* `cv::Mat`はNumo::NArrayになる。Python版においてnumpy.ndarrayが使われているのと同様。
-* `cv::Size`, `cv::Point`, `cv::Rect`などは`Array`になる。 
-  * 例えば`cv::Size`は数値2つを持つ`Array`、`cv::Rect`は数値4つを持つ`Array`。
-* 引数が出力に使われる場合（引数が非const参照など）、結果は戻り値として返る。
+* クラス・メソッド・モジュール名
+  * クラス・メソッド名はC++, Pythonと同じ。
+  * トップのモジュールは`CV2`、それ以外は1文字目を大文字にしたもの。
+    * 例えばC++の`cv.xphoto.oilPainting()`はRubyでは`CV2::Xphoto::oilPainting()`。
+* 引数・戻り値
+  * C++でオプショナルになっている引数はRubyでも省略可能。
+  * オプショナルの引数はキーワード引数も使用可能。キーワードはC++の仮引数と同じ。
+  * 必須引数はキーワードにはできない。
+  * 引数が出力に使われる場合（引数が非const参照など）、結果は戻り値として返る。
+* 特別対応のクラス
+  * `cv::Mat`はNumo::NArrayになる。Python版においてnumpy.ndarrayが使われているのと同様。
+  * `cv::Size`, `cv::Point`, `cv::Rect`などは`Array`になる。 
+    * 例えば`cv::Size`は数値2つを持つ`Array`、`cv::Rect`は数値4つを持つ`Array`。
 
 OpenCVのAPIは[公式サイト](http://d.hatena.ne.jp/keyword/API) を参照。Ruby版はPython版とほぼ同じ。例えば以下の`cv::clipLine()`は、C++では3つの引数`imgSize`, `pt1`, `pt2`を受け取り`bool`を返すが、`pt1`, `pt2`は非const参照で出力にも使われる。そのためPython/Rubyでは戻り値が3つになる。
 
@@ -94,6 +97,14 @@ OpenCVのAPIは[公式サイト](http://d.hatena.ne.jp/keyword/API) を参照。
 ### 引数・戻り値型
 
 引数・戻り値の型によっても対応していないものがあるため、現状では対応可能なものを`gen2rb.py`内で明示的にリストアップしている。対応している引数型は`supported_argtypes`、戻り値型`is_supported_rettype()`関数にある。
+
+### その他
+
+上記以外にもいくつかの理由でサポートされない機能がある。すべてを列挙はできないが、以下のものは未サポート。
+
+* 関数オブジェクト（ファンクタ）
+* 一部オーバーロードメソッド
+* 必須引数が10個以上あるメソッド
 
 ### 対応状況
 
