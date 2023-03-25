@@ -79,28 +79,35 @@ OpenCVのAPIは[公式サイト](http://d.hatena.ne.jp/keyword/API) を参照。
 
 ![api-sample1](https://user-images.githubusercontent.com/12276122/227715848-446d9ba4-25e2-4bd3-b785-9a9e626f8900.png)
 
-# やること・検討事項
+## 対応機能
 
-## 雑多なTodo
+バインディング可能なクラス、メソッドはC++のヘッダファイルに`CV_WRAP`、`CV_EXPORTS_W`などのキーワードで指定されており、それを使っている（Python版と同様）。
 
-* TRACE_PRINTFの改善
-* Rubyコードにrequire 'numo/narray'が必要なのを修正
-* float, int32などの型に対応
-* メモリリークのチェック
-* -Wallをつけて警告をなくす
-* READMEのMatrix libraryの項目をアップデート
-* READMEその他修正
+### 使用するヘッダ
 
-## 行列ライブラリ
+`/usr/include/opencv4`以下には多くのヘッダがあるが、ビルドオプションによって有効になっていない機能もあるため、すべてを使えるわけではない。C++では`/usr/include/opencv4/opencv2/opencv.hpp`をインクルードすると、その環境でサポートされているヘッダが読み込まれるようになっている。`gen-headers-txt.rb`はこれを利用し、`#include <opencv2/opencv.hpp>`とだけ書かれたC++ファイルを`-M`オプションをつけて`g++`を実行し（`-M`はそのファイルからインクルードされたファイルを表示し、コンパイルはしない）、その結果を整形している。
 
-Python APIでは`cv::Mat`の代わりにnumpyの`ndarray`が使われている。例えば`imread`の戻り値は、C++では`cv::Mat`だが、Pythonでは`ndarray`になっている。
+### 未対応ヘッダ
 
-`cv::Mat`は内部で`new`を使ってメモリを確保するが、メモリ確保の関数をセットすることも可能。Python APIはこれを利用してカスタムアロケータを使っている。このカスタムアロケータは`PyArray_SimpleNew`で`ndarray`インスタンスを確保し、それを`cv::Mat`インスタンスにセットしている。
+一部ヘッダは正しくバインディングコードを生成できずビルドエラーになるため除外している。除外するファイルは`dev-tools/gen-headers-txt.rb`内の`$unsupported_headers`に記載されている。
 
-同様のことがnumo-narrayで可能か、あるいはそもそもやる意味があるか。
+### 引数・戻り値型
 
-## ビルドとheaders.txt
+引数・戻り値の型によっても対応していないものがあるため、現状では対応可能なものを`gen2rb.py`内で明示的にリストアップしている。対応している引数型は`supported_argtypes`、戻り値型`is_supported_rettype()`関数にある。
 
-Python APIはC++ヘッダをパースして関数名・引数などの情報を取得している。パースするヘッダの一覧は`headers.txt`というファイルにあり、これはcmake実行時に生成される。`headers.txt`のヘッダはサポートされているモジュール（ビルドオプションによって変わる）によって異なり、また、いくつかのパース不要なヘッダが除外されている。そのため、インストールされるヘッダのリストとは一致しない。
+### 対応状況
 
+メソッドが対応しているかどうかは`gen2rb.py`実行時に出力される`autogen/support-status.csv`にある。カラムの意味は以下。
 
+* サポートしているか (Ture or Fals)
+* メソッド名
+* 引数の型
+* サポートされていない場合の理由
+* 宣言されているヘッダファイル名
+
+```
+True,cv::watershed,"Mat,Mat",,imgproc.hpp
+False,cv::wrapperEMD,"Mat,Mat,int,Mat,Ptr<float>,Mat",input argument type is not supported: lowerBound Ptr<float>,imgproc.hpp
+```
+
+なお、ここでの判定はあくまで引数・戻り値の型が対応可能でバインディングコードを生成していることを意味しているだけで、実際にどうさせて確認しているわけではない。
