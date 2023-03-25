@@ -7,6 +7,7 @@
 * OpenCV: `sudo apt install libopencv-dev`
 * Python: 3系
 * Ruby: rbenvでインストールしたもの。`rbenv install 3.1.3`
+* Numo::NArray: `gem install numo-narray`
 * C++コンパイラ: g++ clang++など
 * Make: `sudo apt install make`
 
