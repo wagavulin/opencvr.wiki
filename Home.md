@@ -6,13 +6,17 @@
 
 * OpenCV
   * Ubuntu: `sudo apt install libopencv-dev`
-  * Mac: `brew install opencv`。これを書いている時点では4.X。
+  * Mac: `brew install opencv`。これを書いている時点では4.7.0_2
 * Python: 3.9以上
-  * バインディングコードの生成ツールがPythonのため必要。
-* Ruby: rbenvでインストールしたもの。`rbenv install 3.1.3`
+  * バインディングコードの生成ツールがPythonのため必要
+* Ruby: 3系。`rbenv install 3.1.3`
 * Numo::NArray: `gem install numo-narray`
 * C++コンパイラ: g++ clang++など
-* Make: `sudo apt install make`または`brew install make`
+* Make: `sudo apt install make`
+
+## gem
+
+まだgemになっていないので以下手順でビルドする。
 
 ## ビルド
 
@@ -43,7 +47,7 @@ $ ./test/bind-test1.rb
 
 ## パス設定
 
-2行目の`$:.unshift(__dir__)`はRubyのライブラリパスの設定で、そのrubyファイルがあるディレクトリをパスに加えている（`cv2.so`がそのディレクトリにあるはず）。
+`numo/narray`と`cv2`をrequireする。`numo/narray`は上記のようにgemでインストールしてあればパス設定は必要ないはず。`cv2`はパスを指定する必要がある。例えば実行するrubyファイルが`cv2.so`と同じディレクトリにあるなら`$:.unshift(__dir__)`とする。
 
 ## バインディング規則
 
