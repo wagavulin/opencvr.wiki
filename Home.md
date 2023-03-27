@@ -1,25 +1,37 @@
-# 使い方
+# ビルドと動作確認
 
 ## 対応環境
 
-今のところ開発・テストはUbuntu-22.04のみ。
+今のところ開発・テストはUbuntu-22.04とMac。
 
-* OpenCV: `sudo apt install libopencv-dev`
-* Python: 3系
+* OpenCV
+  * Ubuntu: `sudo apt install libopencv-dev`
+  * Mac: `brew install opencv`。これを書いている時点では4.X。
+* Python: 3.9以上
+  * バインディングコードの生成ツールがPythonのため必要。
 * Ruby: rbenvでインストールしたもの。`rbenv install 3.1.3`
 * Numo::NArray: `gem install numo-narray`
 * C++コンパイラ: g++ clang++など
-* Make: `sudo apt install make`
+* Make: `sudo apt install make`または`brew install make`
 
 ## ビルド
 
 ```
 $ make -C dummycv  # dummycv/libdummycv.soを生成
+$ mv dummycv/libdummycv.so .  # <- このコマンドはMacのみ必要。Ubuntuでは不要。
 $ ./dev-tools/gen-headers-txt.rb > headers.txt
 $ ./gen2rb.py      # autogen/以下にファイルを生成
 $ ruby extconf.rb  # Makefileを生成
 $ make             # cv2.soを生成
 ```
+
+## サンプル実行
+
+```
+$ ./samples/tiny.rb
+```
+
+実行すると`out.jpg`が生成され、横600縦400ピクセルで黒背景に水色で"Hello OpenCV Ruby"と書かれているはず。
 
 ## テスト
 
@@ -27,24 +39,11 @@ $ make             # cv2.soを生成
 $ ./test/bind-test1.rb
 ```
 
-## サンプル実行
+# 使い方
 
-以下のファイルをopencvrディレクトリ直下に置く。
-
-```ruby
-#/usr/bin/env ruby
-$:.unshift(__dir__)
-require 'numo/narray'
-require 'cv2'
-
-img = Numo::UInt8.zeros(400, 600, 3)
-CV2::putText(img, "Hello OpenCV Ruby", [100, 200], CV2::FONT_HERSHEY_PLAIN, 2, [255,255,0], 1, CV2::LINE_AA)
-CV2::imwrite("out.jpg", img)
-```
+## パス設定
 
 2行目の`$:.unshift(__dir__)`はRubyのライブラリパスの設定で、そのrubyファイルがあるディレクトリをパスに加えている（`cv2.so`がそのディレクトリにあるはず）。
-
-実行すると`out.jpg`が生成され、横600縦400ピクセルで黒背景に水色で"Hello OpenCV Ruby"と書かれているはず。
 
 ## バインディング規則
 
@@ -111,7 +110,7 @@ OpenCVのAPIは[公式サイト](http://d.hatena.ne.jp/keyword/API) を参照。
 
 メソッドが対応しているかどうかは`gen2rb.py`実行時に出力される`autogen/support-status.csv`にある。カラムの意味は以下。
 
-* サポートしているか (Ture or Fals)
+* サポートしているか (True or False)
 * メソッド名
 * 引数の型
 * サポートされていない場合の理由
