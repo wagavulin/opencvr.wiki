@@ -4,9 +4,10 @@
 
 今のところ開発・テストはUbuntu-22.04とMac。
 
-* OpenCV
+* OpenCV: 以下3つのうちいずれかの方法でインストール
   * Ubuntu: `sudo apt install libopencv-dev`
   * Mac: `brew install opencv`。これを書いている時点では4.7.0_2
+  * ソースコードからビルドしたもの: CMakeオプション`-DOPENCV_GENERATE_PKGCONFIG=YES`を指定したもの
 * Python: 3.9以上
   * バインディングコードの生成ツールがPythonのため必要
 * Ruby: 3系。`rbenv install 3.1.3`
@@ -20,6 +21,8 @@
 
 ## ビルド
 
+OpenCVをaptまたはhomebrewで入れた場合は以下。
+
 ```
 $ make -C dummycv  # dummycv/libdummycv.soを生成
 $ mv dummycv/libdummycv.so .  # <- このコマンドはMacのみ必要。Ubuntuでは不要。
@@ -28,6 +31,8 @@ $ ./gen2rb.py      # autogen/以下にファイルを生成
 $ ruby extconf.rb  # Makefileを生成
 $ make             # cv2.soを生成
 ```
+
+ローカルビルドしたものを使う場合は環境変数`PKG_CONFIG_PATH`を設定した上で上記コマンドを実行する。例えば`/path/to/opencv4`以下にインストールした（つまり`-DCMAKE_INSTALL_PREFIX=/path/to/opencv4`を指定した）のであれば `export PKG_CONFIG_PATH=/path/to/opencv4/lib/pkgconfig`を実行する。
 
 ## サンプル実行
 
