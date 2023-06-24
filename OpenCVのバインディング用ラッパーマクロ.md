@@ -146,13 +146,94 @@ CV_EXPORTS_W ::cv::Ns1::C1 test5(::cv::Ns1::C1 a);
 
 自動生成コードを書くときは、ドット繋ぎか`_`繋ぎか、`cv`があるかどうかなどに注意して書く必要があります。
 
+## 列挙型
+
+C++の列挙型には以下のような種類があります。
+
+* scoped enumかunscoped enumか
+* 名前があるか（ただしscoped enumは無名にはできない）
+* クラスに属するか
+
+これらを踏まえてまずはクラスに属さない列挙型を見てみます。
+
+```cpp
+namespace cv {
+namespace Ns1 {
+enum MyEnum1 { AAA, BBB };
+enum class MyEnum2 { CCC=10, DDD=20 };
+enum { EEE, FFF };
+CV_EXPORTS_W MyEnum1 test6(MyEnum1 a);
+}}
+```
+
+```
+['enum cv.Ns1.MyEnum1',                         # [0]: 列挙型名
+ '',                                            # [1]: 未使用
+ [],                                            # [2]: 未使用
+ [                                              # [3]: 列挙子の情報
+  ['const cv.Ns1.AAA', '0', [], [], None, ''],  # [3][n][m]: 順に列挙子名、列挙値。残りは未使用
+  ['const cv.Ns1.BBB', '1', [], [], None, '']
+ ],
+ None,                                          # [4]: 未使用
+ ''],                                           # [5]: 未使用
+['enum class cv.Ns1.MyEnum2',
+ '',
+ [],
+ [
+  ['const cv.Ns1.MyEnum2.CCC', '10', [], [], None, ''],
+  ['const cv.Ns1.MyEnum2.DDD', '20', [], [], None, '']
+ ],
+ None,
+ ''],
+['enum cv.Ns1.<unnamed>',
+ '',
+ [],
+ [
+  ['const cv.Ns1.EEE', '0', [], [], None, ''],
+  ['const cv.Ns1.FFF', '1', [], [], None, '']
+ ],
+ None,
+ ''],
+```
+
+クラス内で定義された場合は以下のようになります。名前の途中にクラス名が入ること以外、上と同様です。
+
+```cpp
+namespace cv {
+namespace Ns1 {
+class CV_EXPORTS_W C2 {
+public:
+    enum class MyEnum3 { GGG, HHH };
+};
+}}
+```
+
+```
+['enum class cv.Ns1.C2.MyEnum3',
+  '',
+  [],
+  [['const cv.Ns1.C2.MyEnum3.GGG', '0', [], [], None, ''],
+   ['const cv.Ns1.C2.MyEnum3.HHH', '1', [], [], None, '']],
+  None,
+  '']
+```
+
+以下まとめと補足。
+
+* 列挙型名は`enum 名前`で、`cv`を含むドット繋ぎ
+* 列挙子名は`const 名前`で、`cv`を含むドット繋ぎ
+* scoped enumの列挙子名は`名前空間.クラス名.列挙子名`になる
+* 無名の場合は`<unnamed>`になる
+* クラス内で定義された場合は名前の途中にクラス名が入る
+* `CV_EXPORTS_W`を付けなくても対象になる
+* Doxygenコメントは出力されない
+* underlying typeの指定には対応しておらず、指定されているとエラーになる（OpenCVでは指定されていることはないはず）
+
 ## Todo
 
 以下について書く
 
-* クラス
-* enum
-* 仮想関数
 * static関数
-* `Ptr<Xxx>`
+* クラス
+* 仮想関数
 * `CV_WRAP_AS`
