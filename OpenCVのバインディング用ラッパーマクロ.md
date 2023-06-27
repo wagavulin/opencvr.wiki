@@ -2,7 +2,7 @@ OpenCVのヘッダには各種言語バインディング用のマクロが使�
 
 ## 基本
 
-`hdr_paser.py`には`CppHeaderParser`クラスが定義されており、その`parse()`メソッドでヘッダを解析します。
+`hdr_paser.py`には`CppHeaderParser`クラスが定義されており、その`parse()`メソッドでヘッダを解析します。結果はリストがネストしたツリー構造になります。ヘッダの各要素に対してどのような情報が出力されるかを見ていきます。
 
 ## メソッド
 
@@ -368,9 +368,9 @@ public:
 
 上記の通り、仮想関数は`/V`が、純粋仮想関数には`/V`と`/PV`が付きます。一方オーバーライドした関数には何も付かず、そこだけを見てもオーバーライドしたものかを判別することはできません。また、あるクラスがインスタンス化できるかとうかも簡単には分かりません（そのクラスの情報を見ただけでは未実装の純粋仮想関数がないかを判定できないため）。
 
-## 関数名の変更（CV_WRAP_AS）
+## 関数名の変更（CV_EXPOTS_AS, CV_WRAP_AS）
 
-いくつかの関数は`CV_WRAP`ではなく`CV_WRAP_AS(synonym)`が指定されています。これは関数のバインディング先を別の名前にすることを意味します。この情報は関数追加情報のところ`=synonym`という形式で付きます。
+いくつかの関数は`CV_EXPORTS_W`/`CV_WRAP`ではなく`CV_EXPORTS_AS(synonym)`/`CV_WRAP_AS(synonym)`が指定されています。これは関数のバインディング先を別の名前にすることを意味します。この情報は関数追加情報のところ`=synonym`という形式で付きます。
 
 ```cpp
 namespace cv { namespace Ns1 {
@@ -406,14 +406,61 @@ CV_WRAP_AS(detectMultiScale2) void detectMultiScale(InputArray image, // 1
 
 この2つの`detectMultiScale()`の違いは、2つ目の方に第3引数として`numDetections`が追加されていることだけです。この`numDetections`には`CV_OUT`が付いているのでPython/Rubyでは引数には含まれず戻り値になります。するとこの2つの関数の引数が全く同じなり、区別できなくなります。そこで2つ目の方は`CV_WRAP_AS`によって`detectMultiScale2()`という名前でバインドすることになります。
 
-## Todo
+## その他のラッパーマクロ
 
-以下について書く
+`CV_EXPORTS_W`, `CV_OUT`のようなラッパーマクロは`core/cvdef.h`に定義されていますが、上で説明したもの意外のマクロもあります。以下定義部分をそのまま引用します。
 
-* `CV_WRAP_MAPPABLE`
-* `CV_WRAP_PHANTOM`
-* `CV_WRAP_DEFAULT`
-* `CV_EXPORTS`
-* `CV_EXPORTS_W_SIMPLE`
-* `CV_EXPORTS_AS`
-* `CV_EXPORTS_W_MAP`
+```cpp
+/* special informative macros for wrapper generators */
+#define CV_EXPORTS_W CV_EXPORTS
+#define CV_EXPORTS_W_SIMPLE CV_EXPORTS
+#define CV_EXPORTS_AS(synonym) CV_EXPORTS
+#define CV_EXPORTS_W_MAP CV_EXPORTS
+#define CV_IN_OUT
+#define CV_OUT
+#define CV_PROP
+#define CV_PROP_RW
+#define CV_WRAP
+#define CV_WRAP_AS(synonym)
+#define CV_WRAP_MAPPABLE(mappable)
+#define CV_WRAP_PHANTOM(phantom_header)
+#define CV_WRAP_DEFAULT(val)
+```
+
+### CV_EXPORTS
+
+`CV_EXPORTS`は言語バインディング用のラッパーではなく主にWindowsのDLLにおけるシンボルの公開に関する設定です。あるDLLに含まれるクラス・関数が外部から呼び出すためには関数・クラスの宣言の前に`__declspec(dllexport)`という宣言が必要です。通常この宣言は直接書くのではなく何らかのマクロでラップします。OpenCVではこの目的のために`CV_EXPORTS`が使われています。
+
+`CV_EXPORTS_W`はこれまで示したとおり、言語バインディングの対象にするかどうかを決めます。`hdr_parser.py`は両者を区別していて、`CV_EXPORTS`の場合は対象から外します。一方C++コンパイラにとっては両者は同じものです。上記のとおり、`CV_EXPORTS_W`は単に`CV_EXPORTS`になるように定義されているためです
+
+まとめると以下のようになります。
+
+* `CV_EXPORTS_W`: DLLから公開し、かつ言語バインディングを提供する
+* `CV_EXPORTS`: DLLから公開するが言語バインディングは提供しない
+* 何も付けない: DLLから非公開かつ言語バインディングもしない
+
+DLLから公開しないが言語バインディングは提供するという設定はできません。DLLから非公開だとそもそもバインディングを提供できないからです。
+
+### CV_EXPORTS_W_SIMPLE
+
+クラス・構造体の宣言に対して`CV_EXPORTS_W`の代わりに使われているところがあります。クラス追加情報に`/Simple`が付きますが、目的は不明です。
+
+```cpp
+class CV_EXPORTS_W_SIMPLE C8 {};
+```
+
+```
+['class C8', '', ['/Simple'], [], None, '']
+```
+
+### CV_EXPORTS_W_MAP
+
+いくつかのクラス・構造体で使われていますが（調べた範囲では3つ）詳細は不明です。"CV_EXPORTS_W_MAP to export to python native dictionnaries"というコメントがあったのでクラスではなくディクショナリにするのかもしれません。
+
+### CV_WRAP_MAPPABLE, CV_WRAP_PHANTOM, CV_WRAP_DEFAULT
+
+これも詳細不明です。Ubuntu-22.04パッケージのOpenCV-4.5.4と手元でビルドしたOpenCV-4.7.0を調べてみましたが使われている箇所はありませんでした。
+
+----
+
+`hdr_parser.py`の出力に関して調べたことは以上になりますが、スクリプトの中身を見たわけではないので足りないところがあるかもしれません。今後分かったら追記します。
