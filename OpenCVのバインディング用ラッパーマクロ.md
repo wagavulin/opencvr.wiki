@@ -144,7 +144,12 @@ CV_EXPORTS_W ::cv::Ns1::C1 test5(::cv::Ns1::C1 a);
 * 戻り値型2
   * 宣言されたとおりになる
 
-自動生成コードを書くときは、ドット繋ぎか`_`繋ぎか、`cv`があるかどうかなどに注意して書く必要があります。
+バインディングコードを自動生成するときの注意点をいくつか挙げておきます。
+
+* ドット繋ぎ/`_`繋ぎ、`cv`があるかなど、書式が異なるところがあるためその点を意識しておかないとうまく動きません。
+  * 上の例には出てきませんが、`std`名前空間も同様に省略されます。
+* test3のように型名が修飾されていない場合、引数・戻り値型を見るだけでは正確な型が分かりません。例えば`cv::Ns2::C1`クラスがあったとき、どちらの`C1`クラスなのかを判別する必要があります。実際、`Params`という名前のクラスはあちこちにあるので名前空間を意識しないと正しくバインドできません。
+  * 同様の問題は列挙型にもあり、`Types`、 `Flags`、`MODE`などの名前は複数現れるので注意が必要です。
 
 ## 列挙型
 
@@ -229,11 +234,186 @@ public:
 * Doxygenコメントは出力されない
 * underlying typeの指定には対応しておらず、指定されているとエラーになる（OpenCVでは指定されていることはないはず）
 
+## クラス
+
+### 基本
+
+まずはコンストラクタ・デストラクタと公開メンバ変数を持つクラスです。
+
+```cpp
+namespace cv {
+namespace Ns1 {
+/** Comment-for-C3 */
+class CV_EXPORTS_W C3 {
+public:
+    CV_WRAP C3();
+    CV_WRAP ~C3();
+    CV_PROP int m_a;
+    CV_PROP_RW int m_b;
+};
+```
+
+```
+ [
+  'class cv.Ns1.C3',           # [0]: クラス名
+  '',                          # [1]: クラス追加情報
+  [],                          # [2]: 多分未使用
+  [                            # [3]: 公開メンバ変数
+   ['int', 'm_a', '', []],     # [3][n][x]: 左から順に型名、変数名、未使用、追加情報
+   ['int', 'm_b', '', ['/RW']]
+  ],
+  None,                        # [4]: 多分未使用
+  'Comment-for-C3'             # [5]: Doxygenコメント
+ ],
+ ['cv.Ns1.C3.C3', '', [], [], None, '']  # コンストラクタ
+ ```
+
+ほぼ見ての通りなので解説することはあまりないですが、
+
+* クラス名は`class 名前`となり、`cv`付きのドット繋ぎ。
+* クラスに属する関数は`CV_EXPORTS_W`ではなく`CV_WRAP`を使います。
+* クラス宣言のDoxygenコメントは抽出されます。
+* デストラクタは抽出されません。
+* コンストラクタがない場合もあります。例えば`cv::Stitcher`クラスのコンストラクタは隠蔽されており、代わりにスタティック関数`create`()`でインスタンスを生成します。
+* 公開メンバ変数は`CV_PROP`または`CV_PROP_RW`を使います。`CV_PROP_RW`のときは追加情報のところに`/RW`が付きます。
+
+### メンバ関数
+
+メンバ関数については特に難しいことはありません。以下2つの関数を上記`C3`クラスに追加してみます。
+
+```cpp
+namespace cv {
+namespace Ns1 {
+/** Comment-for-C3 */
+class CV_EXPORTS_W C3 {
+public:
+    CV_WRAP C3();
+    CV_WRAP ~C3();
+    CV_WRAP void method1();        # 追加: メンバ関数
+    CV_WRAP static void method2(); # 追加: staticメンバ関数
+    CV_PROP int m_a;
+    CV_PROP_RW int m_b;
+};
+}}
+```
+
+```
+ ['cv.Ns1.C3.method1', 'void', [], [], 'void', ''],
+ ['cv.Ns1.C3.method2', 'void', ['/S'], [], 'void', '']
+```
+
+staticメンバ関数には`/S`が付きます。非staticの方は特に追加情報はありません。
+
+### 継承
+
+次は継承です。以下のように`C4`, `C5`, `C6`クラスを定義してみます。public, private, protected継承それぞれ試しており、また`C6`は多重継承しています。なおコードをすべて書くと長くなるので、上で示した`cv::Ns1::C2`、`cv::ns1::C3`クラスの宣言は省略します。
+
+```cpp
+namespace cv { namespace Ns1 {
+class CV_EXPORTS_W C4 : public C3 {};
+class CV_EXPORTS_W C5 : private C3 {};
+class CV_EXPORTS_W C6 : public C2, protected C3 {};
+}}
+```
+
+```
+['class cv.Ns1.C4', ': cv::Ns1::C3', [], [], None, ''],                   # public継承
+['class cv.Ns1.C5', ': cv::Ns1::private, cv::Ns1::C3', [], [], None, ''], # private継承
+['class cv.Ns1.C6',
+ ': cv::Ns1::C2, cv::Ns1::protected, cv::Ns1::C3',                        # publicとprotectedの多重継承
+ [], [], None, '']
+```
+
+* 継承に関する情報はクラス追加情報のところに現れます。
+* public継承の場合は`: 親クラス`で、`cv`付きの`::`繋ぎです。
+  * クラス名はドット繋ぎなのに親クラスは`::`繋ぎなので注意が必要です。
+* private, protected継承の場合はなぜか`cv::Ns1::protected`などが付き、親クラス名とはカンマで区切られます。
+* 多重継承の場合はカンマで区切られます。
+
+publicかつ単一継承のときは問題ないですが、そこから外れるとかなり見にくくなっています。正直private・protected・多重継承についてはあまり考慮されていないと思います。OpenCVで使われているかは分かりませんが。
+
+### 仮想関数
+
+継承ができたら今度は仮想関数です。通常の仮想関数の他に純粋仮想関数と仮想でない関数のオーバーライドも試してみます。
+
+```cpp
+namespace cv { namespace Ns1 {
+class CV_EXPORTS_W P1 {
+public:
+    CV_WRAP         void method1();     # 非仮想関数
+    CV_WRAP virtual void method2();     # 仮想関数
+    CV_WRAP virtual void method3() = 0; # 純粋仮想関数
+};
+class CV_EXPORTS_W C7 : public P1 {
+public:
+    CV_WRAP void method1();
+    CV_WRAP void method2() override;
+    CV_WRAP void method3() override;
+};
+}}
+```
+
+結果
+
+```
+ ['class cv.Ns1.P1', '', [], [], None, ''],
+ ['cv.Ns1.P1.method1', 'void', [], [], 'void', ''],
+ ['cv.Ns1.P1.method2', 'void', ['/V'], [], 'void', ''],
+ ['cv.Ns1.P1.method3', 'void', ['/V', '/PV'], [], 'void', ''],
+ ['class cv.Ns1.C7', ': cv::Ns1::P1', [], [], None, ''],
+ ['cv.Ns1.C7.method1', 'void', [], [], 'void', ''],
+ ['cv.Ns1.C7.method2', 'void', [], [], 'void', ''],
+ ['cv.Ns1.C7.method3', 'void', [], [], 'void', '']
+```
+
+上記の通り、仮想関数は`/V`が、純粋仮想関数には`/V`と`/PV`が付きます。一方オーバーライドした関数には何も付かず、そこだけを見てもオーバーライドしたものかを判別することはできません。また、あるクラスがインスタンス化できるかとうかも簡単には分かりません（そのクラスの情報を見ただけでは未実装の純粋仮想関数がないかを判定できないため）。
+
+## 関数名の変更（CV_WRAP_AS）
+
+いくつかの関数は`CV_WRAP`ではなく`CV_WRAP_AS(synonym)`が指定されています。これは関数のバインディング先を別の名前にすることを意味します。この情報は関数追加情報のところ`=synonym`という形式で付きます。
+
+```cpp
+namespace cv { namespace Ns1 {
+CV_WRAP_AS(test7_renamed) void test7();
+}}
+```
+
+結果
+
+```
+['cv.Ns1.test7', 'void', ['=test7_renamed'], [], 'void', '']
+```
+
+関数名を変換する理由は見たところ2つあります。1つ目は演算子をオーバーロードしている場合です。例えば`cv::FileNode`クラスは`operator[](const String& nodename)`が定義されており、`node["aaa"]`のようにすることができます。この関数には`CV_WRAP_AS(getNode)`が付いているのでPython/Rubyでは`node.getNode("aaa")`となります。Python/Rubyは演算子のオーバーロードができるので演算子を定義した方が良い気もしますが。
+
+もう一つの理由はバインディング後に引数が同じになってしまう場合です。例えば`cv::CascadeClassifier`クラスには`detectMultiScale()`関数がオーバーロードによって3つ定義されていますが、そのうちの2つを見てみます。
+
+```cpp
+CV_WRAP void detectMultiScale(InputArray image,                       // 1
+                              CV_OUT std::vector<Rect>& objects,      // 2
+                              double scaleFactor = 1.1,               // 3
+                              int minNeighbors = 3, int flags = 0,    // 4, 5
+                              Size minSize = Size(),                  // 6
+                              Size maxSize = Size());                 // 7
+CV_WRAP_AS(detectMultiScale2) void detectMultiScale(InputArray image, // 1
+                              CV_OUT std::vector<Rect>& objects,      // 2
+                              CV_OUT std::vector<int>& numDetections, // 3
+                              double scaleFactor=1.1,                 // 4
+                              int minNeighbors=3, int flags=0,        // 5, 6
+                              Size minSize=Size(),                    // 7
+                              Size maxSize=Size());                   // 8
+```
+
+この2つの`detectMultiScale()`の違いは、2つ目の方に第3引数として`numDetections`が追加されていることだけです。この`numDetections`には`CV_OUT`が付いているのでPython/Rubyでは引数には含まれず戻り値になります。するとこの2つの関数の引数が全く同じなり、区別できなくなります。そこで2つ目の方は`CV_WRAP_AS`によって`detectMultiScale2()`という名前でバインドすることになります。
+
 ## Todo
 
 以下について書く
 
-* static関数
-* クラス
-* 仮想関数
-* `CV_WRAP_AS`
+* `CV_WRAP_MAPPABLE`
+* `CV_WRAP_PHANTOM`
+* `CV_WRAP_DEFAULT`
+* `CV_EXPORTS`
+* `CV_EXPORTS_W_SIMPLE`
+* `CV_EXPORTS_AS`
+* `CV_EXPORTS_W_MAP`
