@@ -1,4 +1,4 @@
-OpenCVのヘッダには各種言語バインディング用のマクロが使われています。これらのマクロの付いたヘッダを`hdr_parser.py`で読み込むとクラス・enum・関数の情報を抽出することができます。Pythonバインディングはこれを使って自動生成されておりopencvrも同様にしているのですが、出力結果の詳細が分かっていないとバインディングコードの生成スクリプトは書けません。以下使ってみて分かったことのメモです。パーサのコードを読んだわけではないので間違っているかもしれません。
+OpenCVのヘッダには各種言語バインディング用のマクロが使われています。これらのマクロの付いたヘッダを`hdr_parser.py`で読み込むとクラス・enum・関数の情報を抽出することができます。Pythonバインディングはこれを使って自動生成されておりopencvrも同様にしているのですが、出力結果の詳細が分かっていないとバインディングコードの生成スクリプトは書けません。以下使ってみて分かったことのメモです。パーサのコードを読んだわけではないので間違っているかもしれません。使用したバージョンはOpenCV-4.7.0です。
 
 ## 基本
 
@@ -460,6 +460,21 @@ class CV_EXPORTS_W_SIMPLE C8 {};
 ### CV_WRAP_MAPPABLE, CV_WRAP_PHANTOM, CV_WRAP_DEFAULT
 
 これも詳細不明です。Ubuntu-22.04パッケージのOpenCV-4.5.4と手元でビルドしたOpenCV-4.7.0を調べてみましたが使われている箇所はありませんでした。
+
+## 各種情報
+
+* private継承、protected継承: 使用箇所なし
+* 多重継承
+  * `cv.detail.GraphCutSeamFinder`は`cv::detail::GraphCutSeamFinderBase`と`cv::detail::SeamFinder`を継承している。
+  * `cv.Feature2D`はパース結果に継承先が2つ出るが、実際の宣言は以下であり、`Algorithm`だけである。
+```cppp
+#ifdef __EMSCRIPTEN__
+class CV_EXPORTS_W Feature2D : public Algorithm
+#else
+class CV_EXPORTS_W Feature2D : public virtual Algorithm
+#endif
+```
+* virtual継承: 要調査
 
 ----
 
