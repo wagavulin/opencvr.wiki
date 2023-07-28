@@ -1,1336 +1,1660 @@
 ## Support status
 
-Version: `248745f0cdb30c4d95fc87b12b969847fa21a747` (2021/07/05)
+* OpenCV version: 4.7.0
+* opencvr version: 0.4.0 (`3d17bfff7290a58c360ffb3b4527148a2a687562`)
 
-|Suuported|mehod_name|arg_types|reason|
-|:--|:--|:--|:--|
-|False|cv::AKAZE::create|AKAZE_DescriptorType,int,int,float,int,int,KAZE_DiffusivityType|retval type is not supported: Ptr<AKAZE>|
-|False|cv::AgastFeatureDetector::create|int,bool,AgastFeatureDetector_DetectorType|retval type is not supported: Ptr<AgastFeatureDetector>|
-|False|cv::BFMatcher::create|int,bool|retval type is not supported: Ptr<BFMatcher>|
-|False|cv::BRISK::create|int,int,float|retval type is not supported: Ptr<BRISK>|
-|False|cv::BRISK::create|vector_float,vector_int,float,float,vector_int|retval type is not supported: Ptr<BRISK>|
-|False|cv::BRISK::create|int,int,vector_float,vector_int,float,float,vector_int|retval type is not supported: Ptr<BRISK>|
-|False|cv::CamShift|Mat,Rect,TermCriteria|output argument type is not supported: window Rect|
-|False|cv::CamShift|UMat,Rect,TermCriteria|input argument type is not supported: probImage UMat|
-|True|cv::Canny|Mat,Mat,double,double,int,bool||
-|False|cv::Canny|UMat,UMat,double,double,int,bool|input argument type is not supported: image UMat|
-|True|cv::Canny|Mat,Mat,Mat,double,double,bool||
-|False|cv::Canny|UMat,UMat,UMat,double,double,bool|input argument type is not supported: dx UMat|
-|True|cv::CascadeClassifier::convert|String,String||
-|False|cv::DISOpticalFlow::create|int|retval type is not supported: Ptr<DISOpticalFlow>|
-|False|cv::DescriptorMatcher::create|String|retval type is not supported: Ptr<DescriptorMatcher>|
-|False|cv::DescriptorMatcher::create|DescriptorMatcher_MatcherType|retval type is not supported: Ptr<DescriptorMatcher>|
-|False|cv::wrapperEMD|Mat,Mat,int,Mat,Ptr<float>,Mat|input argument type is not supported: lowerBound Ptr<float>|
-|False|cv::wrapperEMD|UMat,UMat,int,UMat,Ptr<float>,UMat|input argument type is not supported: signature1 UMat|
-|False|cv::FarnebackOpticalFlow::create|int,double,bool,int,int,int,double,int|retval type is not supported: Ptr<FarnebackOpticalFlow>|
-|False|cv::FastFeatureDetector::create|int,bool,FastFeatureDetector_DetectorType|retval type is not supported: Ptr<FastFeatureDetector>|
-|False|cv::FlannBasedMatcher::create||retval type is not supported: Ptr<FlannBasedMatcher>|
-|False|cv::GFTTDetector::create|int,double,double,int,bool,double|retval type is not supported: Ptr<GFTTDetector>|
-|False|cv::GFTTDetector::create|int,double,double,int,int,bool,double|retval type is not supported: Ptr<GFTTDetector>|
-|True|cv::GaussianBlur|Mat,Mat,Size,double,double,int||
-|False|cv::GaussianBlur|UMat,UMat,Size,double,double,int|input argument type is not supported: src UMat|
-|False|cv::HOGDescriptor::getDaimlerPeopleDetector||retval type is not supported: std::vector<float>|
-|False|cv::HOGDescriptor::getDefaultPeopleDetector||retval type is not supported: std::vector<float>|
-|True|cv::HoughCircles|Mat,Mat,int,double,double,double,double,int,int||
-|False|cv::HoughCircles|UMat,UMat,int,double,double,double,double,int,int|input argument type is not supported: image UMat|
-|True|cv::HoughLines|Mat,Mat,double,double,int,double,double,double,double||
-|False|cv::HoughLines|UMat,UMat,double,double,int,double,double,double,double|input argument type is not supported: image UMat|
-|True|cv::HoughLinesP|Mat,Mat,double,double,int,double,double||
-|False|cv::HoughLinesP|UMat,UMat,double,double,int,double,double|input argument type is not supported: image UMat|
-|False|cv::HoughLinesPointSet|Mat,Mat,int,int,double,double,double,double,double,double|too many mandatory arguments: 10|
-|False|cv::HoughLinesPointSet|UMat,UMat,int,int,double,double,double,double,double,double|input argument type is not supported: _point UMat|
-|False|cv::HuMoments|Moments,Mat|input argument type is not supported: m Moments|
-|False|cv::HuMoments|Moments,UMat|input argument type is not supported: m Moments|
-|False|cv::KAZE::create|bool,bool,float,int,int,KAZE_DiffusivityType|retval type is not supported: Ptr<KAZE>|
-|False|cv::KeyPoint::convert|vector_KeyPoint,vector_Point2f,vector_int|input argument type is not supported: keypoints vector_KeyPoint|
-|False|cv::KeyPoint::convert|vector_Point2f,vector_KeyPoint,float,float,int,int|input argument type is not supported: points2f vector_Point2f|
-|False|cv::KeyPoint::overlap|KeyPoint,KeyPoint|input argument type is not supported: kp1 KeyPoint|
-|True|cv::LUT|Mat,Mat,Mat||
-|False|cv::LUT|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::Laplacian|Mat,Mat,int,int,double,double,int||
-|False|cv::Laplacian|UMat,UMat,int,int,double,double,int|input argument type is not supported: src UMat|
-|False|cv::MSER::create|int,int,int,double,double,int,double,double,int|retval type is not supported: Ptr<MSER>|
-|True|cv::Mahalanobis|Mat,Mat,Mat||
-|False|cv::Mahalanobis|UMat,UMat,UMat|input argument type is not supported: v1 UMat|
-|False|cv::ORB::create|int,float,int,int,int,int,ORB_ScoreType,int,int|retval type is not supported: Ptr<ORB>|
-|True|cv::PCABackProject|Mat,Mat,Mat,Mat||
-|False|cv::PCABackProject|UMat,UMat,UMat,UMat|input argument type is not supported: data UMat|
-|True|cv::PCACompute|Mat,Mat,Mat,int||
-|False|cv::PCACompute|UMat,UMat,UMat,int|input argument type is not supported: data UMat|
-|True|cv::PCACompute|Mat,Mat,Mat,double||
-|False|cv::PCACompute|UMat,UMat,UMat,double|input argument type is not supported: data UMat|
-|True|cv::PCACompute|Mat,Mat,Mat,Mat,int||
-|False|cv::PCACompute|UMat,UMat,UMat,UMat,int|input argument type is not supported: data UMat|
-|True|cv::PCACompute|Mat,Mat,Mat,Mat,double||
-|False|cv::PCACompute|UMat,UMat,UMat,UMat,double|input argument type is not supported: data UMat|
-|True|cv::PCAProject|Mat,Mat,Mat,Mat||
-|False|cv::PCAProject|UMat,UMat,UMat,UMat|input argument type is not supported: data UMat|
-|True|cv::PSNR|Mat,Mat,double||
-|False|cv::PSNR|UMat,UMat,double|input argument type is not supported: src1 UMat|
-|False|cv::RQDecomp3x3|Mat,Mat,Mat,Mat,Mat,Mat|retval type is not supported: Vec3d|
-|False|cv::RQDecomp3x3|UMat,UMat,UMat,UMat,UMat,UMat|retval type is not supported: Vec3d|
-|True|cv::Rodrigues|Mat,Mat,Mat||
-|False|cv::Rodrigues|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::SVBackSubst|Mat,Mat,Mat,Mat,Mat||
-|False|cv::SVBackSubst|UMat,UMat,UMat,UMat,UMat|input argument type is not supported: w UMat|
-|True|cv::SVDecomp|Mat,Mat,Mat,Mat,int||
-|False|cv::SVDecomp|UMat,UMat,UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::Scharr|Mat,Mat,int,int,int,double,double,int||
-|False|cv::Scharr|UMat,UMat,int,int,int,double,double,int|input argument type is not supported: src UMat|
-|False|cv::SimpleBlobDetector::create|SimpleBlobDetector_Params|retval type is not supported: Ptr<SimpleBlobDetector>|
-|True|cv::Sobel|Mat,Mat,int,int,int,int,double,double,int||
-|False|cv::Sobel|UMat,UMat,int,int,int,int,double,double,int|input argument type is not supported: src UMat|
-|False|cv::SparsePyrLKOpticalFlow::create|Size,int,TermCriteria,int,double|retval type is not supported: Ptr<SparsePyrLKOpticalFlow>|
-|False|cv::StereoBM::create|int,int|retval type is not supported: Ptr<StereoBM>|
-|False|cv::StereoSGBM::create|int,int,int,int,int,int,int,int,int,int,int|retval type is not supported: Ptr<StereoSGBM>|
-|False|cv::Stitcher::create|Mode|retval type is not supported: Ptr<Stitcher>|
-|False|cv::VariationalRefinement::create||retval type is not supported: Ptr<VariationalRefinement>|
-|False|cv::VideoWriter::fourcc|char,char,char,char|input argument type is not supported: c1 char|
-|True|cv::absdiff|Mat,Mat,Mat||
-|False|cv::absdiff|UMat,UMat,UMat|input argument type is not supported: src1 UMat|
-|True|cv::accumulate|Mat,Mat,Mat||
-|False|cv::accumulate|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::accumulateProduct|Mat,Mat,Mat,Mat||
-|False|cv::accumulateProduct|UMat,UMat,UMat,UMat|input argument type is not supported: src1 UMat|
-|True|cv::accumulateSquare|Mat,Mat,Mat||
-|False|cv::accumulateSquare|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::accumulateWeighted|Mat,Mat,double,Mat||
-|False|cv::accumulateWeighted|UMat,UMat,double,UMat|input argument type is not supported: src UMat|
-|True|cv::adaptiveThreshold|Mat,Mat,double,int,int,int,double||
-|False|cv::adaptiveThreshold|UMat,UMat,double,int,int,int,double|input argument type is not supported: src UMat|
-|True|cv::add|Mat,Mat,Mat,Mat,int||
-|False|cv::add|UMat,UMat,UMat,UMat,int|input argument type is not supported: src1 UMat|
-|True|cv::addText|Mat,String,Point,String,int,Scalar,int,int,int||
-|True|cv::addText|Mat,String,Point,String,int,Scalar,int,int,int||
-|True|cv::addWeighted|Mat,double,Mat,double,double,Mat,int||
-|False|cv::addWeighted|UMat,double,UMat,double,double,UMat,int|input argument type is not supported: src1 UMat|
-|True|cv::applyColorMap|Mat,Mat,int||
-|False|cv::applyColorMap|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::applyColorMap|Mat,Mat,Mat||
-|False|cv::applyColorMap|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::approxPolyDP|Mat,Mat,double,bool||
-|False|cv::approxPolyDP|UMat,UMat,double,bool|input argument type is not supported: curve UMat|
-|True|cv::arcLength|Mat,bool||
-|False|cv::arcLength|UMat,bool|input argument type is not supported: curve UMat|
-|True|cv::arrowedLine|Mat,Point,Point,Scalar,int,int,int,double||
-|False|cv::arrowedLine|UMat,Point,Point,Scalar,int,int,int,double|input argument type is not supported: img UMat|
-|True|cv::batchDistance|Mat,Mat,Mat,int,Mat,int,int,Mat,int,bool||
-|False|cv::batchDistance|UMat,UMat,UMat,int,UMat,int,int,UMat,int,bool|input argument type is not supported: src1 UMat|
-|True|cv::bilateralFilter|Mat,Mat,int,double,double,int||
-|False|cv::bilateralFilter|UMat,UMat,int,double,double,int|input argument type is not supported: src UMat|
-|True|cv::bindTest1|int,Point,int*,int,RNG*,double||
-|True|cv::bindTest2|int||
-|True|cv::bindTest3|int||
-|True|cv::bindTest4|int,Point||
-|True|cv::bindTest5|int,Point,int*||
-|True|cv::bindTest6|int,Point,int*||
-|True|cv::bindTest_InOut_Mat|Mat||
-|True|cv::bindTest_InOut_Mat|Mat||
-|True|cv::bindTest_InOut_Point|Point||
-|True|cv::bindTest_InOut_Point2f|Point2f||
-|True|cv::bindTest_InOut_RotatedRect|RotatedRect||
-|True|cv::bindTest_InOut_Size|Size||
-|True|cv::bindTest_InOut_Size2f|Size2f||
-|True|cv::bindTest_InOut_bool|bool||
-|True|cv::bindTest_InOut_double|double||
-|True|cv::bindTest_InOut_float|float||
-|True|cv::bindTest_InOut_int|int||
-|True|cv::bindTest_InOut_size_t|size_t||
-|True|cv::bindTest_InOut_uchar|uchar||
-|True|cv::bindTest_InOut_vector_Point|vector_Point||
-|True|cv::bindTest_Out_intp|int*||
-|True|cv::bindTest_overload|Point,Point,double||
-|True|cv::bindTest_overload|RotatedRect||
-|True|cv::bitwise_and|Mat,Mat,Mat,Mat||
-|False|cv::bitwise_and|UMat,UMat,UMat,UMat|input argument type is not supported: src1 UMat|
-|True|cv::bitwise_not|Mat,Mat,Mat||
-|False|cv::bitwise_not|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::bitwise_or|Mat,Mat,Mat,Mat||
-|False|cv::bitwise_or|UMat,UMat,UMat,UMat|input argument type is not supported: src1 UMat|
-|True|cv::bitwise_xor|Mat,Mat,Mat,Mat||
-|False|cv::bitwise_xor|UMat,UMat,UMat,UMat|input argument type is not supported: src1 UMat|
-|True|cv::blur|Mat,Mat,Size,Point,int||
-|False|cv::blur|UMat,UMat,Size,Point,int|input argument type is not supported: src UMat|
-|True|cv::borderInterpolate|int,int,int||
-|False|cv::boundingRect|Mat|retval type is not supported: Rect|
-|False|cv::boundingRect|UMat|retval type is not supported: Rect|
-|True|cv::boxFilter|Mat,Mat,int,Size,Point,bool,int||
-|False|cv::boxFilter|UMat,UMat,int,Size,Point,bool,int|input argument type is not supported: src UMat|
-|True|cv::boxPoints|RotatedRect,Mat||
-|False|cv::boxPoints|RotatedRect,UMat|input argument type is not supported: points UMat|
-|True|cv::buildOpticalFlowPyramid|Mat,vector_Mat,Size,int,bool,int,int,bool||
-|False|cv::buildOpticalFlowPyramid|UMat,vector_UMat,Size,int,bool,int,int,bool|input argument type is not supported: img UMat|
-|False|cv::calcBackProject|vector_Mat,vector_int,Mat,Mat,vector_float,double|input argument type is not supported: ranges vector_float|
-|False|cv::calcBackProject|vector_UMat,vector_int,UMat,UMat,vector_float,double|input argument type is not supported: images vector_UMat|
-|True|cv::calcCovarMatrix|Mat,Mat,Mat,int,int||
-|False|cv::calcCovarMatrix|UMat,UMat,UMat,int,int|input argument type is not supported: samples UMat|
-|False|cv::calcHist|vector_Mat,vector_int,Mat,Mat,vector_int,vector_float,bool|input argument type is not supported: ranges vector_float|
-|False|cv::calcHist|vector_UMat,vector_int,UMat,UMat,vector_int,vector_float,bool|input argument type is not supported: images vector_UMat|
-|False|cv::calcOpticalFlowFarneback|Mat,Mat,Mat,double,int,int,int,int,double,int|too many mandatory arguments: 10|
-|False|cv::calcOpticalFlowFarneback|UMat,UMat,UMat,double,int,int,int,int,double,int|input argument type is not supported: prev UMat|
-|False|cv::calcOpticalFlowPyrLK|Mat,Mat,Mat,Mat,Mat,Mat,Size,int,TermCriteria,int,double|input argument type is not supported: criteria TermCriteria|
-|False|cv::calcOpticalFlowPyrLK|UMat,UMat,UMat,UMat,UMat,UMat,Size,int,TermCriteria,int,double|input argument type is not supported: prevImg UMat|
-|False|cv::calibrateCamera|vector_Mat,vector_Mat,Size,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::calibrateCamera|vector_UMat,vector_UMat,Size,UMat,UMat,vector_UMat,vector_UMat,int,TermCriteria|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::calibrateCamera|vector_Mat,vector_Mat,Size,Mat,Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,int,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::calibrateCamera|vector_UMat,vector_UMat,Size,UMat,UMat,vector_UMat,vector_UMat,UMat,UMat,UMat,int,TermCriteria|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::calibrateCameraRO|vector_Mat,vector_Mat,Size,int,Mat,Mat,vector_Mat,vector_Mat,Mat,int,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::calibrateCameraRO|vector_UMat,vector_UMat,Size,int,UMat,UMat,vector_UMat,vector_UMat,UMat,int,TermCriteria|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::calibrateCameraRO|vector_Mat,vector_Mat,Size,int,Mat,Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Mat,int,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::calibrateCameraRO|vector_UMat,vector_UMat,Size,int,UMat,UMat,vector_UMat,vector_UMat,UMat,UMat,UMat,UMat,UMat,int,TermCriteria|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::calibrateHandEye|vector_Mat,vector_Mat,vector_Mat,vector_Mat,Mat,Mat,HandEyeCalibrationMethod|input argument type is not supported: method HandEyeCalibrationMethod|
-|False|cv::calibrateHandEye|vector_UMat,vector_UMat,vector_UMat,vector_UMat,UMat,UMat,HandEyeCalibrationMethod|input argument type is not supported: R_gripper2base vector_UMat|
-|False|cv::calibrationMatrixValues|Mat,Size,double,double,double,double,double,Point2d,double|input argument type is not supported: principalPoint Point2d|
-|False|cv::calibrationMatrixValues|UMat,Size,double,double,double,double,double,Point2d,double|input argument type is not supported: cameraMatrix UMat|
-|True|cv::cartToPolar|Mat,Mat,Mat,Mat,bool||
-|False|cv::cartToPolar|UMat,UMat,UMat,UMat,bool|input argument type is not supported: x UMat|
-|True|cv::checkChessboard|Mat,Size||
-|False|cv::checkChessboard|UMat,Size|input argument type is not supported: img UMat|
-|True|cv::checkHardwareSupport|int||
-|False|cv::checkRange|Mat,bool,Point*,double,double|input argument type is not supported: pos Point*|
-|False|cv::checkRange|UMat,bool,Point*,double,double|input argument type is not supported: a UMat|
-|True|cv::circle|Mat,Point,int,Scalar,int,int,int||
-|False|cv::circle|UMat,Point,int,Scalar,int,int,int|input argument type is not supported: img UMat|
-|True|cv::clipLine|Rect,Point,Point||
-|True|cv::colorChange|Mat,Mat,Mat,float,float,float||
-|False|cv::colorChange|UMat,UMat,UMat,float,float,float|input argument type is not supported: src UMat|
-|True|cv::compare|Mat,Mat,Mat,int||
-|False|cv::compare|UMat,UMat,UMat,int|input argument type is not supported: src1 UMat|
-|True|cv::compareHist|Mat,Mat,int||
-|False|cv::compareHist|UMat,UMat,int|input argument type is not supported: H1 UMat|
-|True|cv::completeSymm|Mat,bool||
-|False|cv::completeSymm|UMat,bool|input argument type is not supported: m UMat|
-|True|cv::composeRT|Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat||
-|False|cv::composeRT|UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat|input argument type is not supported: rvec1 UMat|
-|True|cv::computeCorrespondEpilines|Mat,int,Mat,Mat||
-|False|cv::computeCorrespondEpilines|UMat,int,UMat,UMat|input argument type is not supported: points UMat|
-|True|cv::computeECC|Mat,Mat,Mat||
-|False|cv::computeECC|UMat,UMat,UMat|input argument type is not supported: templateImage UMat|
-|True|cv::connectedComponents|Mat,Mat,int,int||
-|False|cv::connectedComponents|UMat,UMat,int,int|input argument type is not supported: image UMat|
-|True|cv::connectedComponents|Mat,Mat,int,int,int||
-|False|cv::connectedComponents|UMat,UMat,int,int,int|input argument type is not supported: image UMat|
-|True|cv::connectedComponentsWithStats|Mat,Mat,Mat,Mat,int,int||
-|False|cv::connectedComponentsWithStats|UMat,UMat,UMat,UMat,int,int|input argument type is not supported: image UMat|
-|True|cv::connectedComponentsWithStats|Mat,Mat,Mat,Mat,int,int,int||
-|False|cv::connectedComponentsWithStats|UMat,UMat,UMat,UMat,int,int,int|input argument type is not supported: image UMat|
-|True|cv::contourArea|Mat,bool||
-|False|cv::contourArea|UMat,bool|input argument type is not supported: contour UMat|
-|True|cv::convertFp16|Mat,Mat||
-|False|cv::convertFp16|UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::convertMaps|Mat,Mat,Mat,Mat,int,bool||
-|False|cv::convertMaps|UMat,UMat,UMat,UMat,int,bool|input argument type is not supported: map1 UMat|
-|True|cv::convertPointsFromHomogeneous|Mat,Mat||
-|False|cv::convertPointsFromHomogeneous|UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::convertPointsToHomogeneous|Mat,Mat||
-|False|cv::convertPointsToHomogeneous|UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::convertScaleAbs|Mat,Mat,double,double||
-|False|cv::convertScaleAbs|UMat,UMat,double,double|input argument type is not supported: src UMat|
-|True|cv::convexHull|Mat,Mat,bool,bool||
-|False|cv::convexHull|UMat,UMat,bool,bool|input argument type is not supported: points UMat|
-|True|cv::convexityDefects|Mat,Mat,Mat||
-|False|cv::convexityDefects|UMat,UMat,UMat|input argument type is not supported: contour UMat|
-|True|cv::copyMakeBorder|Mat,Mat,int,int,int,int,int,Scalar||
-|False|cv::copyMakeBorder|UMat,UMat,int,int,int,int,int,Scalar|input argument type is not supported: src UMat|
-|True|cv::copyTo|Mat,Mat,Mat||
-|False|cv::copyTo|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::cornerEigenValsAndVecs|Mat,Mat,int,int,int||
-|False|cv::cornerEigenValsAndVecs|UMat,UMat,int,int,int|input argument type is not supported: src UMat|
-|True|cv::cornerHarris|Mat,Mat,int,int,double,int||
-|False|cv::cornerHarris|UMat,UMat,int,int,double,int|input argument type is not supported: src UMat|
-|True|cv::cornerMinEigenVal|Mat,Mat,int,int,int||
-|False|cv::cornerMinEigenVal|UMat,UMat,int,int,int|input argument type is not supported: src UMat|
-|False|cv::cornerSubPix|Mat,Mat,Size,Size,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::cornerSubPix|UMat,UMat,Size,Size,TermCriteria|input argument type is not supported: image UMat|
-|True|cv::correctMatches|Mat,Mat,Mat,Mat,Mat||
-|False|cv::correctMatches|UMat,UMat,UMat,UMat,UMat|input argument type is not supported: F UMat|
-|True|cv::countNonZero|Mat||
-|False|cv::countNonZero|UMat|input argument type is not supported: src UMat|
-|False|cv::createAffineTransformer|bool|retval type is not supported: Ptr<AffineTransformer>|
-|False|cv::createAlignMTB|int,int,bool|retval type is not supported: Ptr<AlignMTB>|
-|False|cv::createBackgroundSubtractorKNN|int,double,bool|retval type is not supported: Ptr<BackgroundSubtractorKNN>|
-|False|cv::createBackgroundSubtractorMOG2|int,double,bool|retval type is not supported: Ptr<BackgroundSubtractorMOG2>|
-|False|cv::createCLAHE|double,Size|retval type is not supported: Ptr<CLAHE>|
-|False|cv::createCalibrateDebevec|int,float,bool|retval type is not supported: Ptr<CalibrateDebevec>|
-|False|cv::createCalibrateRobertson|int,float|retval type is not supported: Ptr<CalibrateRobertson>|
-|False|cv::createChiHistogramCostExtractor|int,float|retval type is not supported: Ptr<HistogramCostExtractor>|
-|False|cv::createEMDHistogramCostExtractor|int,int,float|retval type is not supported: Ptr<HistogramCostExtractor>|
-|False|cv::createEMDL1HistogramCostExtractor|int,float|retval type is not supported: Ptr<HistogramCostExtractor>|
-|False|cv::createGeneralizedHoughBallard||retval type is not supported: Ptr<GeneralizedHoughBallard>|
-|False|cv::createGeneralizedHoughGuil||retval type is not supported: Ptr<GeneralizedHoughGuil>|
-|True|cv::createHanningWindow|Mat,Size,int||
-|False|cv::createHanningWindow|UMat,Size,int|input argument type is not supported: dst UMat|
-|False|cv::createHausdorffDistanceExtractor|int,float|retval type is not supported: Ptr<HausdorffDistanceExtractor>|
-|False|cv::createLineSegmentDetector|int,double,double,double,double,double,double,int|retval type is not supported: Ptr<LineSegmentDetector>|
-|False|cv::createMergeDebevec||retval type is not supported: Ptr<MergeDebevec>|
-|False|cv::createMergeMertens|float,float,float|retval type is not supported: Ptr<MergeMertens>|
-|False|cv::createMergeRobertson||retval type is not supported: Ptr<MergeRobertson>|
-|False|cv::createNormHistogramCostExtractor|int,int,float|retval type is not supported: Ptr<HistogramCostExtractor>|
-|False|cv::createShapeContextDistanceExtractor|int,int,float,float,int,Ptr<HistogramCostExtractor>,Ptr<ShapeTransformer>|retval type is not supported: Ptr<ShapeContextDistanceExtractor>|
-|False|cv::createThinPlateSplineShapeTransformer|double|retval type is not supported: Ptr<ThinPlateSplineShapeTransformer>|
-|False|cv::createTonemap|float|retval type is not supported: Ptr<Tonemap>|
-|False|cv::createTonemapDrago|float,float,float|retval type is not supported: Ptr<TonemapDrago>|
-|False|cv::createTonemapMantiuk|float,float,float|retval type is not supported: Ptr<TonemapMantiuk>|
-|False|cv::createTonemapReinhard|float,float,float,float|retval type is not supported: Ptr<TonemapReinhard>|
-|True|cv::cubeRoot|float||
-|True|cv::cvtColor|Mat,Mat,int,int||
-|False|cv::cvtColor|UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::cvtColorTwoPlane|Mat,Mat,Mat,int||
-|False|cv::cvtColorTwoPlane|UMat,UMat,UMat,int|input argument type is not supported: src1 UMat|
-|True|cv::dct|Mat,Mat,int||
-|False|cv::dct|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::decolor|Mat,Mat,Mat||
-|False|cv::decolor|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::decomposeEssentialMat|Mat,Mat,Mat,Mat||
-|False|cv::decomposeEssentialMat|UMat,UMat,UMat,UMat|input argument type is not supported: E UMat|
-|True|cv::decomposeHomographyMat|Mat,Mat,vector_Mat,vector_Mat,vector_Mat||
-|False|cv::decomposeHomographyMat|UMat,UMat,vector_UMat,vector_UMat,vector_UMat|input argument type is not supported: H UMat|
-|True|cv::decomposeProjectionMatrix|Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat||
-|False|cv::decomposeProjectionMatrix|UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat|input argument type is not supported: projMatrix UMat|
-|True|cv::demosaicing|Mat,Mat,int,int||
-|False|cv::demosaicing|UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::denoise_TVL1|vector_Mat,Mat,double,int||
-|True|cv::denoise_TVL1|vector_Mat,Mat,double,int||
-|True|cv::destroyAllWindows|||
-|True|cv::destroyWindow|String||
-|True|cv::detailEnhance|Mat,Mat,float,float||
-|False|cv::detailEnhance|UMat,UMat,float,float|input argument type is not supported: src UMat|
-|True|cv::determinant|Mat||
-|False|cv::determinant|UMat|input argument type is not supported: mtx UMat|
-|True|cv::dft|Mat,Mat,int,int||
-|False|cv::dft|UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::dilate|Mat,Mat,Mat,Point,int,int,Scalar||
-|False|cv::dilate|UMat,UMat,UMat,Point,int,int,Scalar|input argument type is not supported: src UMat|
-|True|cv::displayOverlay|String,String,int||
-|True|cv::displayStatusBar|String,String,int||
-|True|cv::distanceTransform|Mat,Mat,int,int,int||
-|False|cv::distanceTransform|UMat,UMat,int,int,int|input argument type is not supported: src UMat|
-|True|cv::distanceTransform|Mat,Mat,Mat,int,int,int||
-|False|cv::distanceTransform|UMat,UMat,UMat,int,int,int|input argument type is not supported: src UMat|
-|True|cv::divide|Mat,Mat,Mat,double,int||
-|False|cv::divide|UMat,UMat,UMat,double,int|input argument type is not supported: src1 UMat|
-|True|cv::divide|double,Mat,Mat,int||
-|False|cv::divide|double,UMat,UMat,int|input argument type is not supported: src2 UMat|
-|True|cv::drawChessboardCorners|Mat,Size,Mat,bool||
-|False|cv::drawChessboardCorners|UMat,Size,UMat,bool|input argument type is not supported: image UMat|
-|True|cv::drawContours|Mat,vector_Mat,int,Scalar,int,int,Mat,int,Point||
-|False|cv::drawContours|UMat,vector_UMat,int,Scalar,int,int,UMat,int,Point|input argument type is not supported: image UMat|
-|True|cv::drawFrameAxes|Mat,Mat,Mat,Mat,Mat,float,int||
-|False|cv::drawFrameAxes|UMat,UMat,UMat,UMat,UMat,float,int|input argument type is not supported: image UMat|
-|False|cv::drawKeypoints|Mat,vector_KeyPoint,Mat,Scalar,DrawMatchesFlags|input argument type is not supported: keypoints vector_KeyPoint|
-|False|cv::drawKeypoints|UMat,vector_KeyPoint,UMat,Scalar,DrawMatchesFlags|input argument type is not supported: image UMat|
-|True|cv::drawMarker|Mat,Point,Scalar,int,int,int,int||
-|False|cv::drawMarker|UMat,Point,Scalar,int,int,int,int|input argument type is not supported: img UMat|
-|False|cv::drawMatches|Mat,vector_KeyPoint,Mat,vector_KeyPoint,vector_DMatch,Mat,Scalar,Scalar,vector_char,DrawMatchesFlags|input argument type is not supported: keypoints1 vector_KeyPoint|
-|False|cv::drawMatches|UMat,vector_KeyPoint,UMat,vector_KeyPoint,vector_DMatch,UMat,Scalar,Scalar,vector_char,DrawMatchesFlags|input argument type is not supported: img1 UMat|
-|False|cv::drawMatches|Mat,vector_KeyPoint,Mat,vector_KeyPoint,vector_vector_DMatch,Mat,Scalar,Scalar,vector_vector_char,DrawMatchesFlags|input argument type is not supported: keypoints1 vector_KeyPoint|
-|False|cv::drawMatches|UMat,vector_KeyPoint,UMat,vector_KeyPoint,vector_vector_DMatch,UMat,Scalar,Scalar,vector_vector_char,DrawMatchesFlags|input argument type is not supported: img1 UMat|
-|True|cv::edgePreservingFilter|Mat,Mat,int,float,float||
-|False|cv::edgePreservingFilter|UMat,UMat,int,float,float|input argument type is not supported: src UMat|
-|True|cv::eigen|Mat,Mat,Mat||
-|False|cv::eigen|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::eigenNonSymmetric|Mat,Mat,Mat||
-|False|cv::eigenNonSymmetric|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::ellipse|Mat,Point,Size,double,double,double,Scalar,int,int,int||
-|False|cv::ellipse|UMat,Point,Size,double,double,double,Scalar,int,int,int|input argument type is not supported: img UMat|
-|True|cv::ellipse|Mat,RotatedRect,Scalar,int,int||
-|False|cv::ellipse|UMat,RotatedRect,Scalar,int,int|input argument type is not supported: img UMat|
-|True|cv::ellipse2Poly|Point,Size,int,int,int,int,vector_Point||
-|True|cv::equalizeHist|Mat,Mat||
-|False|cv::equalizeHist|UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::erode|Mat,Mat,Mat,Point,int,int,Scalar||
-|False|cv::erode|UMat,UMat,UMat,Point,int,int,Scalar|input argument type is not supported: src UMat|
-|False|cv::estimateAffine2D|Mat,Mat,Mat,int,double,size_t,double,size_t|retval type is not supported: cv::Mat|
-|False|cv::estimateAffine2D|UMat,UMat,UMat,int,double,size_t,double,size_t|retval type is not supported: cv::Mat|
-|True|cv::estimateAffine3D|Mat,Mat,Mat,Mat,double,double||
-|False|cv::estimateAffine3D|UMat,UMat,UMat,UMat,double,double|input argument type is not supported: src UMat|
-|False|cv::estimateAffinePartial2D|Mat,Mat,Mat,int,double,size_t,double,size_t|retval type is not supported: cv::Mat|
-|False|cv::estimateAffinePartial2D|UMat,UMat,UMat,int,double,size_t,double,size_t|retval type is not supported: cv::Mat|
-|True|cv::exp|Mat,Mat||
-|False|cv::exp|UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::extractChannel|Mat,Mat,int||
-|False|cv::extractChannel|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::fastAtan2|float,float||
-|True|cv::fastNlMeansDenoising|Mat,Mat,float,int,int||
-|False|cv::fastNlMeansDenoising|UMat,UMat,float,int,int|input argument type is not supported: src UMat|
-|False|cv::fastNlMeansDenoising|Mat,Mat,vector_float,int,int,int|input argument type is not supported: h vector_float|
-|False|cv::fastNlMeansDenoising|UMat,UMat,vector_float,int,int,int|input argument type is not supported: src UMat|
-|True|cv::fastNlMeansDenoisingColored|Mat,Mat,float,float,int,int||
-|False|cv::fastNlMeansDenoisingColored|UMat,UMat,float,float,int,int|input argument type is not supported: src UMat|
-|True|cv::fastNlMeansDenoisingColoredMulti|vector_Mat,Mat,int,int,float,float,int,int||
-|False|cv::fastNlMeansDenoisingColoredMulti|vector_UMat,UMat,int,int,float,float,int,int|input argument type is not supported: srcImgs vector_UMat|
-|True|cv::fastNlMeansDenoisingMulti|vector_Mat,Mat,int,int,float,int,int||
-|False|cv::fastNlMeansDenoisingMulti|vector_UMat,UMat,int,int,float,int,int|input argument type is not supported: srcImgs vector_UMat|
-|False|cv::fastNlMeansDenoisingMulti|vector_Mat,Mat,int,int,vector_float,int,int,int|input argument type is not supported: h vector_float|
-|False|cv::fastNlMeansDenoisingMulti|vector_UMat,UMat,int,int,vector_float,int,int,int|input argument type is not supported: srcImgs vector_UMat|
-|True|cv::fillConvexPoly|Mat,Mat,Scalar,int,int||
-|False|cv::fillConvexPoly|UMat,UMat,Scalar,int,int|input argument type is not supported: img UMat|
-|True|cv::fillPoly|Mat,vector_Mat,Scalar,int,int,Point||
-|False|cv::fillPoly|UMat,vector_UMat,Scalar,int,int,Point|input argument type is not supported: img UMat|
-|True|cv::filter2D|Mat,Mat,int,Mat,Point,double,int||
-|False|cv::filter2D|UMat,UMat,int,UMat,Point,double,int|input argument type is not supported: src UMat|
-|True|cv::filterHomographyDecompByVisibleRefpoints|vector_Mat,vector_Mat,Mat,Mat,Mat,Mat||
-|False|cv::filterHomographyDecompByVisibleRefpoints|vector_UMat,vector_UMat,UMat,UMat,UMat,UMat|input argument type is not supported: rotations vector_UMat|
-|True|cv::filterSpeckles|Mat,double,int,double,Mat||
-|False|cv::filterSpeckles|UMat,double,int,double,UMat|input argument type is not supported: img UMat|
-|True|cv::find4QuadCornerSubpix|Mat,Mat,Size||
-|False|cv::find4QuadCornerSubpix|UMat,UMat,Size|input argument type is not supported: img UMat|
-|True|cv::findChessboardCorners|Mat,Size,Mat,int||
-|False|cv::findChessboardCorners|UMat,Size,UMat,int|input argument type is not supported: image UMat|
-|True|cv::findChessboardCornersSB|Mat,Size,Mat,int||
-|False|cv::findChessboardCornersSB|UMat,Size,UMat,int|input argument type is not supported: image UMat|
-|False|cv::findCirclesGrid|Mat,Size,Mat,int,Ptr<FeatureDetector>,CirclesGridFinderParameters|input argument type is not supported: blobDetector Ptr<FeatureDetector>|
-|False|cv::findCirclesGrid|UMat,Size,UMat,int,Ptr<FeatureDetector>,CirclesGridFinderParameters|input argument type is not supported: image UMat|
-|False|cv::findCirclesGrid|Mat,Size,Mat,int,Ptr<FeatureDetector>|input argument type is not supported: blobDetector Ptr<FeatureDetector>|
-|False|cv::findCirclesGrid|UMat,Size,UMat,int,Ptr<FeatureDetector>|input argument type is not supported: image UMat|
-|True|cv::findContours|Mat,vector_Mat,Mat,int,int,Point||
-|False|cv::findContours|UMat,vector_UMat,UMat,int,int,Point|input argument type is not supported: image UMat|
-|True|cv::findEssentialMat|Mat,Mat,Mat,int,double,double,Mat||
-|False|cv::findEssentialMat|UMat,UMat,UMat,int,double,double,UMat|input argument type is not supported: points1 UMat|
-|False|cv::findEssentialMat|Mat,Mat,double,Point2d,int,double,double,Mat|input argument type is not supported: pp Point2d|
-|False|cv::findEssentialMat|UMat,UMat,double,Point2d,int,double,double,UMat|input argument type is not supported: points1 UMat|
-|True|cv::findFundamentalMat|Mat,Mat,int,double,double,Mat||
-|False|cv::findFundamentalMat|UMat,UMat,int,double,double,UMat|input argument type is not supported: points1 UMat|
-|True|cv::findHomography|Mat,Mat,int,double,Mat,int,double||
-|False|cv::findHomography|UMat,UMat,int,double,UMat,int,double|input argument type is not supported: srcPoints UMat|
-|True|cv::findNonZero|Mat,Mat||
-|False|cv::findNonZero|UMat,UMat|input argument type is not supported: src UMat|
-|False|cv::findTransformECC|Mat,Mat,Mat,int,TermCriteria,Mat,int|input argument type is not supported: criteria TermCriteria|
-|False|cv::findTransformECC|UMat,UMat,UMat,int,TermCriteria,UMat,int|input argument type is not supported: templateImage UMat|
-|True|cv::fitEllipse|Mat||
-|False|cv::fitEllipse|UMat|input argument type is not supported: points UMat|
-|True|cv::fitEllipseAMS|Mat||
-|False|cv::fitEllipseAMS|UMat|input argument type is not supported: points UMat|
-|True|cv::fitEllipseDirect|Mat||
-|False|cv::fitEllipseDirect|UMat|input argument type is not supported: points UMat|
-|True|cv::fitLine|Mat,Mat,int,double,double,double||
-|False|cv::fitLine|UMat,UMat,int,double,double,double|input argument type is not supported: points UMat|
-|True|cv::flip|Mat,Mat,int||
-|False|cv::flip|UMat,UMat,int|input argument type is not supported: src UMat|
-|False|cv::floodFill|Mat,Mat,Point,Scalar,Rect*,Scalar,Scalar,int|input argument type is not supported: rect Rect*|
-|False|cv::floodFill|UMat,UMat,Point,Scalar,Rect*,Scalar,Scalar,int|input argument type is not supported: image UMat|
-|True|cv::gemm|Mat,Mat,double,Mat,double,Mat,int||
-|False|cv::gemm|UMat,UMat,double,UMat,double,UMat,int|input argument type is not supported: src1 UMat|
-|True|cv::getAffineTransform|Mat,Mat||
-|False|cv::getAffineTransform|UMat,UMat|input argument type is not supported: src UMat|
-|False|cv::getBuildInformation||retval type is not supported: String|
-|False|cv::getCPUTickCount||retval type is not supported: int64|
-|True|cv::getDefaultNewCameraMatrix|Mat,Size,bool||
-|False|cv::getDefaultNewCameraMatrix|UMat,Size,bool|input argument type is not supported: cameraMatrix UMat|
-|True|cv::getDerivKernels|Mat,Mat,int,int,int,bool,int||
-|False|cv::getDerivKernels|UMat,UMat,int,int,int,bool,int|input argument type is not supported: kx UMat|
-|True|cv::getFontScaleFromHeight|int,int,int||
-|True|cv::getGaborKernel|Size,double,double,double,double,double,int||
-|True|cv::getGaussianKernel|int,double,int||
-|False|cv::getHardwareFeatureName|int|retval type is not supported: String|
-|True|cv::getNumThreads|||
-|True|cv::getNumberOfCPUs|||
-|True|cv::getOptimalDFTSize|int||
-|False|cv::getOptimalNewCameraMatrix|Mat,Mat,Size,double,Size,Rect*,bool|input argument type is not supported: validPixROI Rect*|
-|False|cv::getOptimalNewCameraMatrix|UMat,UMat,Size,double,Size,Rect*,bool|input argument type is not supported: cameraMatrix UMat|
-|True|cv::getPerspectiveTransform|Mat,Mat,int||
-|False|cv::getPerspectiveTransform|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::getRectSubPix|Mat,Size,Point2f,Mat,int||
-|False|cv::getRectSubPix|UMat,Size,Point2f,UMat,int|input argument type is not supported: image UMat|
-|True|cv::getRotationMatrix2D|Point2f,double,double||
-|True|cv::getStructuringElement|int,Size,Point||
-|True|cv::getTextSize|String,int,double,int,int*||
-|True|cv::getThreadNum|||
-|False|cv::getTickCount||retval type is not supported: int64|
-|True|cv::getTickFrequency|||
-|True|cv::getTrackbarPos|String,String||
-|False|cv::getValidDisparityROI|Rect,Rect,int,int,int|retval type is not supported: Rect|
-|True|cv::getVersionMajor|||
-|True|cv::getVersionMinor|||
-|True|cv::getVersionRevision|||
-|False|cv::getVersionString||retval type is not supported: String|
-|False|cv::getWindowImageRect|String|retval type is not supported: Rect|
-|True|cv::getWindowProperty|String,int||
-|True|cv::goodFeaturesToTrack|Mat,Mat,int,double,double,Mat,int,bool,double||
-|False|cv::goodFeaturesToTrack|UMat,UMat,int,double,double,UMat,int,bool,double|input argument type is not supported: image UMat|
-|True|cv::goodFeaturesToTrack|Mat,Mat,int,double,double,Mat,int,int,bool,double||
-|False|cv::goodFeaturesToTrack|UMat,UMat,int,double,double,UMat,int,int,bool,double|input argument type is not supported: image UMat|
-|True|cv::grabCut|Mat,Mat,Rect,Mat,Mat,int,int||
-|False|cv::grabCut|UMat,UMat,Rect,UMat,UMat,int,int|input argument type is not supported: img UMat|
-|False|cv::groupRectangles|vector_Rect,vector_int,int,double|input argument type is not supported: rectList vector_Rect|
-|True|cv::haveImageReader|String||
-|True|cv::haveImageWriter|String||
-|True|cv::haveOpenVX|||
-|True|cv::hconcat|vector_Mat,Mat||
-|False|cv::hconcat|vector_UMat,UMat|input argument type is not supported: src vector_UMat|
-|True|cv::idct|Mat,Mat,int||
-|False|cv::idct|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::idft|Mat,Mat,int,int||
-|False|cv::idft|UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::illuminationChange|Mat,Mat,Mat,float,float||
-|False|cv::illuminationChange|UMat,UMat,UMat,float,float|input argument type is not supported: src UMat|
-|True|cv::imdecode|Mat,int||
-|False|cv::imdecode|UMat,int|input argument type is not supported: buf UMat|
-|False|cv::imencode|String,Mat,vector_uchar,vector_int|input argument type is not supported: buf vector_uchar|
-|False|cv::imencode|String,UMat,vector_uchar,vector_int|input argument type is not supported: img UMat|
-|True|cv::imread|String,int||
-|True|cv::imreadmulti|String,vector_Mat,int||
-|True|cv::imreadmulti|String,vector_Mat,int||
-|True|cv::imshow|String,Mat||
-|False|cv::imshow|String,cuda::GpuMat|input argument type is not supported: mat cuda::GpuMat|
-|False|cv::imshow|String,UMat|input argument type is not supported: mat UMat|
-|True|cv::imwrite|String,Mat,vector_int||
-|False|cv::imwrite|String,UMat,vector_int|input argument type is not supported: img UMat|
-|True|cv::inRange|Mat,Mat,Mat,Mat||
-|False|cv::inRange|UMat,UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::initCameraMatrix2D|vector_Mat,vector_Mat,Size,double||
-|False|cv::initCameraMatrix2D|vector_UMat,vector_UMat,Size,double|input argument type is not supported: objectPoints vector_UMat|
-|True|cv::initUndistortRectifyMap|Mat,Mat,Mat,Mat,Size,int,Mat,Mat||
-|False|cv::initUndistortRectifyMap|UMat,UMat,UMat,UMat,Size,int,UMat,UMat|input argument type is not supported: cameraMatrix UMat|
-|True|cv::inpaint|Mat,Mat,Mat,double,int||
-|False|cv::inpaint|UMat,UMat,UMat,double,int|input argument type is not supported: src UMat|
-|True|cv::insertChannel|Mat,Mat,int||
-|False|cv::insertChannel|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::integral|Mat,Mat,int||
-|False|cv::integral|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::integral|Mat,Mat,Mat,int,int||
-|False|cv::integral|UMat,UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::integral|Mat,Mat,Mat,Mat,int,int||
-|False|cv::integral|UMat,UMat,UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::intersectConvexConvex|Mat,Mat,Mat,bool||
-|False|cv::intersectConvexConvex|UMat,UMat,UMat,bool|input argument type is not supported: _p1 UMat|
-|True|cv::invert|Mat,Mat,int||
-|False|cv::invert|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::invertAffineTransform|Mat,Mat||
-|False|cv::invertAffineTransform|UMat,UMat|input argument type is not supported: M UMat|
-|True|cv::isContourConvex|Mat||
-|False|cv::isContourConvex|UMat|input argument type is not supported: contour UMat|
-|False|cv::kmeans|Mat,int,Mat,TermCriteria,int,int,Mat|input argument type is not supported: criteria TermCriteria|
-|False|cv::kmeans|UMat,int,UMat,TermCriteria,int,int,UMat|input argument type is not supported: data UMat|
-|True|cv::line|Mat,Point,Point,Scalar,int,int,int||
-|False|cv::line|UMat,Point,Point,Scalar,int,int,int|input argument type is not supported: img UMat|
-|True|cv::linearPolar|Mat,Mat,Point2f,double,int||
-|False|cv::linearPolar|UMat,UMat,Point2f,double,int|input argument type is not supported: src UMat|
-|True|cv::log|Mat,Mat||
-|False|cv::log|UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::logPolar|Mat,Mat,Point2f,double,int||
-|False|cv::logPolar|UMat,UMat,Point2f,double,int|input argument type is not supported: src UMat|
-|True|cv::magnitude|Mat,Mat,Mat||
-|False|cv::magnitude|UMat,UMat,UMat|input argument type is not supported: x UMat|
-|True|cv::matMulDeriv|Mat,Mat,Mat,Mat||
-|False|cv::matMulDeriv|UMat,UMat,UMat,UMat|input argument type is not supported: A UMat|
-|True|cv::matchShapes|Mat,Mat,int,double||
-|False|cv::matchShapes|UMat,UMat,int,double|input argument type is not supported: contour1 UMat|
-|True|cv::matchTemplate|Mat,Mat,Mat,int,Mat||
-|False|cv::matchTemplate|UMat,UMat,UMat,int,UMat|input argument type is not supported: image UMat|
-|True|cv::max|Mat,Mat,Mat||
-|False|cv::max|UMat,UMat,UMat|input argument type is not supported: src1 UMat|
-|False|cv::mean|Mat,Mat|retval type is not supported: Scalar|
-|False|cv::mean|UMat,UMat|retval type is not supported: Scalar|
-|False|cv::meanShift|Mat,Rect,TermCriteria|output argument type is not supported: window Rect|
-|False|cv::meanShift|UMat,Rect,TermCriteria|input argument type is not supported: probImage UMat|
-|True|cv::meanStdDev|Mat,Mat,Mat,Mat||
-|False|cv::meanStdDev|UMat,UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::medianBlur|Mat,Mat,int||
-|False|cv::medianBlur|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::merge|vector_Mat,Mat||
-|False|cv::merge|vector_UMat,UMat|input argument type is not supported: mv vector_UMat|
-|True|cv::min|Mat,Mat,Mat||
-|False|cv::min|UMat,UMat,UMat|input argument type is not supported: src1 UMat|
-|True|cv::minAreaRect|Mat||
-|False|cv::minAreaRect|UMat|input argument type is not supported: points UMat|
-|True|cv::minEnclosingCircle|Mat,Point2f,float||
-|False|cv::minEnclosingCircle|UMat,Point2f,float|input argument type is not supported: points UMat|
-|True|cv::minEnclosingTriangle|Mat,Mat||
-|False|cv::minEnclosingTriangle|UMat,UMat|input argument type is not supported: points UMat|
-|False|cv::minMaxLoc|Mat,double*,double*,Point*,Point*,Mat|input argument type is not supported: minVal double*|
-|False|cv::minMaxLoc|UMat,double*,double*,Point*,Point*,UMat|input argument type is not supported: src UMat|
-|True|cv::mixChannels|vector_Mat,vector_Mat,vector_int||
-|False|cv::mixChannels|vector_UMat,vector_UMat,vector_int|input argument type is not supported: src vector_UMat|
-|False|cv::moments|Mat,bool|retval type is not supported: Moments|
-|False|cv::moments|UMat,bool|retval type is not supported: Moments|
-|True|cv::morphologyEx|Mat,Mat,int,Mat,Point,int,int,Scalar||
-|False|cv::morphologyEx|UMat,UMat,int,UMat,Point,int,int,Scalar|input argument type is not supported: src UMat|
-|True|cv::moveWindow|String,int,int||
-|True|cv::mulSpectrums|Mat,Mat,Mat,int,bool||
-|False|cv::mulSpectrums|UMat,UMat,UMat,int,bool|input argument type is not supported: a UMat|
-|True|cv::mulTransposed|Mat,Mat,bool,Mat,double,int||
-|False|cv::mulTransposed|UMat,UMat,bool,UMat,double,int|input argument type is not supported: src UMat|
-|True|cv::multiply|Mat,Mat,Mat,double,int||
-|False|cv::multiply|UMat,UMat,UMat,double,int|input argument type is not supported: src1 UMat|
-|True|cv::namedWindow|String,int||
-|True|cv::norm|Mat,int,Mat||
-|False|cv::norm|UMat,int,UMat|input argument type is not supported: src1 UMat|
-|True|cv::norm|Mat,Mat,int,Mat||
-|False|cv::norm|UMat,UMat,int,UMat|input argument type is not supported: src1 UMat|
-|True|cv::normalize|Mat,Mat,double,double,int,int,Mat||
-|False|cv::normalize|UMat,UMat,double,double,int,int,UMat|input argument type is not supported: src UMat|
-|True|cv::patchNaNs|Mat,double||
-|False|cv::patchNaNs|UMat,double|input argument type is not supported: a UMat|
-|True|cv::pencilSketch|Mat,Mat,Mat,float,float,float||
-|False|cv::pencilSketch|UMat,UMat,UMat,float,float,float|input argument type is not supported: src UMat|
-|True|cv::perspectiveTransform|Mat,Mat,Mat||
-|False|cv::perspectiveTransform|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::phase|Mat,Mat,Mat,bool||
-|False|cv::phase|UMat,UMat,UMat,bool|input argument type is not supported: x UMat|
-|False|cv::phaseCorrelate|Mat,Mat,Mat,double*|retval type is not supported: Point2d|
-|False|cv::phaseCorrelate|UMat,UMat,UMat,double*|retval type is not supported: Point2d|
-|True|cv::pointPolygonTest|Mat,Point2f,bool||
-|False|cv::pointPolygonTest|UMat,Point2f,bool|input argument type is not supported: contour UMat|
-|True|cv::polarToCart|Mat,Mat,Mat,Mat,bool||
-|False|cv::polarToCart|UMat,UMat,UMat,UMat,bool|input argument type is not supported: magnitude UMat|
-|True|cv::polylines|Mat,vector_Mat,bool,Scalar,int,int,int||
-|False|cv::polylines|UMat,vector_UMat,bool,Scalar,int,int,int|input argument type is not supported: img UMat|
-|True|cv::pow|Mat,double,Mat||
-|False|cv::pow|UMat,double,UMat|input argument type is not supported: src UMat|
-|True|cv::preCornerDetect|Mat,Mat,int,int||
-|False|cv::preCornerDetect|UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::projectPoints|Mat,Mat,Mat,Mat,Mat,Mat,Mat,double||
-|False|cv::projectPoints|UMat,UMat,UMat,UMat,UMat,UMat,UMat,double|input argument type is not supported: objectPoints UMat|
-|True|cv::putText|Mat,String,Point,int,double,Scalar,int,int,bool||
-|False|cv::putText|UMat,String,Point,int,double,Scalar,int,int,bool|input argument type is not supported: img UMat|
-|True|cv::pyrDown|Mat,Mat,Size,int||
-|False|cv::pyrDown|UMat,UMat,Size,int|input argument type is not supported: src UMat|
-|False|cv::pyrMeanShiftFiltering|Mat,Mat,double,double,int,TermCriteria|input argument type is not supported: termcrit TermCriteria|
-|False|cv::pyrMeanShiftFiltering|UMat,UMat,double,double,int,TermCriteria|input argument type is not supported: src UMat|
-|True|cv::pyrUp|Mat,Mat,Size,int||
-|False|cv::pyrUp|UMat,UMat,Size,int|input argument type is not supported: src UMat|
-|True|cv::randShuffle|Mat,double,RNG*||
-|False|cv::randShuffle|UMat,double,RNG*|input argument type is not supported: dst UMat|
-|True|cv::randn|Mat,Mat,Mat||
-|False|cv::randn|UMat,UMat,UMat|input argument type is not supported: dst UMat|
-|True|cv::randu|Mat,Mat,Mat||
-|False|cv::randu|UMat,UMat,UMat|input argument type is not supported: dst UMat|
-|True|cv::readOpticalFlow|String||
-|True|cv::recoverPose|Mat,Mat,Mat,Mat,Mat,Mat,Mat||
-|False|cv::recoverPose|UMat,UMat,UMat,UMat,UMat,UMat,UMat|input argument type is not supported: E UMat|
-|False|cv::recoverPose|Mat,Mat,Mat,Mat,Mat,double,Point2d,Mat|input argument type is not supported: pp Point2d|
-|False|cv::recoverPose|UMat,UMat,UMat,UMat,UMat,double,Point2d,UMat|input argument type is not supported: E UMat|
-|True|cv::recoverPose|Mat,Mat,Mat,Mat,Mat,Mat,double,Mat,Mat||
-|False|cv::recoverPose|UMat,UMat,UMat,UMat,UMat,UMat,double,UMat,UMat|input argument type is not supported: E UMat|
-|True|cv::rectangle|Mat,Point,Point,Scalar,int,int,int||
-|False|cv::rectangle|UMat,Point,Point,Scalar,int,int,int|input argument type is not supported: img UMat|
-|True|cv::rectangle|Mat,Rect,Scalar,int,int,int||
-|False|cv::rectangle|UMat,Rect,Scalar,int,int,int|input argument type is not supported: img UMat|
-|False|cv::rectify3Collinear|Mat,Mat,Mat,Mat,Mat,Mat,vector_Mat,vector_Mat,Size,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,double,Size,Rect*,Rect*,int|input argument type is not supported: roi1 Rect*|
-|False|cv::rectify3Collinear|UMat,UMat,UMat,UMat,UMat,UMat,vector_UMat,vector_UMat,Size,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,double,Size,Rect*,Rect*,int|input argument type is not supported: cameraMatrix1 UMat|
-|True|cv::reduce|Mat,Mat,int,int,int||
-|False|cv::reduce|UMat,UMat,int,int,int|input argument type is not supported: src UMat|
-|True|cv::remap|Mat,Mat,Mat,Mat,int,int,Scalar||
-|False|cv::remap|UMat,UMat,UMat,UMat,int,int,Scalar|input argument type is not supported: src UMat|
-|True|cv::repeat|Mat,int,int,Mat||
-|False|cv::repeat|UMat,int,int,UMat|input argument type is not supported: src UMat|
-|True|cv::reprojectImageTo3D|Mat,Mat,Mat,bool,int||
-|False|cv::reprojectImageTo3D|UMat,UMat,UMat,bool,int|input argument type is not supported: disparity UMat|
-|True|cv::resize|Mat,Mat,Size,double,double,int||
-|False|cv::resize|UMat,UMat,Size,double,double,int|input argument type is not supported: src UMat|
-|True|cv::resizeWindow|String,int,int||
-|True|cv::resizeWindow|String,Size||
-|True|cv::rotate|Mat,Mat,int||
-|False|cv::rotate|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::rotatedRectangleIntersection|RotatedRect,RotatedRect,Mat||
-|False|cv::rotatedRectangleIntersection|RotatedRect,RotatedRect,UMat|input argument type is not supported: intersectingRegion UMat|
-|True|cv::sampsonDistance|Mat,Mat,Mat||
-|False|cv::sampsonDistance|UMat,UMat,UMat|input argument type is not supported: pt1 UMat|
-|True|cv::scaleAdd|Mat,double,Mat,Mat||
-|False|cv::scaleAdd|UMat,double,UMat,UMat|input argument type is not supported: src1 UMat|
-|True|cv::seamlessClone|Mat,Mat,Mat,Point,Mat,int||
-|False|cv::seamlessClone|UMat,UMat,UMat,Point,UMat,int|input argument type is not supported: src UMat|
-|False|cv::selectROI|String,Mat,bool,bool|retval type is not supported: Rect|
-|False|cv::selectROI|String,UMat,bool,bool|retval type is not supported: Rect|
-|False|cv::selectROI|Mat,bool,bool|retval type is not supported: Rect|
-|False|cv::selectROI|UMat,bool,bool|retval type is not supported: Rect|
-|False|cv::selectROIs|String,Mat,vector_Rect,bool,bool|input argument type is not supported: boundingBoxes vector_Rect|
-|False|cv::selectROIs|String,UMat,vector_Rect,bool,bool|input argument type is not supported: img UMat|
-|True|cv::sepFilter2D|Mat,Mat,int,Mat,Mat,Point,double,int||
-|False|cv::sepFilter2D|UMat,UMat,int,UMat,UMat,Point,double,int|input argument type is not supported: src UMat|
-|True|cv::setIdentity|Mat,Scalar||
-|False|cv::setIdentity|UMat,Scalar|input argument type is not supported: mtx UMat|
-|True|cv::setNumThreads|int||
-|True|cv::setRNGSeed|int||
-|True|cv::setTrackbarMax|String,String,int||
-|True|cv::setTrackbarMin|String,String,int||
-|True|cv::setTrackbarPos|String,String,int||
-|True|cv::setUseOpenVX|bool||
-|True|cv::setUseOptimized|bool||
-|True|cv::setWindowProperty|String,int,double||
-|True|cv::setWindowTitle|String,String||
-|True|cv::solve|Mat,Mat,Mat,int||
-|False|cv::solve|UMat,UMat,UMat,int|input argument type is not supported: src1 UMat|
-|True|cv::solveCubic|Mat,Mat||
-|False|cv::solveCubic|UMat,UMat|input argument type is not supported: coeffs UMat|
-|True|cv::solveLP|Mat,Mat,Mat||
-|False|cv::solveLP|UMat,UMat,UMat|input argument type is not supported: Func UMat|
-|True|cv::solveP3P|Mat,Mat,Mat,Mat,vector_Mat,vector_Mat,int||
-|False|cv::solveP3P|UMat,UMat,UMat,UMat,vector_UMat,vector_UMat,int|input argument type is not supported: objectPoints UMat|
-|True|cv::solvePnP|Mat,Mat,Mat,Mat,Mat,Mat,bool,int||
-|False|cv::solvePnP|UMat,UMat,UMat,UMat,UMat,UMat,bool,int|input argument type is not supported: objectPoints UMat|
-|False|cv::solvePnPGeneric|Mat,Mat,Mat,Mat,vector_Mat,vector_Mat,bool,SolvePnPMethod,Mat,Mat,Mat|input argument type is not supported: flags SolvePnPMethod|
-|False|cv::solvePnPGeneric|UMat,UMat,UMat,UMat,vector_UMat,vector_UMat,bool,SolvePnPMethod,UMat,UMat,UMat|input argument type is not supported: objectPoints UMat|
-|True|cv::solvePnPRansac|Mat,Mat,Mat,Mat,Mat,Mat,bool,int,float,double,Mat,int||
-|False|cv::solvePnPRansac|UMat,UMat,UMat,UMat,UMat,UMat,bool,int,float,double,UMat,int|input argument type is not supported: objectPoints UMat|
-|False|cv::solvePnPRefineLM|Mat,Mat,Mat,Mat,Mat,Mat,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::solvePnPRefineLM|UMat,UMat,UMat,UMat,UMat,UMat,TermCriteria|input argument type is not supported: objectPoints UMat|
-|False|cv::solvePnPRefineVVS|Mat,Mat,Mat,Mat,Mat,Mat,TermCriteria,double|input argument type is not supported: criteria TermCriteria|
-|False|cv::solvePnPRefineVVS|UMat,UMat,UMat,UMat,UMat,UMat,TermCriteria,double|input argument type is not supported: objectPoints UMat|
-|True|cv::solvePoly|Mat,Mat,int||
-|False|cv::solvePoly|UMat,UMat,int|input argument type is not supported: coeffs UMat|
-|True|cv::sort|Mat,Mat,int||
-|False|cv::sort|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::sortIdx|Mat,Mat,int||
-|False|cv::sortIdx|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::spatialGradient|Mat,Mat,Mat,int,int||
-|False|cv::spatialGradient|UMat,UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::split|Mat,vector_Mat||
-|False|cv::split|UMat,vector_UMat|input argument type is not supported: m UMat|
-|True|cv::sqrBoxFilter|Mat,Mat,int,Size,Point,bool,int||
-|False|cv::sqrBoxFilter|UMat,UMat,int,Size,Point,bool,int|input argument type is not supported: src UMat|
-|True|cv::sqrt|Mat,Mat||
-|False|cv::sqrt|UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::startWindowThread|||
-|False|cv::stereoCalibrate|vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,int,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::stereoCalibrate|vector_UMat,vector_UMat,vector_UMat,UMat,UMat,UMat,UMat,Size,UMat,UMat,UMat,UMat,int,TermCriteria|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::stereoCalibrate|vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,Mat,int,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::stereoCalibrate|vector_UMat,vector_UMat,vector_UMat,UMat,UMat,UMat,UMat,Size,UMat,UMat,UMat,UMat,UMat,int,TermCriteria|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::stereoRectify|Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,Mat,Mat,Mat,int,double,Size,Rect*,Rect*|input argument type is not supported: validPixROI1 Rect*|
-|False|cv::stereoRectify|UMat,UMat,UMat,UMat,Size,UMat,UMat,UMat,UMat,UMat,UMat,UMat,int,double,Size,Rect*,Rect*|input argument type is not supported: cameraMatrix1 UMat|
-|True|cv::stereoRectifyUncalibrated|Mat,Mat,Mat,Size,Mat,Mat,double||
-|False|cv::stereoRectifyUncalibrated|UMat,UMat,UMat,Size,UMat,UMat,double|input argument type is not supported: points1 UMat|
-|True|cv::stylization|Mat,Mat,float,float||
-|False|cv::stylization|UMat,UMat,float,float|input argument type is not supported: src UMat|
-|True|cv::subtract|Mat,Mat,Mat,Mat,int||
-|False|cv::subtract|UMat,UMat,UMat,UMat,int|input argument type is not supported: src1 UMat|
-|False|cv::sum|Mat|retval type is not supported: Scalar|
-|False|cv::sum|UMat|retval type is not supported: Scalar|
-|True|cv::textureFlattening|Mat,Mat,Mat,float,float,int||
-|False|cv::textureFlattening|UMat,UMat,UMat,float,float,int|input argument type is not supported: src UMat|
-|True|cv::threshold|Mat,Mat,double,double,int||
-|False|cv::threshold|UMat,UMat,double,double,int|input argument type is not supported: src UMat|
-|False|cv::trace|Mat|retval type is not supported: Scalar|
-|False|cv::trace|UMat|retval type is not supported: Scalar|
-|True|cv::transform|Mat,Mat,Mat||
-|False|cv::transform|UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::transpose|Mat,Mat||
-|False|cv::transpose|UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::triangulatePoints|Mat,Mat,Mat,Mat,Mat||
-|False|cv::triangulatePoints|UMat,UMat,UMat,UMat,UMat|input argument type is not supported: projMatr1 UMat|
-|True|cv::undistort|Mat,Mat,Mat,Mat,Mat||
-|False|cv::undistort|UMat,UMat,UMat,UMat,UMat|input argument type is not supported: src UMat|
-|True|cv::undistortPoints|Mat,Mat,Mat,Mat,Mat,Mat||
-|False|cv::undistortPoints|UMat,UMat,UMat,UMat,UMat,UMat|input argument type is not supported: src UMat|
-|False|cv::undistortPoints|Mat,Mat,Mat,Mat,Mat,Mat,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::undistortPoints|UMat,UMat,UMat,UMat,UMat,UMat,TermCriteria|input argument type is not supported: src UMat|
-|True|cv::useOpenVX|||
-|True|cv::useOptimized|||
-|True|cv::validateDisparity|Mat,Mat,int,int,int||
-|False|cv::validateDisparity|UMat,UMat,int,int,int|input argument type is not supported: disparity UMat|
-|True|cv::vconcat|vector_Mat,Mat||
-|False|cv::vconcat|vector_UMat,UMat|input argument type is not supported: src vector_UMat|
-|True|cv::waitKey|int||
-|True|cv::waitKeyEx|int||
-|True|cv::warpAffine|Mat,Mat,Mat,Size,int,int,Scalar||
-|False|cv::warpAffine|UMat,UMat,UMat,Size,int,int,Scalar|input argument type is not supported: src UMat|
-|True|cv::warpPerspective|Mat,Mat,Mat,Size,int,int,Scalar||
-|False|cv::warpPerspective|UMat,UMat,UMat,Size,int,int,Scalar|input argument type is not supported: src UMat|
-|True|cv::warpPolar|Mat,Mat,Size,Point2f,double,int||
-|False|cv::warpPolar|UMat,UMat,Size,Point2f,double,int|input argument type is not supported: src UMat|
-|True|cv::watershed|Mat,Mat||
-|False|cv::watershed|UMat,UMat|input argument type is not supported: image UMat|
-|True|cv::writeOpticalFlow|String,Mat||
-|False|cv::writeOpticalFlow|String,UMat|input argument type is not supported: flow UMat|
-|False|cv::aruco::Board::create|vector_Mat,Ptr<Dictionary>,Mat|retval type is not supported: Ptr<Board>|
-|False|cv::aruco::Board::create|vector_UMat,Ptr<Dictionary>,UMat|retval type is not supported: Ptr<Board>|
-|False|cv::aruco::CharucoBoard::create|int,int,float,float,Ptr<Dictionary>|retval type is not supported: Ptr<CharucoBoard>|
-|False|cv::aruco::DetectorParameters::create||retval type is not supported: Ptr<DetectorParameters>|
-|False|cv::aruco::Dictionary::create|int,int,int|retval type is not supported: Ptr<Dictionary>|
-|False|cv::aruco::Dictionary::create|int,int,Ptr<Dictionary>,int|retval type is not supported: Ptr<Dictionary>|
-|False|cv::aruco::Dictionary::get|int|retval type is not supported: Ptr<Dictionary>|
-|True|cv::aruco::Dictionary::getBitsFromByteList|Mat,int||
-|True|cv::aruco::Dictionary::getBitsFromByteList|Mat,int||
-|True|cv::aruco::Dictionary::getByteListFromBits|Mat||
-|True|cv::aruco::Dictionary::getByteListFromBits|Mat||
-|False|cv::aruco::GridBoard::create|int,int,float,float,Ptr<Dictionary>,int|retval type is not supported: Ptr<GridBoard>|
-|False|cv::aruco::calibrateCameraAruco|vector_Mat,Mat,Mat,Ptr<Board>,Size,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria|input argument type is not supported: board Ptr<Board>|
-|False|cv::aruco::calibrateCameraAruco|vector_UMat,UMat,UMat,Ptr<Board>,Size,UMat,UMat,vector_UMat,vector_UMat,int,TermCriteria|input argument type is not supported: corners vector_UMat|
-|False|cv::aruco::calibrateCameraAruco|vector_Mat,Mat,Mat,Ptr<Board>,Size,Mat,Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,int,TermCriteria|input argument type is not supported: board Ptr<Board>|
-|False|cv::aruco::calibrateCameraAruco|vector_UMat,UMat,UMat,Ptr<Board>,Size,UMat,UMat,vector_UMat,vector_UMat,UMat,UMat,UMat,int,TermCriteria|input argument type is not supported: corners vector_UMat|
-|False|cv::aruco::calibrateCameraCharuco|vector_Mat,vector_Mat,Ptr<CharucoBoard>,Size,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria|input argument type is not supported: board Ptr<CharucoBoard>|
-|False|cv::aruco::calibrateCameraCharuco|vector_UMat,vector_UMat,Ptr<CharucoBoard>,Size,UMat,UMat,vector_UMat,vector_UMat,int,TermCriteria|input argument type is not supported: charucoCorners vector_UMat|
-|False|cv::aruco::calibrateCameraCharuco|vector_Mat,vector_Mat,Ptr<CharucoBoard>,Size,Mat,Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,int,TermCriteria|input argument type is not supported: board Ptr<CharucoBoard>|
-|False|cv::aruco::calibrateCameraCharuco|vector_UMat,vector_UMat,Ptr<CharucoBoard>,Size,UMat,UMat,vector_UMat,vector_UMat,UMat,UMat,UMat,int,TermCriteria|input argument type is not supported: charucoCorners vector_UMat|
-|False|cv::aruco::generateCustomDictionary|int,int,int|retval type is not supported: Ptr<Dictionary>|
-|False|cv::aruco::generateCustomDictionary|int,int,Ptr<Dictionary>,int|retval type is not supported: Ptr<Dictionary>|
-|True|cv::aruco::detectCharucoDiamond|Mat,vector_Mat,Mat,float,vector_Mat,Mat,Mat,Mat||
-|False|cv::aruco::detectCharucoDiamond|UMat,vector_UMat,UMat,float,vector_UMat,UMat,UMat,UMat|input argument type is not supported: image UMat|
-|False|cv::aruco::detectMarkers|Mat,Ptr<Dictionary>,vector_Mat,Mat,Ptr<DetectorParameters>,vector_Mat,Mat,Mat|input argument type is not supported: dictionary Ptr<Dictionary>|
-|False|cv::aruco::detectMarkers|UMat,Ptr<Dictionary>,vector_UMat,UMat,Ptr<DetectorParameters>,vector_UMat,UMat,UMat|input argument type is not supported: image UMat|
-|True|cv::aruco::drawAxis|Mat,Mat,Mat,Mat,Mat,float||
-|False|cv::aruco::drawAxis|UMat,UMat,UMat,UMat,UMat,float|input argument type is not supported: image UMat|
-|True|cv::aruco::drawDetectedCornersCharuco|Mat,Mat,Mat,Scalar||
-|False|cv::aruco::drawDetectedCornersCharuco|UMat,UMat,UMat,Scalar|input argument type is not supported: image UMat|
-|True|cv::aruco::drawDetectedDiamonds|Mat,vector_Mat,Mat,Scalar||
-|False|cv::aruco::drawDetectedDiamonds|UMat,vector_UMat,UMat,Scalar|input argument type is not supported: image UMat|
-|True|cv::aruco::drawDetectedMarkers|Mat,vector_Mat,Mat,Scalar||
-|False|cv::aruco::drawDetectedMarkers|UMat,vector_UMat,UMat,Scalar|input argument type is not supported: image UMat|
-|False|cv::aruco::drawMarker|Ptr<Dictionary>,int,int,Mat,int|input argument type is not supported: dictionary Ptr<Dictionary>|
-|False|cv::aruco::drawMarker|Ptr<Dictionary>,int,int,UMat,int|input argument type is not supported: dictionary Ptr<Dictionary>|
-|False|cv::aruco::drawPlanarBoard|Ptr<Board>,Size,Mat,int,int|input argument type is not supported: board Ptr<Board>|
-|False|cv::aruco::drawPlanarBoard|Ptr<Board>,Size,UMat,int,int|input argument type is not supported: board Ptr<Board>|
-|False|cv::aruco::estimatePoseBoard|vector_Mat,Mat,Ptr<Board>,Mat,Mat,Mat,Mat,bool|input argument type is not supported: board Ptr<Board>|
-|False|cv::aruco::estimatePoseBoard|vector_UMat,UMat,Ptr<Board>,UMat,UMat,UMat,UMat,bool|input argument type is not supported: corners vector_UMat|
-|False|cv::aruco::estimatePoseCharucoBoard|Mat,Mat,Ptr<CharucoBoard>,Mat,Mat,Mat,Mat,bool|input argument type is not supported: board Ptr<CharucoBoard>|
-|False|cv::aruco::estimatePoseCharucoBoard|UMat,UMat,Ptr<CharucoBoard>,UMat,UMat,UMat,UMat,bool|input argument type is not supported: charucoCorners UMat|
-|True|cv::aruco::estimatePoseSingleMarkers|vector_Mat,float,Mat,Mat,Mat,Mat,Mat||
-|False|cv::aruco::estimatePoseSingleMarkers|vector_UMat,float,UMat,UMat,UMat,UMat,UMat|input argument type is not supported: corners vector_UMat|
-|False|cv::aruco::getBoardObjectAndImagePoints|Ptr<Board>,vector_Mat,Mat,Mat,Mat|input argument type is not supported: board Ptr<Board>|
-|False|cv::aruco::getBoardObjectAndImagePoints|Ptr<Board>,vector_UMat,UMat,UMat,UMat|input argument type is not supported: board Ptr<Board>|
-|False|cv::aruco::getPredefinedDictionary|int|retval type is not supported: Ptr<Dictionary>|
-|False|cv::aruco::interpolateCornersCharuco|vector_Mat,Mat,Mat,Ptr<CharucoBoard>,Mat,Mat,Mat,Mat,int|input argument type is not supported: board Ptr<CharucoBoard>|
-|False|cv::aruco::interpolateCornersCharuco|vector_UMat,UMat,UMat,Ptr<CharucoBoard>,UMat,UMat,UMat,UMat,int|input argument type is not supported: markerCorners vector_UMat|
-|False|cv::aruco::refineDetectedMarkers|Mat,Ptr<Board>,vector_Mat,Mat,vector_Mat,Mat,Mat,float,float,bool,Mat,Ptr<DetectorParameters>|input argument type is not supported: board Ptr<Board>|
-|False|cv::aruco::refineDetectedMarkers|UMat,Ptr<Board>,vector_UMat,UMat,vector_UMat,UMat,UMat,float,float,bool,UMat,Ptr<DetectorParameters>|input argument type is not supported: image UMat|
-|False|cv::bgsegm::createBackgroundSubtractorCNT|int,bool,int,bool|retval type is not supported: Ptr<BackgroundSubtractorCNT>|
-|False|cv::bgsegm::createBackgroundSubtractorGMG|int,double|retval type is not supported: Ptr<BackgroundSubtractorGMG>|
-|False|cv::bgsegm::createBackgroundSubtractorGSOC|int,int,float,float,int,float,float,float,float,float,float|retval type is not supported: Ptr<BackgroundSubtractorGSOC>|
-|False|cv::bgsegm::createBackgroundSubtractorLSBP|int,int,int,float,float,float,float,float,float,float,float,int,int|retval type is not supported: Ptr<BackgroundSubtractorLSBP>|
-|False|cv::bgsegm::createBackgroundSubtractorMOG|int,int,double,double|retval type is not supported: Ptr<BackgroundSubtractorMOG>|
-|False|cv::bgsegm::createSyntheticSequenceGenerator|Mat,Mat,double,double,double,double|retval type is not supported: Ptr<SyntheticSequenceGenerator>|
-|False|cv::bgsegm::createSyntheticSequenceGenerator|UMat,UMat,double,double,double,double|retval type is not supported: Ptr<SyntheticSequenceGenerator>|
-|False|cv::bioinspired::RetinaFastToneMapping::create|Size|retval type is not supported: Ptr<RetinaFastToneMapping>|
-|False|cv::bioinspired::Retina::create|Size|retval type is not supported: Ptr<Retina>|
-|False|cv::bioinspired::Retina::create|Size,bool,int,bool,float,float|retval type is not supported: Ptr<Retina>|
-|False|cv::bioinspired::TransientAreasSegmentationModule::create|Size|retval type is not supported: Ptr<TransientAreasSegmentationModule>|
-|False|cv::cuda::Event::elapsedTime|Event,Event|input argument type is not supported: start Event|
-|False|cv::cuda::GpuMat::defaultAllocator||retval type is not supported: GpuMat::Allocator*|
-|False|cv::cuda::GpuMat::setDefaultAllocator|GpuMat_Allocator*|input argument type is not supported: allocator GpuMat_Allocator*|
-|False|cv::cuda::Stream::Null||retval type is not supported: Stream|
-|True|cv::cuda::TargetArchs::has|int,int||
-|True|cv::cuda::TargetArchs::hasBin|int,int||
-|True|cv::cuda::TargetArchs::hasEqualOrGreater|int,int||
-|True|cv::cuda::TargetArchs::hasEqualOrGreaterBin|int,int||
-|True|cv::cuda::TargetArchs::hasEqualOrGreaterPtx|int,int||
-|True|cv::cuda::TargetArchs::hasEqualOrLessPtx|int,int||
-|True|cv::cuda::TargetArchs::hasPtx|int,int||
-|True|cv::cuda::createContinuous|int,int,int,Mat||
-|False|cv::cuda::createContinuous|int,int,int,cuda::GpuMat|input argument type is not supported: arr cuda::GpuMat|
-|False|cv::cuda::createContinuous|int,int,int,UMat|input argument type is not supported: arr UMat|
-|True|cv::cuda::ensureSizeIsEnough|int,int,int,Mat||
-|False|cv::cuda::ensureSizeIsEnough|int,int,int,cuda::GpuMat|input argument type is not supported: arr cuda::GpuMat|
-|False|cv::cuda::ensureSizeIsEnough|int,int,int,UMat|input argument type is not supported: arr UMat|
-|True|cv::cuda::getCudaEnabledDeviceCount|||
-|True|cv::cuda::getDevice|||
-|True|cv::cuda::printCudaDeviceInfo|int||
-|True|cv::cuda::printShortCudaDeviceInfo|int||
-|True|cv::cuda::registerPageLocked|Mat||
-|True|cv::cuda::registerPageLocked|Mat||
-|True|cv::cuda::registerPageLocked|Mat||
-|True|cv::cuda::resetDevice|||
-|True|cv::cuda::setBufferPoolConfig|int,size_t,int||
-|True|cv::cuda::setBufferPoolUsage|bool||
-|True|cv::cuda::setDevice|int||
-|True|cv::cuda::unregisterPageLocked|Mat||
-|True|cv::cuda::unregisterPageLocked|Mat||
-|True|cv::cuda::unregisterPageLocked|Mat||
-|False|cv::detail::BestOf2NearestMatcher::create|bool,float,int,int|retval type is not supported: Ptr<BestOf2NearestMatcher>|
-|False|cv::detail::Blender::createDefault|int,bool|retval type is not supported: Ptr<Blender>|
-|False|cv::detail::ExposureCompensator::createDefault|int|retval type is not supported: Ptr<ExposureCompensator>|
-|False|cv::detail::SeamFinder::createDefault|int|retval type is not supported: Ptr<SeamFinder>|
-|False|cv::detail::Timelapser::createDefault|int|retval type is not supported: Ptr<Timelapser>|
-|True|cv::detail::calibrateRotatingCamera|vector_Mat,Mat||
-|True|cv::detail::calibrateRotatingCamera|vector_Mat,Mat||
-|False|cv::detail::computeImageFeatures|Ptr<Feature2D>,vector_Mat,vector_ImageFeatures,vector_Mat|input argument type is not supported: featuresFinder Ptr<Feature2D>|
-|False|cv::detail::computeImageFeatures|Ptr<Feature2D>,vector_UMat,vector_ImageFeatures,vector_UMat|input argument type is not supported: featuresFinder Ptr<Feature2D>|
-|False|cv::detail::computeImageFeatures|Ptr<Feature2D>,Mat,ImageFeatures,Mat|input argument type is not supported: featuresFinder Ptr<Feature2D>|
-|False|cv::detail::computeImageFeatures|Ptr<Feature2D>,UMat,ImageFeatures,UMat|input argument type is not supported: featuresFinder Ptr<Feature2D>|
-|False|cv::detail::createLaplacePyr|Mat,int,vector_UMat|input argument type is not supported: pyr vector_UMat|
-|False|cv::detail::createLaplacePyr|UMat,int,vector_UMat|input argument type is not supported: img UMat|
-|False|cv::detail::createLaplacePyrGpu|Mat,int,vector_UMat|input argument type is not supported: pyr vector_UMat|
-|False|cv::detail::createLaplacePyrGpu|UMat,int,vector_UMat|input argument type is not supported: img UMat|
-|True|cv::detail::createWeightMap|Mat,float,Mat||
-|False|cv::detail::createWeightMap|UMat,float,UMat|input argument type is not supported: mask UMat|
-|True|cv::detail::focalsFromHomography|Mat,double,double,bool,bool||
-|True|cv::detail::focalsFromHomography|Mat,double,double,bool,bool||
-|False|cv::detail::leaveBiggestComponent|vector_ImageFeatures,vector_MatchesInfo,float|retval type is not supported: std::vector<int>|
-|False|cv::detail::matchesGraphAsString|vector_String,vector_MatchesInfo,float|retval type is not supported: String|
-|True|cv::detail::normalizeUsingWeightMap|Mat,Mat||
-|False|cv::detail::normalizeUsingWeightMap|UMat,UMat|input argument type is not supported: weight UMat|
-|True|cv::detail::overlapRoi|Point,Point,Size,Size,Rect||
-|False|cv::detail::restoreImageFromLaplacePyr|vector_UMat|input argument type is not supported: pyr vector_UMat|
-|False|cv::detail::restoreImageFromLaplacePyrGpu|vector_UMat|input argument type is not supported: pyr vector_UMat|
-|False|cv::detail::resultRoi|vector_Point,vector_UMat|retval type is not supported: Rect|
-|False|cv::detail::resultRoi|vector_Point,vector_Size|retval type is not supported: Rect|
-|False|cv::detail::resultRoiIntersection|vector_Point,vector_Size|retval type is not supported: Rect|
-|True|cv::detail::resultTl|vector_Point||
-|True|cv::detail::selectRandomSubset|int,int,vector_int||
-|True|cv::detail::stitchingLogLevel|||
-|False|cv::detail::waveCorrect|vector_Mat,WaveCorrectKind|input argument type is not supported: kind WaveCorrectKind|
-|False|cv::detail::waveCorrect|vector_Mat,WaveCorrectKind|input argument type is not supported: kind WaveCorrectKind|
-|False|cv::dnn::NMSBoxes|vector_Rect,vector_float,float,float,vector_int,float,int|input argument type is not supported: bboxes vector_Rect|
-|False|cv::dnn::NMSBoxes|vector_Rect2d,vector_float,float,float,vector_int,float,int|input argument type is not supported: bboxes vector_Rect2d|
-|False|cv::dnn::NMSBoxes|vector_RotatedRect,vector_float,float,float,vector_int,float,int|input argument type is not supported: bboxes vector_RotatedRect|
-|False|cv::dnn::Net::readFromModelOptimizer|String,String|retval type is not supported: Net|
-|False|cv::dnn::Net::readFromModelOptimizer|vector_uchar,vector_uchar|retval type is not supported: Net|
-|True|cv::dnn::blobFromImage|Mat,double,Size,Scalar,bool,bool,int||
-|False|cv::dnn::blobFromImage|UMat,double,Size,Scalar,bool,bool,int|input argument type is not supported: image UMat|
-|True|cv::dnn::blobFromImages|vector_Mat,double,Size,Scalar,bool,bool,int||
-|False|cv::dnn::blobFromImages|vector_UMat,double,Size,Scalar,bool,bool,int|input argument type is not supported: images vector_UMat|
-|True|cv::dnn::imagesFromBlob|Mat,vector_Mat||
-|False|cv::dnn::imagesFromBlob|Mat,vector_UMat|input argument type is not supported: images_ vector_UMat|
-|False|cv::dnn::readNet|String,String,String|retval type is not supported: Net|
-|False|cv::dnn::readNet|String,vector_uchar,vector_uchar|retval type is not supported: Net|
-|False|cv::dnn::readNetFromCaffe|String,String|retval type is not supported: Net|
-|False|cv::dnn::readNetFromCaffe|vector_uchar,vector_uchar|retval type is not supported: Net|
-|False|cv::dnn::readNetFromDarknet|String,String|retval type is not supported: Net|
-|False|cv::dnn::readNetFromDarknet|vector_uchar,vector_uchar|retval type is not supported: Net|
-|False|cv::dnn::readNetFromModelOptimizer|String,String|retval type is not supported: Net|
-|False|cv::dnn::readNetFromModelOptimizer|vector_uchar,vector_uchar|retval type is not supported: Net|
-|False|cv::dnn::readNetFromONNX|String|retval type is not supported: Net|
-|False|cv::dnn::readNetFromONNX|vector_uchar|retval type is not supported: Net|
-|False|cv::dnn::readNetFromTensorflow|String,String|retval type is not supported: Net|
-|False|cv::dnn::readNetFromTensorflow|vector_uchar,vector_uchar|retval type is not supported: Net|
-|False|cv::dnn::readNetFromTorch|String,bool,bool|retval type is not supported: Net|
-|True|cv::dnn::readTensorFromONNX|String||
-|True|cv::dnn::readTorchBlob|String,bool||
-|False|cv::dnn::shrinkCaffeModel|String,String,vector_String|input argument type is not supported: layersTypes vector_String|
-|True|cv::dnn::writeTextGraph|String,String||
-|False|cv::dynafu::DynaFu::create|Ptr<Params>|retval type is not supported: Ptr<DynaFu>|
-|False|cv::dynafu::Params::coarseParams||retval type is not supported: Ptr<Params>|
-|False|cv::dynafu::Params::defaultParams||retval type is not supported: Ptr<Params>|
-|False|cv::face::BIF::create|int,int|retval type is not supported: Ptr<BIF>|
-|False|cv::face::EigenFaceRecognizer::create|int,double|retval type is not supported: Ptr<EigenFaceRecognizer>|
-|False|cv::face::FisherFaceRecognizer::create|int,double|retval type is not supported: Ptr<FisherFaceRecognizer>|
-|False|cv::face::LBPHFaceRecognizer::create|int,int,int,int,double|retval type is not supported: Ptr<LBPHFaceRecognizer>|
-|False|cv::face::MACE::create|int|retval type is not supported: cv::Ptr<MACE>|
-|False|cv::face::MACE::load|String,String|retval type is not supported: cv::Ptr<MACE>|
-|False|cv::face::StandardCollector::create|double|retval type is not supported: Ptr<StandardCollector>|
-|False|cv::face::createFacemarkAAM||retval type is not supported: Ptr<Facemark>|
-|False|cv::face::createFacemarkKazemi||retval type is not supported: Ptr<Facemark>|
-|False|cv::face::createFacemarkLBF||retval type is not supported: Ptr<Facemark>|
-|True|cv::face::drawFacemarks|Mat,Mat,Scalar||
-|False|cv::face::drawFacemarks|UMat,UMat,Scalar|input argument type is not supported: image UMat|
-|True|cv::face::getFacesHAAR|Mat,Mat,String||
-|False|cv::face::getFacesHAAR|UMat,UMat,String|input argument type is not supported: image UMat|
-|False|cv::face::loadDatasetList|String,String,vector_String,vector_String|input argument type is not supported: images vector_String|
-|True|cv::face::loadFacePoints|String,Mat,float||
-|False|cv::face::loadFacePoints|String,UMat,float|input argument type is not supported: points UMat|
-|False|cv::face::loadTrainingData|String,vector_String,Mat,char,float|input argument type is not supported: images vector_String|
-|False|cv::face::loadTrainingData|String,vector_String,UMat,char,float|input argument type is not supported: images vector_String|
-|False|cv::face::loadTrainingData|String,String,vector_String,Mat,float|input argument type is not supported: images vector_String|
-|False|cv::face::loadTrainingData|String,String,vector_String,UMat,float|input argument type is not supported: images vector_String|
-|False|cv::face::loadTrainingData|vector_String,vector_vector_Point2f,vector_String|input argument type is not supported: filename vector_String|
-|False|cv::fisheye::calibrate|vector_Mat,vector_Mat,Size,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::fisheye::calibrate|vector_UMat,vector_UMat,Size,UMat,UMat,vector_UMat,vector_UMat,int,TermCriteria|input argument type is not supported: objectPoints vector_UMat|
-|True|cv::fisheye::distortPoints|Mat,Mat,Mat,Mat,double||
-|False|cv::fisheye::distortPoints|UMat,UMat,UMat,UMat,double|input argument type is not supported: undistorted UMat|
-|True|cv::fisheye::estimateNewCameraMatrixForUndistortRectify|Mat,Mat,Size,Mat,Mat,double,Size,double||
-|False|cv::fisheye::estimateNewCameraMatrixForUndistortRectify|UMat,UMat,Size,UMat,UMat,double,Size,double|input argument type is not supported: K UMat|
-|True|cv::fisheye::initUndistortRectifyMap|Mat,Mat,Mat,Mat,Size,int,Mat,Mat||
-|False|cv::fisheye::initUndistortRectifyMap|UMat,UMat,UMat,UMat,Size,int,UMat,UMat|input argument type is not supported: K UMat|
-|True|cv::fisheye::projectPoints|Mat,Mat,Mat,Mat,Mat,Mat,double,Mat||
-|False|cv::fisheye::projectPoints|UMat,UMat,UMat,UMat,UMat,UMat,double,UMat|input argument type is not supported: objectPoints UMat|
-|False|cv::fisheye::stereoCalibrate|vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Size,Mat,Mat,int,TermCriteria|input argument type is not supported: criteria TermCriteria|
-|False|cv::fisheye::stereoCalibrate|vector_UMat,vector_UMat,vector_UMat,UMat,UMat,UMat,UMat,Size,UMat,UMat,int,TermCriteria|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::fisheye::stereoRectify|Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,Mat,Mat,Mat,int,Size,double,double|too many mandatory arguments: 13|
-|False|cv::fisheye::stereoRectify|UMat,UMat,UMat,UMat,Size,UMat,UMat,UMat,UMat,UMat,UMat,UMat,int,Size,double,double|input argument type is not supported: K1 UMat|
-|True|cv::fisheye::undistortImage|Mat,Mat,Mat,Mat,Mat,Size||
-|False|cv::fisheye::undistortImage|UMat,UMat,UMat,UMat,UMat,Size|input argument type is not supported: distorted UMat|
-|True|cv::fisheye::undistortPoints|Mat,Mat,Mat,Mat,Mat,Mat||
-|False|cv::fisheye::undistortPoints|UMat,UMat,UMat,UMat,UMat,UMat|input argument type is not supported: distorted UMat|
-|False|cv::freetype::createFreeType2||retval type is not supported: Ptr<FreeType2>|
-|True|cv::ft::FT02D_FL_process|Mat,int,Mat||
-|False|cv::ft::FT02D_FL_process|UMat,int,UMat|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT02D_FL_process_float|Mat,int,Mat||
-|False|cv::ft::FT02D_FL_process_float|UMat,int,UMat|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT02D_components|Mat,Mat,Mat,Mat||
-|False|cv::ft::FT02D_components|UMat,UMat,UMat,UMat|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT02D_inverseFT|Mat,Mat,Mat,int,int||
-|False|cv::ft::FT02D_inverseFT|UMat,UMat,UMat,int,int|input argument type is not supported: components UMat|
-|True|cv::ft::FT02D_iteration|Mat,Mat,Mat,Mat,Mat,bool||
-|False|cv::ft::FT02D_iteration|UMat,UMat,UMat,UMat,UMat,bool|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT02D_process|Mat,Mat,Mat,Mat||
-|False|cv::ft::FT02D_process|UMat,UMat,UMat,UMat|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT12D_components|Mat,Mat,Mat||
-|False|cv::ft::FT12D_components|UMat,UMat,UMat|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT12D_createPolynomMatrixHorizontal|int,Mat,int||
-|False|cv::ft::FT12D_createPolynomMatrixHorizontal|int,UMat,int|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT12D_createPolynomMatrixVertical|int,Mat,int||
-|False|cv::ft::FT12D_createPolynomMatrixVertical|int,UMat,int|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT12D_inverseFT|Mat,Mat,Mat,int,int||
-|False|cv::ft::FT12D_inverseFT|UMat,UMat,UMat,int,int|input argument type is not supported: components UMat|
-|True|cv::ft::FT12D_polynomial|Mat,Mat,Mat,Mat,Mat,Mat,Mat||
-|False|cv::ft::FT12D_polynomial|UMat,UMat,UMat,UMat,UMat,UMat,UMat|input argument type is not supported: matrix UMat|
-|True|cv::ft::FT12D_process|Mat,Mat,Mat,Mat||
-|False|cv::ft::FT12D_process|UMat,UMat,UMat,UMat|input argument type is not supported: matrix UMat|
-|True|cv::ft::createKernel|int,int,Mat,int||
-|False|cv::ft::createKernel|int,int,UMat,int|input argument type is not supported: kernel UMat|
-|True|cv::ft::createKernel|Mat,Mat,Mat,int||
-|False|cv::ft::createKernel|UMat,UMat,UMat,int|input argument type is not supported: A UMat|
-|True|cv::ft::filter|Mat,Mat,Mat||
-|False|cv::ft::filter|UMat,UMat,UMat|input argument type is not supported: image UMat|
-|True|cv::ft::inpaint|Mat,Mat,Mat,int,int,int||
-|False|cv::ft::inpaint|UMat,UMat,UMat,int,int,int|input argument type is not supported: image UMat|
-|False|cv::hfs::HfsSegment::create|int,int,float,int,float,int,float,int,int|retval type is not supported: Ptr<HfsSegment>|
-|False|cv::img_hash::AverageHash::create||retval type is not supported: Ptr<AverageHash>|
-|False|cv::img_hash::BlockMeanHash::create|int|retval type is not supported: Ptr<BlockMeanHash>|
-|False|cv::img_hash::ColorMomentHash::create||retval type is not supported: Ptr<ColorMomentHash>|
-|False|cv::img_hash::MarrHildrethHash::create|float,float|retval type is not supported: Ptr<MarrHildrethHash>|
-|False|cv::img_hash::PHash::create||retval type is not supported: Ptr<PHash>|
-|False|cv::img_hash::RadialVarianceHash::create|double,int|retval type is not supported: Ptr<RadialVarianceHash>|
-|True|cv::img_hash::averageHash|Mat,Mat||
-|False|cv::img_hash::averageHash|UMat,UMat|input argument type is not supported: inputArr UMat|
-|True|cv::img_hash::blockMeanHash|Mat,Mat,int||
-|False|cv::img_hash::blockMeanHash|UMat,UMat,int|input argument type is not supported: inputArr UMat|
-|True|cv::img_hash::colorMomentHash|Mat,Mat||
-|False|cv::img_hash::colorMomentHash|UMat,UMat|input argument type is not supported: inputArr UMat|
-|True|cv::img_hash::marrHildrethHash|Mat,Mat,float,float||
-|False|cv::img_hash::marrHildrethHash|UMat,UMat,float,float|input argument type is not supported: inputArr UMat|
-|True|cv::img_hash::pHash|Mat,Mat||
-|False|cv::img_hash::pHash|UMat,UMat|input argument type is not supported: inputArr UMat|
-|True|cv::img_hash::radialVarianceHash|Mat,Mat,double,int||
-|False|cv::img_hash::radialVarianceHash|UMat,UMat,double,int|input argument type is not supported: inputArr UMat|
-|False|cv::ipp::getIppVersion||retval type is not supported: String|
-|True|cv::ipp::setUseIPP|bool||
-|True|cv::ipp::setUseIPP_NotExact|bool||
-|True|cv::ipp::useIPP|||
-|True|cv::ipp::useIPP_NotExact|||
-|False|cv::kinfu::KinFu::create|Ptr<Params>|retval type is not supported: Ptr<KinFu>|
-|False|cv::kinfu::Params::coarseParams||retval type is not supported: Ptr<Params>|
-|False|cv::kinfu::Params::defaultParams||retval type is not supported: Ptr<Params>|
-|False|cv::line_descriptor::BinaryDescriptor::createBinaryDescriptor||retval type is not supported: Ptr<BinaryDescriptor>|
-|False|cv::line_descriptor::LSDDetector::createLSDDetector||retval type is not supported: Ptr<LSDDetector>|
-|False|cv::line_descriptor::LSDDetector::createLSDDetector|LSDParam|retval type is not supported: Ptr<LSDDetector>|
-|False|cv::line_descriptor::drawKeylines|Mat,vector_KeyLine,Mat,Scalar,int|input argument type is not supported: keylines vector_KeyLine|
-|False|cv::line_descriptor::drawKeylines|Mat,vector_KeyLine,Mat,Scalar,int|input argument type is not supported: keylines vector_KeyLine|
-|False|cv::line_descriptor::drawLineMatches|Mat,vector_KeyLine,Mat,vector_KeyLine,vector_DMatch,Mat,Scalar,Scalar,vector_char,int|input argument type is not supported: keylines1 vector_KeyLine|
-|False|cv::line_descriptor::drawLineMatches|Mat,vector_KeyLine,Mat,vector_KeyLine,vector_DMatch,Mat,Scalar,Scalar,vector_char,int|input argument type is not supported: keylines1 vector_KeyLine|
-|False|cv::linemod::ColorGradient::create|float,size_t,float|retval type is not supported: Ptr<ColorGradient>|
-|False|cv::linemod::DepthNormal::create|int,int,size_t,int|retval type is not supported: Ptr<DepthNormal>|
-|False|cv::linemod::Modality::create|String|retval type is not supported: Ptr<Modality>|
-|False|cv::linemod::Modality::create|FileNode|retval type is not supported: Ptr<Modality>|
-|True|cv::linemod::colormap|Mat,Mat||
-|True|cv::linemod::colormap|Mat,Mat||
-|False|cv::linemod::drawFeatures|Mat,vector_Template,Point2i,int|input argument type is not supported: templates vector_Template|
-|False|cv::linemod::drawFeatures|UMat,vector_Template,Point2i,int|input argument type is not supported: img UMat|
-|False|cv::linemod::getDefaultLINE||retval type is not supported: Ptr<linemod::Detector>|
-|False|cv::linemod::getDefaultLINEMOD||retval type is not supported: Ptr<linemod::Detector>|
-|False|cv::ml::ANN_MLP::create||retval type is not supported: Ptr<ANN_MLP>|
-|False|cv::ml::ANN_MLP::load|String|retval type is not supported: Ptr<ANN_MLP>|
-|False|cv::ml::Boost::create||retval type is not supported: Ptr<Boost>|
-|False|cv::ml::Boost::load|String,String|retval type is not supported: Ptr<Boost>|
-|False|cv::ml::DTrees::create||retval type is not supported: Ptr<DTrees>|
-|False|cv::ml::DTrees::load|String,String|retval type is not supported: Ptr<DTrees>|
-|False|cv::ml::EM::create||retval type is not supported: Ptr<EM>|
-|False|cv::ml::EM::load|String,String|retval type is not supported: Ptr<EM>|
-|False|cv::ml::KNearest::create||retval type is not supported: Ptr<KNearest>|
-|False|cv::ml::KNearest::load|String|retval type is not supported: Ptr<KNearest>|
-|False|cv::ml::LogisticRegression::create||retval type is not supported: Ptr<LogisticRegression>|
-|False|cv::ml::LogisticRegression::load|String,String|retval type is not supported: Ptr<LogisticRegression>|
-|False|cv::ml::NormalBayesClassifier::create||retval type is not supported: Ptr<NormalBayesClassifier>|
-|False|cv::ml::NormalBayesClassifier::load|String,String|retval type is not supported: Ptr<NormalBayesClassifier>|
-|False|cv::ml::ParamGrid::create|double,double,double|retval type is not supported: Ptr<ParamGrid>|
-|False|cv::ml::RTrees::create||retval type is not supported: Ptr<RTrees>|
-|False|cv::ml::RTrees::load|String,String|retval type is not supported: Ptr<RTrees>|
-|False|cv::ml::SVMSGD::create||retval type is not supported: Ptr<SVMSGD>|
-|False|cv::ml::SVMSGD::load|String,String|retval type is not supported: Ptr<SVMSGD>|
-|False|cv::ml::SVM::create||retval type is not supported: Ptr<SVM>|
-|False|cv::ml::SVM::getDefaultGridPtr|int|retval type is not supported: Ptr<ParamGrid>|
-|False|cv::ml::SVM::load|String|retval type is not supported: Ptr<SVM>|
-|False|cv::ml::TrainData::create|Mat,int,Mat,Mat,Mat,Mat,Mat|retval type is not supported: Ptr<TrainData>|
-|False|cv::ml::TrainData::create|UMat,int,UMat,UMat,UMat,UMat,UMat|retval type is not supported: Ptr<TrainData>|
-|True|cv::ml::TrainData::getSubMatrix|Mat,Mat,int||
-|True|cv::ml::TrainData::getSubMatrix|Mat,Mat,int||
-|True|cv::ml::TrainData::getSubVector|Mat,Mat||
-|True|cv::ml::TrainData::getSubVector|Mat,Mat||
-|True|cv::motempl::calcGlobalOrientation|Mat,Mat,Mat,double,double||
-|False|cv::motempl::calcGlobalOrientation|UMat,UMat,UMat,double,double|input argument type is not supported: orientation UMat|
-|True|cv::motempl::calcMotionGradient|Mat,Mat,Mat,double,double,int||
-|False|cv::motempl::calcMotionGradient|UMat,UMat,UMat,double,double,int|input argument type is not supported: mhi UMat|
-|False|cv::motempl::segmentMotion|Mat,Mat,vector_Rect,double,double|input argument type is not supported: boundingRects vector_Rect|
-|False|cv::motempl::segmentMotion|UMat,UMat,vector_Rect,double,double|input argument type is not supported: mhi UMat|
-|True|cv::motempl::updateMotionHistory|Mat,Mat,double,double||
-|False|cv::motempl::updateMotionHistory|UMat,UMat,double,double|input argument type is not supported: silhouette UMat|
-|False|cv::ocl::Device::getDefault||retval type is not supported: Device|
-|True|cv::ocl::finish|||
-|True|cv::ocl::haveAmdBlas|||
-|True|cv::ocl::haveAmdFft|||
-|True|cv::ocl::haveOpenCL|||
-|True|cv::ocl::setUseOpenCL|bool||
-|True|cv::ocl::useOpenCL|||
-|False|cv::omnidir::calibrate|vector_Mat,vector_Mat,Size,Mat,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria,Mat|input argument type is not supported: criteria TermCriteria|
-|False|cv::omnidir::calibrate|vector_UMat,vector_UMat,Size,UMat,UMat,UMat,vector_UMat,vector_UMat,int,TermCriteria,UMat|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::omnidir::initUndistortRectifyMap|Mat,Mat,Mat,Mat,Mat,Size,int,Mat,Mat,int|too many mandatory arguments: 10|
-|False|cv::omnidir::initUndistortRectifyMap|UMat,UMat,UMat,UMat,UMat,Size,int,UMat,UMat,int|input argument type is not supported: K UMat|
-|True|cv::omnidir::projectPoints|Mat,Mat,Mat,Mat,Mat,double,Mat,Mat||
-|False|cv::omnidir::projectPoints|UMat,UMat,UMat,UMat,UMat,double,UMat,UMat|input argument type is not supported: objectPoints UMat|
-|False|cv::omnidir::stereoCalibrate|vector_Mat,vector_Mat,vector_Mat,Size,Size,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria,Mat|input argument type is not supported: criteria TermCriteria|
-|False|cv::omnidir::stereoCalibrate|vector_UMat,vector_UMat,vector_UMat,Size,Size,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,vector_UMat,vector_UMat,int,TermCriteria,UMat|input argument type is not supported: objectPoints vector_UMat|
-|False|cv::omnidir::stereoReconstruct|Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,int,int,int,Mat,Mat,Mat,Size,Mat,Mat,int|too many mandatory arguments: 16|
-|False|cv::omnidir::stereoReconstruct|UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,UMat,int,int,int,UMat,UMat,UMat,Size,UMat,UMat,int|input argument type is not supported: image1 UMat|
-|True|cv::omnidir::stereoRectify|Mat,Mat,Mat,Mat||
-|False|cv::omnidir::stereoRectify|UMat,UMat,UMat,UMat|input argument type is not supported: R UMat|
-|True|cv::omnidir::undistortImage|Mat,Mat,Mat,Mat,Mat,int,Mat,Size,Mat||
-|False|cv::omnidir::undistortImage|UMat,UMat,UMat,UMat,UMat,int,UMat,Size,UMat|input argument type is not supported: distorted UMat|
-|True|cv::omnidir::undistortPoints|Mat,Mat,Mat,Mat,Mat,Mat||
-|False|cv::omnidir::undistortPoints|UMat,UMat,UMat,UMat,UMat,UMat|input argument type is not supported: distorted UMat|
-|False|cv::optflow::DenseRLOFOpticalFlow::create|Ptr<RLOFOpticalFlowParameter>,float,Size,InterpolationType,int,float,float,int,int,bool,float,float,bool|retval type is not supported: Ptr<DenseRLOFOpticalFlow>|
-|False|cv::optflow::DualTVL1OpticalFlow::create|double,double,double,int,int,double,int,int,double,double,int,bool|retval type is not supported: Ptr<DualTVL1OpticalFlow>|
-|False|cv::optflow::RLOFOpticalFlowParameter::create||retval type is not supported: Ptr<RLOFOpticalFlowParameter>|
-|False|cv::optflow::SparseRLOFOpticalFlow::create|Ptr<RLOFOpticalFlowParameter>,float|retval type is not supported: Ptr<SparseRLOFOpticalFlow>|
-|False|cv::optflow::calcOpticalFlowDenseRLOF|Mat,Mat,Mat,Ptr<RLOFOpticalFlowParameter>,float,Size,InterpolationType,int,float,float,int,int,bool,float,float,bool|input argument type is not supported: rlofParam Ptr<RLOFOpticalFlowParameter>|
-|False|cv::optflow::calcOpticalFlowDenseRLOF|UMat,UMat,UMat,Ptr<RLOFOpticalFlowParameter>,float,Size,InterpolationType,int,float,float,int,int,bool,float,float,bool|input argument type is not supported: I0 UMat|
-|True|cv::optflow::calcOpticalFlowSF|Mat,Mat,Mat,int,int,int||
-|False|cv::optflow::calcOpticalFlowSF|UMat,UMat,UMat,int,int,int|input argument type is not supported: from UMat|
-|False|cv::optflow::calcOpticalFlowSF|Mat,Mat,Mat,int,int,int,double,double,int,double,double,double,int,double,double,double|too many mandatory arguments: 16|
-|False|cv::optflow::calcOpticalFlowSF|UMat,UMat,UMat,int,int,int,double,double,int,double,double,double,int,double,double,double|input argument type is not supported: from UMat|
-|False|cv::optflow::calcOpticalFlowSparseRLOF|Mat,Mat,Mat,Mat,Mat,Mat,Ptr<RLOFOpticalFlowParameter>,float|input argument type is not supported: rlofParam Ptr<RLOFOpticalFlowParameter>|
-|False|cv::optflow::calcOpticalFlowSparseRLOF|UMat,UMat,UMat,UMat,UMat,UMat,Ptr<RLOFOpticalFlowParameter>,float|input argument type is not supported: prevImg UMat|
-|True|cv::optflow::calcOpticalFlowSparseToDense|Mat,Mat,Mat,int,int,float,bool,float,float||
-|False|cv::optflow::calcOpticalFlowSparseToDense|UMat,UMat,UMat,int,int,float,bool,float,float|input argument type is not supported: from UMat|
-|False|cv::optflow::createOptFlow_DeepFlow||retval type is not supported: Ptr<DenseOpticalFlow>|
-|False|cv::optflow::createOptFlow_DenseRLOF||retval type is not supported: Ptr<DenseOpticalFlow>|
-|False|cv::optflow::createOptFlow_DualTVL1||retval type is not supported: Ptr<DualTVL1OpticalFlow>|
-|False|cv::optflow::createOptFlow_Farneback||retval type is not supported: Ptr<DenseOpticalFlow>|
-|False|cv::optflow::createOptFlow_PCAFlow||retval type is not supported: Ptr<DenseOpticalFlow>|
-|False|cv::optflow::createOptFlow_SimpleFlow||retval type is not supported: Ptr<DenseOpticalFlow>|
-|False|cv::optflow::createOptFlow_SparseRLOF||retval type is not supported: Ptr<SparseOpticalFlow>|
-|False|cv::optflow::createOptFlow_SparseToDense||retval type is not supported: Ptr<DenseOpticalFlow>|
-|False|cv::plot::Plot2d::create|Mat|retval type is not supported: Ptr<Plot2d>|
-|False|cv::plot::Plot2d::create|UMat|retval type is not supported: Ptr<Plot2d>|
-|False|cv::plot::Plot2d::create|Mat,Mat|retval type is not supported: Ptr<Plot2d>|
-|False|cv::plot::Plot2d::create|UMat,UMat|retval type is not supported: Ptr<Plot2d>|
-|True|cv::ppf_match_3d::addNoisePC|Mat,double||
-|True|cv::ppf_match_3d::addNoisePC|Mat,double||
-|False|cv::ppf_match_3d::computeNormalsPC3d|Mat,Mat,int,bool,Vec3f|input argument type is not supported: viewpoint Vec3f|
-|False|cv::ppf_match_3d::computeNormalsPC3d|Mat,Mat,int,bool,Vec3f|input argument type is not supported: viewpoint Vec3f|
-|False|cv::ppf_match_3d::getRandomPose|Matx44d|input argument type is not supported: Pose Matx44d|
-|False|cv::ppf_match_3d::loadPLYSimple|c_string,int|input argument type is not supported: fileName c_string|
-|False|cv::ppf_match_3d::samplePCByQuantization|Mat,Vec2f,Vec2f,Vec2f,float,int|input argument type is not supported: xrange Vec2f|
-|False|cv::ppf_match_3d::samplePCByQuantization|Mat,Vec2f,Vec2f,Vec2f,float,int|input argument type is not supported: xrange Vec2f|
-|False|cv::ppf_match_3d::transformPCPose|Mat,Matx44d|input argument type is not supported: Pose Matx44d|
-|False|cv::ppf_match_3d::transformPCPose|Mat,Matx44d|input argument type is not supported: Pose Matx44d|
-|False|cv::ppf_match_3d::writePLY|Mat,c_string|input argument type is not supported: fileName c_string|
-|False|cv::ppf_match_3d::writePLY|Mat,c_string|input argument type is not supported: fileName c_string|
-|False|cv::ppf_match_3d::writePLYVisibleNormals|Mat,c_string|input argument type is not supported: fileName c_string|
-|False|cv::ppf_match_3d::writePLYVisibleNormals|Mat,c_string|input argument type is not supported: fileName c_string|
-|False|cv::quality::QualityBRISQUE::compute|Mat,String,String|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualityBRISQUE::compute|UMat,String,String|retval type is not supported: cv::Scalar|
-|True|cv::quality::QualityBRISQUE::computeFeatures|Mat,Mat||
-|False|cv::quality::QualityBRISQUE::computeFeatures|UMat,UMat|input argument type is not supported: img UMat|
-|False|cv::quality::QualityBRISQUE::create|String,String|retval type is not supported: Ptr<QualityBRISQUE>|
-|False|cv::quality::QualityBRISQUE::create|Ptr<ml::SVM>,Mat|retval type is not supported: Ptr<QualityBRISQUE>|
-|False|cv::quality::QualityBRISQUE::create|Ptr<ml::SVM>,Mat|retval type is not supported: Ptr<QualityBRISQUE>|
-|False|cv::quality::QualityGMSD::compute|Mat,Mat,Mat|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualityGMSD::compute|UMat,UMat,UMat|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualityGMSD::create|Mat|retval type is not supported: Ptr<QualityGMSD>|
-|False|cv::quality::QualityGMSD::create|UMat|retval type is not supported: Ptr<QualityGMSD>|
-|False|cv::quality::QualityMSE::compute|Mat,Mat,Mat|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualityMSE::compute|UMat,UMat,UMat|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualityMSE::create|Mat|retval type is not supported: Ptr<QualityMSE>|
-|False|cv::quality::QualityMSE::create|UMat|retval type is not supported: Ptr<QualityMSE>|
-|False|cv::quality::QualityPSNR::compute|Mat,Mat,Mat,double|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualityPSNR::compute|UMat,UMat,UMat,double|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualityPSNR::create|Mat,double|retval type is not supported: Ptr<QualityPSNR>|
-|False|cv::quality::QualityPSNR::create|UMat,double|retval type is not supported: Ptr<QualityPSNR>|
-|False|cv::quality::QualitySSIM::compute|Mat,Mat,Mat|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualitySSIM::compute|UMat,UMat,UMat|retval type is not supported: cv::Scalar|
-|False|cv::quality::QualitySSIM::create|Mat|retval type is not supported: Ptr<QualitySSIM>|
-|False|cv::quality::QualitySSIM::create|UMat|retval type is not supported: Ptr<QualitySSIM>|
-|False|cv::reg::MapTypeCaster::toAffine|Ptr<Map>|retval type is not supported: Ptr<MapAffine>|
-|False|cv::reg::MapTypeCaster::toProjec|Ptr<Map>|retval type is not supported: Ptr<MapProjec>|
-|False|cv::reg::MapTypeCaster::toShift|Ptr<Map>|retval type is not supported: Ptr<MapShift>|
-|False|cv::rgbd::DepthCleaner::create|int,int,int|retval type is not supported: Ptr<DepthCleaner>|
-|False|cv::rgbd::FastICPOdometry::create|Mat,float,float,float,float,int,vector_int|retval type is not supported: Ptr<FastICPOdometry>|
-|False|cv::rgbd::FastICPOdometry::create|Mat,float,float,float,float,int,vector_int|retval type is not supported: Ptr<FastICPOdometry>|
-|False|cv::rgbd::ICPOdometry::create|Mat,float,float,float,float,vector_int,int|retval type is not supported: Ptr<ICPOdometry>|
-|False|cv::rgbd::ICPOdometry::create|Mat,float,float,float,float,vector_int,int|retval type is not supported: Ptr<ICPOdometry>|
-|False|cv::rgbd::OdometryFrame::create|Mat,Mat,Mat,Mat,int|retval type is not supported: Ptr<OdometryFrame>|
-|False|cv::rgbd::OdometryFrame::create|Mat,Mat,Mat,Mat,int|retval type is not supported: Ptr<OdometryFrame>|
-|False|cv::rgbd::Odometry::create|String|retval type is not supported: Ptr<Odometry>|
-|False|cv::rgbd::RgbdFrame::create|Mat,Mat,Mat,Mat,int|retval type is not supported: Ptr<RgbdFrame>|
-|False|cv::rgbd::RgbdFrame::create|Mat,Mat,Mat,Mat,int|retval type is not supported: Ptr<RgbdFrame>|
-|False|cv::rgbd::RgbdICPOdometry::create|Mat,float,float,float,float,vector_int,vector_float,int|retval type is not supported: Ptr<RgbdICPOdometry>|
-|False|cv::rgbd::RgbdICPOdometry::create|Mat,float,float,float,float,vector_int,vector_float,int|retval type is not supported: Ptr<RgbdICPOdometry>|
-|False|cv::rgbd::RgbdNormals::create|int,int,int,Mat,int,int|retval type is not supported: Ptr<RgbdNormals>|
-|False|cv::rgbd::RgbdNormals::create|int,int,int,UMat,int,int|retval type is not supported: Ptr<RgbdNormals>|
-|False|cv::rgbd::RgbdOdometry::create|Mat,float,float,float,vector_int,vector_float,float,int|retval type is not supported: Ptr<RgbdOdometry>|
-|False|cv::rgbd::RgbdOdometry::create|Mat,float,float,float,vector_int,vector_float,float,int|retval type is not supported: Ptr<RgbdOdometry>|
-|False|cv::rgbd::RgbdPlane::create|int,int,int,double,double,double,double|retval type is not supported: Ptr<RgbdPlane>|
-|True|cv::rgbd::depthTo3d|Mat,Mat,Mat,Mat||
-|False|cv::rgbd::depthTo3d|UMat,UMat,UMat,UMat|input argument type is not supported: depth UMat|
-|True|cv::rgbd::depthTo3dSparse|Mat,Mat,Mat,Mat||
-|False|cv::rgbd::depthTo3dSparse|UMat,UMat,UMat,UMat|input argument type is not supported: depth UMat|
-|True|cv::rgbd::registerDepth|Mat,Mat,Mat,Mat,Mat,Size,Mat,bool||
-|False|cv::rgbd::registerDepth|UMat,UMat,UMat,UMat,UMat,Size,UMat,bool|input argument type is not supported: unregisteredCameraMatrix UMat|
-|True|cv::rgbd::rescaleDepth|Mat,int,Mat||
-|False|cv::rgbd::rescaleDepth|UMat,int,UMat|input argument type is not supported: in UMat|
-|True|cv::rgbd::warpFrame|Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat||
-|False|cv::rgbd::warpFrame|Mat,Mat,Mat,Mat,Mat,Mat,UMat,UMat,UMat|input argument type is not supported: warpedImage UMat|
-|False|cv::saliency::MotionSaliencyBinWangApr2014::create||retval type is not supported: Ptr<MotionSaliencyBinWangApr2014>|
-|False|cv::saliency::ObjectnessBING::create||retval type is not supported: Ptr<ObjectnessBING>|
-|False|cv::saliency::StaticSaliencyFineGrained::create||retval type is not supported: Ptr<StaticSaliencyFineGrained>|
-|False|cv::saliency::StaticSaliencySpectralResidual::create||retval type is not supported: Ptr<StaticSaliencySpectralResidual>|
-|True|cv::samples::addSamplesDataSearchPath|String||
-|True|cv::samples::addSamplesDataSearchSubDirectory|String||
-|False|cv::samples::findFile|String,bool,bool|retval type is not supported: cv::String|
-|False|cv::samples::findFileOrKeep|String,bool|retval type is not supported: cv::String|
-|False|cv::structured_light::GrayCodePattern::create|int,int|retval type is not supported: Ptr<GrayCodePattern>|
-|False|cv::structured_light::SinusoidalPattern::create|Ptr<SinusoidalPattern::Params>|retval type is not supported: Ptr<SinusoidalPattern>|
-|False|cv::text::OCRBeamSearchDecoder::create|Ptr<OCRBeamSearchDecoder::ClassifierCallback>,String,Mat,Mat,int,int|retval type is not supported: Ptr<OCRBeamSearchDecoder>|
-|False|cv::text::OCRBeamSearchDecoder::create|Ptr<OCRBeamSearchDecoder::ClassifierCallback>,String,UMat,UMat,int,int|retval type is not supported: Ptr<OCRBeamSearchDecoder>|
-|False|cv::text::OCRBeamSearchDecoder::create|String,String,Mat,Mat,int,int|retval type is not supported: Ptr<OCRBeamSearchDecoder>|
-|False|cv::text::OCRBeamSearchDecoder::create|String,String,UMat,UMat,int,int|retval type is not supported: Ptr<OCRBeamSearchDecoder>|
-|False|cv::text::OCRHMMDecoder::create|Ptr<OCRHMMDecoder::ClassifierCallback>,String,Mat,Mat,int|retval type is not supported: Ptr<OCRHMMDecoder>|
-|False|cv::text::OCRHMMDecoder::create|Ptr<OCRHMMDecoder::ClassifierCallback>,String,UMat,UMat,int|retval type is not supported: Ptr<OCRHMMDecoder>|
-|False|cv::text::OCRHMMDecoder::create|String,String,Mat,Mat,int,int|retval type is not supported: Ptr<OCRHMMDecoder>|
-|False|cv::text::OCRHMMDecoder::create|String,String,UMat,UMat,int,int|retval type is not supported: Ptr<OCRHMMDecoder>|
-|False|cv::text::OCRTesseract::create|c_string,c_string,c_string,int,int|retval type is not supported: Ptr<OCRTesseract>|
-|False|cv::text::TextDetectorCNN::create|String,String|retval type is not supported: Ptr<TextDetectorCNN>|
-|True|cv::text::computeNMChannels|Mat,vector_Mat,int||
-|False|cv::text::computeNMChannels|UMat,vector_UMat,int|input argument type is not supported: _src UMat|
-|False|cv::text::createERFilterNM1|Ptr<ERFilter::Callback>,int,float,float,float,bool,float|retval type is not supported: Ptr<ERFilter>|
-|False|cv::text::createERFilterNM1|String,int,float,float,float,bool,float|retval type is not supported: Ptr<ERFilter>|
-|False|cv::text::createERFilterNM2|Ptr<ERFilter::Callback>,float|retval type is not supported: Ptr<ERFilter>|
-|False|cv::text::createERFilterNM2|String,float|retval type is not supported: Ptr<ERFilter>|
-|False|cv::text::createOCRHMMTransitionsTable|String,vector_String|input argument type is not supported: lexicon vector_String|
-|False|cv::text::detectRegions|Mat,Ptr<ERFilter>,Ptr<ERFilter>,vector_vector_Point|input argument type is not supported: er_filter1 Ptr<ERFilter>|
-|False|cv::text::detectRegions|UMat,Ptr<ERFilter>,Ptr<ERFilter>,vector_vector_Point|input argument type is not supported: image UMat|
-|False|cv::text::detectRegions|Mat,Ptr<ERFilter>,Ptr<ERFilter>,vector_Rect,int,String,float|input argument type is not supported: er_filter1 Ptr<ERFilter>|
-|False|cv::text::detectRegions|UMat,Ptr<ERFilter>,Ptr<ERFilter>,vector_Rect,int,String,float|input argument type is not supported: image UMat|
-|False|cv::text::erGrouping|Mat,Mat,vector_vector_Point,vector_Rect,int,String,float|input argument type is not supported: regions vector_vector_Point|
-|False|cv::text::erGrouping|UMat,UMat,vector_vector_Point,vector_Rect,int,String,float|input argument type is not supported: image UMat|
-|False|cv::text::loadClassifierNM1|String|retval type is not supported: Ptr<ERFilter::Callback>|
-|False|cv::text::loadClassifierNM2|String|retval type is not supported: Ptr<ERFilter::Callback>|
-|False|cv::text::loadOCRBeamSearchClassifierCNN|String|retval type is not supported: Ptr<OCRBeamSearchDecoder::ClassifierCallback>|
-|False|cv::text::loadOCRHMMClassifier|String,int|retval type is not supported: Ptr<OCRHMMDecoder::ClassifierCallback>|
-|False|cv::text::loadOCRHMMClassifierCNN|String|retval type is not supported: Ptr<OCRHMMDecoder::ClassifierCallback>|
-|False|cv::text::loadOCRHMMClassifierNM|String|retval type is not supported: Ptr<OCRHMMDecoder::ClassifierCallback>|
-|False|cv::utils::dumpBool|bool|retval type is not supported: String|
-|False|cv::utils::dumpCString|c_string|retval type is not supported: String|
-|False|cv::utils::dumpDouble|double|retval type is not supported: String|
-|False|cv::utils::dumpFloat|float|retval type is not supported: String|
-|False|cv::utils::dumpInputArray|Mat|retval type is not supported: String|
-|False|cv::utils::dumpInputArray|UMat|retval type is not supported: String|
-|False|cv::utils::dumpInputArrayOfArrays|vector_Mat|retval type is not supported: String|
-|False|cv::utils::dumpInputArrayOfArrays|vector_UMat|retval type is not supported: String|
-|False|cv::utils::dumpInputOutputArray|Mat|retval type is not supported: String|
-|False|cv::utils::dumpInputOutputArray|UMat|retval type is not supported: String|
-|False|cv::utils::dumpInputOutputArrayOfArrays|vector_Mat|retval type is not supported: String|
-|False|cv::utils::dumpInputOutputArrayOfArrays|vector_UMat|retval type is not supported: String|
-|False|cv::utils::dumpInt|int|retval type is not supported: String|
-|False|cv::utils::dumpSizeT|size_t|retval type is not supported: String|
-|False|cv::utils::testAsyncArray|Mat|retval type is not supported: AsyncArray|
-|False|cv::utils::testAsyncArray|UMat|retval type is not supported: AsyncArray|
-|False|cv::utils::testAsyncException||retval type is not supported: AsyncArray|
-|False|cv::videoio_registry::getBackendName|VideoCaptureAPIs|retval type is not supported: cv::String|
-|False|cv::videoio_registry::getBackends||retval type is not supported: std::vector<VideoCaptureAPIs>|
-|False|cv::videoio_registry::getCameraBackends||retval type is not supported: std::vector<VideoCaptureAPIs>|
-|False|cv::videoio_registry::getStreamBackends||retval type is not supported: std::vector<VideoCaptureAPIs>|
-|False|cv::videoio_registry::getWriterBackends||retval type is not supported: std::vector<VideoCaptureAPIs>|
-|False|cv::ximgproc::AdaptiveManifoldFilter::create||retval type is not supported: Ptr<AdaptiveManifoldFilter>|
-|True|cv::ximgproc::FastHoughTransform|Mat,Mat,int,int,int,int||
-|False|cv::ximgproc::FastHoughTransform|UMat,UMat,int,int,int,int|input argument type is not supported: src UMat|
-|True|cv::ximgproc::GradientDericheX|Mat,Mat,double,double||
-|False|cv::ximgproc::GradientDericheX|UMat,UMat,double,double|input argument type is not supported: op UMat|
-|True|cv::ximgproc::GradientDericheY|Mat,Mat,double,double||
-|False|cv::ximgproc::GradientDericheY|UMat,UMat,double,double|input argument type is not supported: op UMat|
-|False|cv::ximgproc::HoughPoint2Line|Point,Mat,int,int,int|retval type is not supported: Vec4i|
-|False|cv::ximgproc::HoughPoint2Line|Point,UMat,int,int,int|retval type is not supported: Vec4i|
-|True|cv::ximgproc::PeiLinNormalization|Mat,Mat||
-|False|cv::ximgproc::PeiLinNormalization|UMat,UMat|input argument type is not supported: I UMat|
-|False|cv::ximgproc::RidgeDetectionFilter::create|int,int,int,int,int,double,double,int|retval type is not supported: Ptr<RidgeDetectionFilter>|
-|True|cv::ximgproc::amFilter|Mat,Mat,Mat,double,double,bool||
-|False|cv::ximgproc::amFilter|UMat,UMat,UMat,double,double,bool|input argument type is not supported: joint UMat|
-|True|cv::ximgproc::anisotropicDiffusion|Mat,Mat,float,float,int||
-|False|cv::ximgproc::anisotropicDiffusion|UMat,UMat,float,float,int|input argument type is not supported: src UMat|
-|True|cv::ximgproc::bilateralTextureFilter|Mat,Mat,int,int,double,double||
-|False|cv::ximgproc::bilateralTextureFilter|UMat,UMat,int,int,double,double|input argument type is not supported: src UMat|
-|True|cv::ximgproc::colorMatchTemplate|Mat,Mat,Mat||
-|False|cv::ximgproc::colorMatchTemplate|UMat,UMat,UMat|input argument type is not supported: img UMat|
-|True|cv::ximgproc::contourSampling|Mat,Mat,int||
-|False|cv::ximgproc::contourSampling|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::ximgproc::covarianceEstimation|Mat,Mat,int,int||
-|False|cv::ximgproc::covarianceEstimation|UMat,UMat,int,int|input argument type is not supported: src UMat|
-|False|cv::ximgproc::createAMFilter|double,double,bool|retval type is not supported: Ptr<AdaptiveManifoldFilter>|
-|False|cv::ximgproc::createContourFitting|int,int|retval type is not supported: Ptr<ContourFitting>|
-|False|cv::ximgproc::createDTFilter|Mat,double,double,int,int|retval type is not supported: Ptr<DTFilter>|
-|False|cv::ximgproc::createDTFilter|UMat,double,double,int,int|retval type is not supported: Ptr<DTFilter>|
-|False|cv::ximgproc::createDisparityWLSFilter|Ptr<StereoMatcher>|retval type is not supported: Ptr<DisparityWLSFilter>|
-|False|cv::ximgproc::createDisparityWLSFilterGeneric|bool|retval type is not supported: Ptr<DisparityWLSFilter>|
-|False|cv::ximgproc::createEdgeAwareInterpolator||retval type is not supported: Ptr<EdgeAwareInterpolator>|
-|False|cv::ximgproc::createEdgeBoxes|float,float,float,float,int,float,float,float,float,float,float,float|retval type is not supported: Ptr<EdgeBoxes>|
-|False|cv::ximgproc::createFastBilateralSolverFilter|Mat,double,double,double,double,int,double|retval type is not supported: Ptr<FastBilateralSolverFilter>|
-|False|cv::ximgproc::createFastBilateralSolverFilter|UMat,double,double,double,double,int,double|retval type is not supported: Ptr<FastBilateralSolverFilter>|
-|False|cv::ximgproc::createFastGlobalSmootherFilter|Mat,double,double,double,int|retval type is not supported: Ptr<FastGlobalSmootherFilter>|
-|False|cv::ximgproc::createFastGlobalSmootherFilter|UMat,double,double,double,int|retval type is not supported: Ptr<FastGlobalSmootherFilter>|
-|False|cv::ximgproc::createFastLineDetector|int,float,double,double,int,bool|retval type is not supported: Ptr<FastLineDetector>|
-|False|cv::ximgproc::createGuidedFilter|Mat,int,double|retval type is not supported: Ptr<GuidedFilter>|
-|False|cv::ximgproc::createGuidedFilter|UMat,int,double|retval type is not supported: Ptr<GuidedFilter>|
-|True|cv::ximgproc::createQuaternionImage|Mat,Mat||
-|False|cv::ximgproc::createQuaternionImage|UMat,UMat|input argument type is not supported: img UMat|
-|False|cv::ximgproc::createRFFeatureGetter||retval type is not supported: Ptr<RFFeatureGetter>|
-|False|cv::ximgproc::createRICInterpolator||retval type is not supported: Ptr<RICInterpolator>|
-|False|cv::ximgproc::createRightMatcher|Ptr<StereoMatcher>|retval type is not supported: Ptr<StereoMatcher>|
-|False|cv::ximgproc::createStructuredEdgeDetection|String,Ptr<RFFeatureGetter>|retval type is not supported: Ptr<StructuredEdgeDetection>|
-|False|cv::ximgproc::createSuperpixelLSC|Mat,int,float|retval type is not supported: Ptr<SuperpixelLSC>|
-|False|cv::ximgproc::createSuperpixelLSC|UMat,int,float|retval type is not supported: Ptr<SuperpixelLSC>|
-|False|cv::ximgproc::createSuperpixelSEEDS|int,int,int,int,int,int,int,bool|retval type is not supported: Ptr<SuperpixelSEEDS>|
-|False|cv::ximgproc::createSuperpixelSLIC|Mat,int,int,float|retval type is not supported: Ptr<SuperpixelSLIC>|
-|False|cv::ximgproc::createSuperpixelSLIC|UMat,int,int,float|retval type is not supported: Ptr<SuperpixelSLIC>|
-|True|cv::ximgproc::dtFilter|Mat,Mat,Mat,double,double,int,int||
-|False|cv::ximgproc::dtFilter|UMat,UMat,UMat,double,double,int,int|input argument type is not supported: guide UMat|
-|True|cv::ximgproc::edgePreservingFilter|Mat,Mat,int,double||
-|False|cv::ximgproc::edgePreservingFilter|UMat,UMat,int,double|input argument type is not supported: src UMat|
-|True|cv::ximgproc::fastBilateralSolverFilter|Mat,Mat,Mat,Mat,double,double,double,double,int,double||
-|False|cv::ximgproc::fastBilateralSolverFilter|UMat,UMat,UMat,UMat,double,double,double,double,int,double|input argument type is not supported: guide UMat|
-|True|cv::ximgproc::fastGlobalSmootherFilter|Mat,Mat,Mat,double,double,double,int||
-|False|cv::ximgproc::fastGlobalSmootherFilter|UMat,UMat,UMat,double,double,double,int|input argument type is not supported: guide UMat|
-|True|cv::ximgproc::fourierDescriptor|Mat,Mat,int,int||
-|False|cv::ximgproc::fourierDescriptor|UMat,UMat,int,int|input argument type is not supported: src UMat|
-|True|cv::ximgproc::guidedFilter|Mat,Mat,Mat,int,double,int||
-|False|cv::ximgproc::guidedFilter|UMat,UMat,UMat,int,double,int|input argument type is not supported: guide UMat|
-|True|cv::ximgproc::jointBilateralFilter|Mat,Mat,Mat,int,double,double,int||
-|False|cv::ximgproc::jointBilateralFilter|UMat,UMat,UMat,int,double,double,int|input argument type is not supported: joint UMat|
-|True|cv::ximgproc::l0Smooth|Mat,Mat,double,double||
-|False|cv::ximgproc::l0Smooth|UMat,UMat,double,double|input argument type is not supported: src UMat|
-|True|cv::ximgproc::niBlackThreshold|Mat,Mat,double,int,int,double,int||
-|False|cv::ximgproc::niBlackThreshold|UMat,UMat,double,int,int,double,int|input argument type is not supported: _src UMat|
-|True|cv::ximgproc::qconj|Mat,Mat||
-|False|cv::ximgproc::qconj|UMat,UMat|input argument type is not supported: qimg UMat|
-|True|cv::ximgproc::qdft|Mat,Mat,int,bool||
-|False|cv::ximgproc::qdft|UMat,UMat,int,bool|input argument type is not supported: img UMat|
-|True|cv::ximgproc::qmultiply|Mat,Mat,Mat||
-|False|cv::ximgproc::qmultiply|UMat,UMat,UMat|input argument type is not supported: src1 UMat|
-|True|cv::ximgproc::qunitary|Mat,Mat||
-|False|cv::ximgproc::qunitary|UMat,UMat|input argument type is not supported: qimg UMat|
-|True|cv::ximgproc::rollingGuidanceFilter|Mat,Mat,int,double,double,int,int||
-|False|cv::ximgproc::rollingGuidanceFilter|UMat,UMat,int,double,double,int,int|input argument type is not supported: src UMat|
-|True|cv::ximgproc::thinning|Mat,Mat,int||
-|False|cv::ximgproc::thinning|UMat,UMat,int|input argument type is not supported: src UMat|
-|True|cv::ximgproc::transformFD|Mat,Mat,Mat,bool||
-|False|cv::ximgproc::transformFD|UMat,UMat,UMat,bool|input argument type is not supported: src UMat|
-|True|cv::ximgproc::weightedMedianFilter|Mat,Mat,Mat,int,double,int,Mat||
-|False|cv::ximgproc::weightedMedianFilter|UMat,UMat,UMat,int,double,int,UMat|input argument type is not supported: joint UMat|
-|False|cv::ximgproc::segmentation::createGraphSegmentation|double,float,int|retval type is not supported: Ptr<GraphSegmentation>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentation||retval type is not supported: Ptr<SelectiveSearchSegmentation>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategyColor||retval type is not supported: Ptr<SelectiveSearchSegmentationStrategyColor>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategyFill||retval type is not supported: Ptr<SelectiveSearchSegmentationStrategyFill>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategyMultiple||retval type is not supported: Ptr<SelectiveSearchSegmentationStrategyMultiple>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategyMultiple|Ptr<SelectiveSearchSegmentationStrategy>|retval type is not supported: Ptr<SelectiveSearchSegmentationStrategyMultiple>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategyMultiple|Ptr<SelectiveSearchSegmentationStrategy>,Ptr<SelectiveSearchSegmentationStrategy>|retval type is not supported: Ptr<SelectiveSearchSegmentationStrategyMultiple>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategyMultiple|Ptr<SelectiveSearchSegmentationStrategy>,Ptr<SelectiveSearchSegmentationStrategy>,Ptr<SelectiveSearchSegmentationStrategy>|retval type is not supported: Ptr<SelectiveSearchSegmentationStrategyMultiple>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategyMultiple|Ptr<SelectiveSearchSegmentationStrategy>,Ptr<SelectiveSearchSegmentationStrategy>,Ptr<SelectiveSearchSegmentationStrategy>,Ptr<SelectiveSearchSegmentationStrategy>|retval type is not supported: Ptr<SelectiveSearchSegmentationStrategyMultiple>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategySize||retval type is not supported: Ptr<SelectiveSearchSegmentationStrategySize>|
-|False|cv::ximgproc::segmentation::createSelectiveSearchSegmentationStrategyTexture||retval type is not supported: Ptr<SelectiveSearchSegmentationStrategyTexture>|
-|True|cv::xphoto::applyChannelGains|Mat,Mat,float,float,float||
-|False|cv::xphoto::applyChannelGains|UMat,UMat,float,float,float|input argument type is not supported: src UMat|
-|False|cv::xphoto::bm3dDenoising|Mat,Mat,Mat,float,int,int,int,int,int,int,float,int,int,int|too many optional arguments: 11|
-|False|cv::xphoto::bm3dDenoising|UMat,UMat,UMat,float,int,int,int,int,int,int,float,int,int,int|input argument type is not supported: src UMat|
-|False|cv::xphoto::bm3dDenoising|Mat,Mat,float,int,int,int,int,int,int,float,int,int,int|too many optional arguments: 11|
-|False|cv::xphoto::bm3dDenoising|UMat,UMat,float,int,int,int,int,int,int,float,int,int,int|input argument type is not supported: src UMat|
-|False|cv::xphoto::createGrayworldWB||retval type is not supported: Ptr<GrayworldWB>|
-|False|cv::xphoto::createLearningBasedWB|String|retval type is not supported: Ptr<LearningBasedWB>|
-|False|cv::xphoto::createSimpleWB||retval type is not supported: Ptr<SimpleWB>|
-|False|cv::xphoto::createTonemapDurand|float,float,float,float,float|retval type is not supported: Ptr<TonemapDurand>|
-|True|cv::xphoto::dctDenoising|Mat,Mat,double,int||
-|True|cv::xphoto::dctDenoising|Mat,Mat,double,int||
-|True|cv::xphoto::inpaint|Mat,Mat,Mat,int||
-|True|cv::xphoto::inpaint|Mat,Mat,Mat,int||
-|True|cv::xphoto::oilPainting|Mat,Mat,int,int,int||
-|False|cv::xphoto::oilPainting|UMat,UMat,int,int,int|input argument type is not supported: src UMat|
-|True|cv::xphoto::oilPainting|Mat,Mat,int,int||
-|False|cv::xphoto::oilPainting|UMat,UMat,int,int|input argument type is not supported: src UMat|
+|Support|Number of functions|
+|:--|:--|
+|Generate|1562|
+|Skip|86|
+
+|Support|Function_Name|Variant_Number|Retval_Type|Argument_Types|Reason|
+|:--|:--|:--|:--|:--|:--|
+|Generate|cv.UsacParams.UsacParams|0||||
+|Generate|cv.Rodrigues|0|void|Mat,Mat,Mat||
+|Generate|cv.findHomography|0|Mat|Mat,Mat,int,double,Mat,int,double||
+|Generate|cv.findHomography|1|Mat|Mat,Mat,Mat,UsacParams||
+|Skip|cv.RQDecomp3x3|0|Vec3d|Mat,Mat,Mat,Mat,Mat,Mat|rettype (cv.Vec3d) is not supported|
+|Generate|cv.decomposeProjectionMatrix|0|void|Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.matMulDeriv|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.composeRT|0|void|Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.projectPoints|0|void|Mat,Mat,Mat,Mat,Mat,Mat,Mat,double||
+|Generate|cv.solvePnP|0|bool|Mat,Mat,Mat,Mat,Mat,Mat,bool,int||
+|Generate|cv.solvePnPRansac|0|bool|Mat,Mat,Mat,Mat,Mat,Mat,bool,int,float,double,Mat,int||
+|Generate|cv.solvePnPRansac|1|bool|Mat,Mat,Mat,Mat,Mat,Mat,Mat,UsacParams||
+|Generate|cv.solveP3P|0|int|Mat,Mat,Mat,Mat,vector_Mat,vector_Mat,int||
+|Generate|cv.solvePnPRefineLM|0|void|Mat,Mat,Mat,Mat,Mat,Mat,TermCriteria||
+|Generate|cv.solvePnPRefineVVS|0|void|Mat,Mat,Mat,Mat,Mat,Mat,TermCriteria,double||
+|Generate|cv.solvePnPGeneric|0|int|Mat,Mat,Mat,Mat,vector_Mat,vector_Mat,bool,SolvePnPMethod,Mat,Mat,Mat||
+|Generate|cv.initCameraMatrix2D|0|Mat|vector_Mat,vector_Mat,Size,double||
+|Generate|cv.findChessboardCorners|0|bool|Mat,Size,Mat,int||
+|Generate|cv.checkChessboard|0|bool|Mat,Size||
+|Generate|cv.findChessboardCornersSBWithMeta|0|bool|Mat,Size,Mat,int,Mat||
+|Generate|cv.findChessboardCornersSB|0|bool|Mat,Size,Mat,int||
+|Generate|cv.estimateChessboardSharpness|0|Scalar|Mat,Size,Mat,float,bool,Mat||
+|Generate|cv.find4QuadCornerSubpix|0|bool|Mat,Mat,Size||
+|Generate|cv.drawChessboardCorners|0|void|Mat,Size,Mat,bool||
+|Generate|cv.drawFrameAxes|0|void|Mat,Mat,Mat,Mat,Mat,float,int||
+|Generate|cv.CirclesGridFinderParameters.CirclesGridFinderParameters|0||||
+|Skip|cv.findCirclesGrid|0|bool|Mat,Size,Mat,int,Ptr<FeatureDetector>,CirclesGridFinderParameters|arg[4] (Ptr<cv.FeatureDetector>) is not supported|
+|Skip|cv.findCirclesGrid|1|bool|Mat,Size,Mat,int,Ptr<FeatureDetector>|arg[4] (Ptr<cv.FeatureDetector>) is not supported|
+|Generate|cv.calibrateCameraExtended|0|double|vector_Mat,vector_Mat,Size,Mat,Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,int,TermCriteria||
+|Generate|cv.calibrateCamera|0|double|vector_Mat,vector_Mat,Size,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria||
+|Generate|cv.calibrateCameraROExtended|0|double|vector_Mat,vector_Mat,Size,int,Mat,Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Mat,int,TermCriteria||
+|Generate|cv.calibrateCameraRO|0|double|vector_Mat,vector_Mat,Size,int,Mat,Mat,vector_Mat,vector_Mat,Mat,int,TermCriteria||
+|Generate|cv.calibrationMatrixValues|0|void|Mat,Size,double,double,double,double,double,Point2d,double||
+|Generate|cv.stereoCalibrateExtended|0|double|vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,vector_Mat,vector_Mat,Mat,int,TermCriteria||
+|Generate|cv.stereoCalibrate|0|double|vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,int,TermCriteria||
+|Generate|cv.stereoCalibrate|1|double|vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,Mat,int,TermCriteria||
+|Generate|cv.stereoRectify|0|void|Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,Mat,Mat,Mat,int,double,Size,Rect*,Rect*||
+|Generate|cv.stereoRectifyUncalibrated|0|bool|Mat,Mat,Mat,Size,Mat,Mat,double||
+|Generate|cv.rectify3Collinear|0|float|Mat,Mat,Mat,Mat,Mat,Mat,vector_Mat,vector_Mat,Size,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,double,Size,Rect*,Rect*,int||
+|Generate|cv.getOptimalNewCameraMatrix|0|Mat|Mat,Mat,Size,double,Size,Rect*,bool||
+|Generate|cv.calibrateHandEye|0|void|vector_Mat,vector_Mat,vector_Mat,vector_Mat,Mat,Mat,HandEyeCalibrationMethod||
+|Generate|cv.calibrateRobotWorldHandEye|0|void|vector_Mat,vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,RobotWorldHandEyeCalibrationMethod||
+|Generate|cv.convertPointsToHomogeneous|0|void|Mat,Mat||
+|Generate|cv.convertPointsFromHomogeneous|0|void|Mat,Mat||
+|Generate|cv.findFundamentalMat|0|Mat|Mat,Mat,int,double,double,int,Mat||
+|Generate|cv.findFundamentalMat|1|Mat|Mat,Mat,int,double,double,Mat||
+|Generate|cv.findFundamentalMat|2|Mat|Mat,Mat,Mat,UsacParams||
+|Generate|cv.findEssentialMat|0|Mat|Mat,Mat,Mat,int,double,double,int,Mat||
+|Generate|cv.findEssentialMat|1|Mat|Mat,Mat,double,Point2d,int,double,double,int,Mat||
+|Generate|cv.findEssentialMat|2|Mat|Mat,Mat,Mat,Mat,Mat,Mat,int,double,double,Mat||
+|Generate|cv.findEssentialMat|3|Mat|Mat,Mat,Mat,Mat,Mat,Mat,Mat,UsacParams||
+|Generate|cv.decomposeEssentialMat|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.recoverPose|0|int|Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,Mat,int,double,double,Mat||
+|Generate|cv.recoverPose|1|int|Mat,Mat,Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.recoverPose|2|int|Mat,Mat,Mat,Mat,Mat,double,Point2d,Mat||
+|Generate|cv.recoverPose|3|int|Mat,Mat,Mat,Mat,Mat,Mat,double,Mat,Mat||
+|Generate|cv.computeCorrespondEpilines|0|void|Mat,int,Mat,Mat||
+|Generate|cv.triangulatePoints|0|void|Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.correctMatches|0|void|Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.filterSpeckles|0|void|Mat,double,int,double,Mat||
+|Generate|cv.getValidDisparityROI|0|Rect|Rect,Rect,int,int,int||
+|Generate|cv.validateDisparity|0|void|Mat,Mat,int,int,int||
+|Generate|cv.reprojectImageTo3D|0|void|Mat,Mat,Mat,bool,int||
+|Generate|cv.sampsonDistance|0|double|Mat,Mat,Mat||
+|Generate|cv.estimateAffine3D|0|int|Mat,Mat,Mat,Mat,double,double||
+|Generate|cv.estimateAffine3D|1|cv::Mat|Mat,Mat,double*,bool||
+|Generate|cv.estimateTranslation3D|0|int|Mat,Mat,Mat,Mat,double,double||
+|Generate|cv.estimateAffine2D|0|cv::Mat|Mat,Mat,Mat,int,double,size_t,double,size_t||
+|Generate|cv.estimateAffine2D|1|cv::Mat|Mat,Mat,Mat,UsacParams||
+|Generate|cv.estimateAffinePartial2D|0|cv::Mat|Mat,Mat,Mat,int,double,size_t,double,size_t||
+|Generate|cv.decomposeHomographyMat|0|int|Mat,Mat,vector_Mat,vector_Mat,vector_Mat||
+|Generate|cv.filterHomographyDecompByVisibleRefpoints|0|void|vector_Mat,vector_Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.StereoMatcher.compute|0|void|Mat,Mat,Mat||
+|Generate|cv.StereoMatcher.getMinDisparity|0|int|||
+|Generate|cv.StereoMatcher.setMinDisparity|0|void|int||
+|Generate|cv.StereoMatcher.getNumDisparities|0|int|||
+|Generate|cv.StereoMatcher.setNumDisparities|0|void|int||
+|Generate|cv.StereoMatcher.getBlockSize|0|int|||
+|Generate|cv.StereoMatcher.setBlockSize|0|void|int||
+|Generate|cv.StereoMatcher.getSpeckleWindowSize|0|int|||
+|Generate|cv.StereoMatcher.setSpeckleWindowSize|0|void|int||
+|Generate|cv.StereoMatcher.getSpeckleRange|0|int|||
+|Generate|cv.StereoMatcher.setSpeckleRange|0|void|int||
+|Generate|cv.StereoMatcher.getDisp12MaxDiff|0|int|||
+|Generate|cv.StereoMatcher.setDisp12MaxDiff|0|void|int||
+|Generate|cv.StereoBM.getPreFilterType|0|int|||
+|Generate|cv.StereoBM.setPreFilterType|0|void|int||
+|Generate|cv.StereoBM.getPreFilterSize|0|int|||
+|Generate|cv.StereoBM.setPreFilterSize|0|void|int||
+|Generate|cv.StereoBM.getPreFilterCap|0|int|||
+|Generate|cv.StereoBM.setPreFilterCap|0|void|int||
+|Generate|cv.StereoBM.getTextureThreshold|0|int|||
+|Generate|cv.StereoBM.setTextureThreshold|0|void|int||
+|Generate|cv.StereoBM.getUniquenessRatio|0|int|||
+|Generate|cv.StereoBM.setUniquenessRatio|0|void|int||
+|Generate|cv.StereoBM.getSmallerBlockSize|0|int|||
+|Generate|cv.StereoBM.setSmallerBlockSize|0|void|int||
+|Generate|cv.StereoBM.getROI1|0|Rect|||
+|Generate|cv.StereoBM.setROI1|0|void|Rect||
+|Generate|cv.StereoBM.getROI2|0|Rect|||
+|Generate|cv.StereoBM.setROI2|0|void|Rect||
+|Generate|cv.StereoBM.create|0|Ptr<StereoBM>|int,int||
+|Generate|cv.StereoSGBM.getPreFilterCap|0|int|||
+|Generate|cv.StereoSGBM.setPreFilterCap|0|void|int||
+|Generate|cv.StereoSGBM.getUniquenessRatio|0|int|||
+|Generate|cv.StereoSGBM.setUniquenessRatio|0|void|int||
+|Generate|cv.StereoSGBM.getP1|0|int|||
+|Generate|cv.StereoSGBM.setP1|0|void|int||
+|Generate|cv.StereoSGBM.getP2|0|int|||
+|Generate|cv.StereoSGBM.setP2|0|void|int||
+|Generate|cv.StereoSGBM.getMode|0|int|||
+|Generate|cv.StereoSGBM.setMode|0|void|int||
+|Generate|cv.StereoSGBM.create|0|Ptr<StereoSGBM>|int,int,int,int,int,int,int,int,int,int,int||
+|Generate|cv.undistort|0|void|Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.initUndistortRectifyMap|0|void|Mat,Mat,Mat,Mat,Size,int,Mat,Mat||
+|Generate|cv.initInverseRectificationMap|0|void|Mat,Mat,Mat,Mat,Size,int,Mat,Mat||
+|Generate|cv.getDefaultNewCameraMatrix|0|Mat|Mat,Size,bool||
+|Generate|cv.undistortPoints|0|void|Mat,Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.undistortPointsIter|0|void|Mat,Mat,Mat,Mat,Mat,Mat,TermCriteria||
+|Generate|cv.undistortImagePoints|0|void|Mat,Mat,Mat,Mat,TermCriteria||
+|Generate|cv.fisheye.projectPoints|0|void|Mat,Mat,Mat,Mat,Mat,Mat,double,Mat||
+|Generate|cv.fisheye.distortPoints|0|void|Mat,Mat,Mat,Mat,double||
+|Generate|cv.fisheye.undistortPoints|0|void|Mat,Mat,Mat,Mat,Mat,Mat,TermCriteria||
+|Generate|cv.fisheye.initUndistortRectifyMap|0|void|Mat,Mat,Mat,Mat,cv::Size,int,Mat,Mat||
+|Generate|cv.fisheye.undistortImage|0|void|Mat,Mat,Mat,Mat,Mat,Size||
+|Generate|cv.fisheye.estimateNewCameraMatrixForUndistortRectify|0|void|Mat,Mat,Size,Mat,Mat,double,Size,double||
+|Generate|cv.fisheye.calibrate|0|double|vector_Mat,vector_Mat,Size,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria||
+|Generate|cv.fisheye.stereoRectify|0|void|Mat,Mat,Mat,Mat,Size,Mat,Mat,Mat,Mat,Mat,Mat,Mat,int,Size,double,double||
+|Generate|cv.fisheye.stereoCalibrate|0|double|vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Size,Mat,Mat,vector_Mat,vector_Mat,int,TermCriteria||
+|Generate|cv.fisheye.stereoCalibrate|1|double|vector_Mat,vector_Mat,vector_Mat,Mat,Mat,Mat,Mat,Size,Mat,Mat,int,TermCriteria||
+|Generate|cv.borderInterpolate|0|int|int,int,int||
+|Generate|cv.copyMakeBorder|0|void|Mat,Mat,int,int,int,int,int,Scalar||
+|Generate|cv.add|0|void|Mat,Mat,Mat,Mat,int||
+|Generate|cv.subtract|0|void|Mat,Mat,Mat,Mat,int||
+|Generate|cv.multiply|0|void|Mat,Mat,Mat,double,int||
+|Generate|cv.divide|0|void|Mat,Mat,Mat,double,int||
+|Generate|cv.divide|1|void|double,Mat,Mat,int||
+|Generate|cv.scaleAdd|0|void|Mat,double,Mat,Mat||
+|Generate|cv.addWeighted|0|void|Mat,double,Mat,double,double,Mat,int||
+|Generate|cv.convertScaleAbs|0|void|Mat,Mat,double,double||
+|Generate|cv.convertFp16|0|void|Mat,Mat||
+|Generate|cv.LUT|0|void|Mat,Mat,Mat||
+|Generate|cv.sumElems|0|Scalar|Mat||
+|Generate|cv.countNonZero|0|int|Mat||
+|Generate|cv.findNonZero|0|void|Mat,Mat||
+|Generate|cv.mean|0|Scalar|Mat,Mat||
+|Generate|cv.meanStdDev|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.norm|0|double|Mat,int,Mat||
+|Generate|cv.norm|1|double|Mat,Mat,int,Mat||
+|Generate|cv.PSNR|0|double|Mat,Mat,double||
+|Generate|cv.batchDistance|0|void|Mat,Mat,Mat,int,Mat,int,int,Mat,int,bool||
+|Generate|cv.normalize|0|void|Mat,Mat,double,double,int,int,Mat||
+|Generate|cv.minMaxLoc|0|void|Mat,double*,double*,Point*,Point*,Mat||
+|Generate|cv.reduceArgMin|0|void|Mat,Mat,int,bool||
+|Generate|cv.reduceArgMax|0|void|Mat,Mat,int,bool||
+|Generate|cv.reduce|0|void|Mat,Mat,int,int,int||
+|Generate|cv.merge|0|void|vector_Mat,Mat||
+|Generate|cv.split|0|void|Mat,vector_Mat||
+|Generate|cv.mixChannels|0|void|vector_Mat,vector_Mat,std::vector_int||
+|Generate|cv.extractChannel|0|void|Mat,Mat,int||
+|Generate|cv.insertChannel|0|void|Mat,Mat,int||
+|Generate|cv.flip|0|void|Mat,Mat,int||
+|Generate|cv.flipND|0|void|Mat,Mat,int||
+|Generate|cv.rotate|0|void|Mat,Mat,int||
+|Generate|cv.repeat|0|void|Mat,int,int,Mat||
+|Generate|cv.hconcat|0|void|vector_Mat,Mat||
+|Generate|cv.vconcat|0|void|vector_Mat,Mat||
+|Generate|cv.bitwise_and|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.bitwise_or|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.bitwise_xor|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.bitwise_not|0|void|Mat,Mat,Mat||
+|Generate|cv.absdiff|0|void|Mat,Mat,Mat||
+|Generate|cv.copyTo|0|void|Mat,Mat,Mat||
+|Generate|cv.inRange|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.compare|0|void|Mat,Mat,Mat,int||
+|Generate|cv.min|0|void|Mat,Mat,Mat||
+|Generate|cv.max|0|void|Mat,Mat,Mat||
+|Generate|cv.sqrt|0|void|Mat,Mat||
+|Generate|cv.pow|0|void|Mat,double,Mat||
+|Generate|cv.exp|0|void|Mat,Mat||
+|Generate|cv.log|0|void|Mat,Mat||
+|Generate|cv.polarToCart|0|void|Mat,Mat,Mat,Mat,bool||
+|Generate|cv.cartToPolar|0|void|Mat,Mat,Mat,Mat,bool||
+|Generate|cv.phase|0|void|Mat,Mat,Mat,bool||
+|Generate|cv.magnitude|0|void|Mat,Mat,Mat||
+|Generate|cv.checkRange|0|bool|Mat,bool,Point*,double,double||
+|Generate|cv.patchNaNs|0|void|Mat,double||
+|Generate|cv.gemm|0|void|Mat,Mat,double,Mat,double,Mat,int||
+|Generate|cv.mulTransposed|0|void|Mat,Mat,bool,Mat,double,int||
+|Generate|cv.transpose|0|void|Mat,Mat||
+|Generate|cv.transposeND|0|void|Mat,std::vector_int,Mat||
+|Generate|cv.transform|0|void|Mat,Mat,Mat||
+|Generate|cv.perspectiveTransform|0|void|Mat,Mat,Mat||
+|Generate|cv.completeSymm|0|void|Mat,bool||
+|Generate|cv.setIdentity|0|void|Mat,Scalar||
+|Generate|cv.determinant|0|double|Mat||
+|Generate|cv.trace|0|Scalar|Mat||
+|Generate|cv.invert|0|double|Mat,Mat,int||
+|Generate|cv.solve|0|bool|Mat,Mat,Mat,int||
+|Generate|cv.sort|0|void|Mat,Mat,int||
+|Generate|cv.sortIdx|0|void|Mat,Mat,int||
+|Generate|cv.solveCubic|0|int|Mat,Mat||
+|Generate|cv.solvePoly|0|double|Mat,Mat,int||
+|Generate|cv.eigen|0|bool|Mat,Mat,Mat||
+|Generate|cv.eigenNonSymmetric|0|void|Mat,Mat,Mat||
+|Generate|cv.calcCovarMatrix|0|void|Mat,Mat,Mat,int,int||
+|Generate|cv.PCACompute|0|void|Mat,Mat,Mat,int||
+|Generate|cv.PCACompute|1|void|Mat,Mat,Mat,double||
+|Generate|cv.PCACompute2|0|void|Mat,Mat,Mat,Mat,int||
+|Generate|cv.PCACompute2|1|void|Mat,Mat,Mat,Mat,double||
+|Generate|cv.PCAProject|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.PCABackProject|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.SVDecomp|0|void|Mat,Mat,Mat,Mat,int||
+|Generate|cv.SVBackSubst|0|void|Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.Mahalanobis|0|double|Mat,Mat,Mat||
+|Generate|cv.dft|0|void|Mat,Mat,int,int||
+|Generate|cv.idft|0|void|Mat,Mat,int,int||
+|Generate|cv.dct|0|void|Mat,Mat,int||
+|Generate|cv.idct|0|void|Mat,Mat,int||
+|Generate|cv.mulSpectrums|0|void|Mat,Mat,Mat,int,bool||
+|Generate|cv.getOptimalDFTSize|0|int|int||
+|Generate|cv.setRNGSeed|0|void|int||
+|Generate|cv.randu|0|void|Mat,Mat,Mat||
+|Generate|cv.randn|0|void|Mat,Mat,Mat||
+|Skip|cv.randShuffle|0|void|Mat,double,RNG*|arg[2] (cv.RNG*) is not supported|
+|Generate|cv.kmeans|0|double|Mat,int,Mat,TermCriteria,int,int,Mat||
+|Generate|cv.Algorithm.clear|0|void|||
+|Generate|cv.Algorithm.write|0|void|FileStorage||
+|Generate|cv.Algorithm.write|1|void|FileStorage,String||
+|Generate|cv.Algorithm.read|0|void|FileNode||
+|Generate|cv.Algorithm.empty|0|bool|||
+|Generate|cv.Algorithm.save|0|void|String||
+|Generate|cv.Algorithm.getDefaultName|0|String|||
+|Generate|cv.AsyncArray.AsyncArray|0||||
+|Generate|cv.AsyncArray.release|0|void|||
+|Generate|cv.AsyncArray.get|0|void|Mat||
+|Generate|cv.AsyncArray.get|1|bool|Mat,double||
+|Generate|cv.AsyncArray.wait_for|0|bool|double||
+|Generate|cv.AsyncArray.valid|0|bool|||
+|Generate|cv.cubeRoot|0|float|float||
+|Generate|cv.fastAtan2|0|float|float,float||
+|Generate|cv.ipp.useIPP|0|bool|||
+|Generate|cv.ipp.setUseIPP|0|void|bool||
+|Generate|cv.ipp.getIppVersion|0|String|||
+|Generate|cv.ipp.useIPP_NotExact|0|bool|||
+|Generate|cv.ipp.setUseIPP_NotExact|0|void|bool||
+|Generate|cv.solveLP|0|int|Mat,Mat,Mat||
+|Generate|cv.haveOpenVX|0|bool|||
+|Generate|cv.useOpenVX|0|bool|||
+|Generate|cv.setUseOpenVX|0|void|bool||
+|Generate|cv.FileStorage.FileStorage|0||||
+|Generate|cv.FileStorage.FileStorage|1||String,int,String||
+|Generate|cv.FileStorage.open|0|bool|String,int,String||
+|Generate|cv.FileStorage.isOpened|0|bool|||
+|Generate|cv.FileStorage.release|0|void|||
+|Generate|cv.FileStorage.releaseAndGetString|0|String|||
+|Generate|cv.FileStorage.getFirstTopLevelNode|0|FileNode|||
+|Generate|cv.FileStorage.root|0|FileNode|int||
+|Generate|cv.FileStorage.getNode|0|FileNode|c_string||
+|Generate|cv.FileStorage.write|0|void|String,int||
+|Generate|cv.FileStorage.write|1|void|String,double||
+|Generate|cv.FileStorage.write|2|void|String,String||
+|Generate|cv.FileStorage.write|3|void|String,Mat||
+|Generate|cv.FileStorage.write|4|void|String,std::vector_String||
+|Generate|cv.FileStorage.writeComment|0|void|String,bool||
+|Generate|cv.FileStorage.startWriteStruct|0|void|String,int,String||
+|Generate|cv.FileStorage.endWriteStruct|0|void|||
+|Generate|cv.FileStorage.getFormat|0|int|||
+|Generate|cv.FileNode.FileNode|0||||
+|Generate|cv.FileNode.getNode|0|FileNode|c_string||
+|Generate|cv.FileNode.at|0|FileNode|int||
+|Generate|cv.FileNode.keys|0|std::vector<String>|||
+|Generate|cv.FileNode.type|0|int|||
+|Generate|cv.FileNode.empty|0|bool|||
+|Generate|cv.FileNode.isNone|0|bool|||
+|Generate|cv.FileNode.isSeq|0|bool|||
+|Generate|cv.FileNode.isMap|0|bool|||
+|Generate|cv.FileNode.isInt|0|bool|||
+|Generate|cv.FileNode.isReal|0|bool|||
+|Generate|cv.FileNode.isString|0|bool|||
+|Generate|cv.FileNode.isNamed|0|bool|||
+|Generate|cv.FileNode.name|0|std::string|||
+|Generate|cv.FileNode.size|0|size_t|||
+|Generate|cv.FileNode.rawSize|0|size_t|||
+|Generate|cv.FileNode.real|0|double|||
+|Generate|cv.FileNode.string|0|std::string|||
+|Generate|cv.FileNode.mat|0|Mat|||
+|Generate|cv.KeyPoint.KeyPoint|0||||
+|Generate|cv.KeyPoint.KeyPoint|1||float,float,float,float,float,int,int||
+|Skip|cv.KeyPoint.convert|0|void|std::vector_KeyPoint,std::vector_Point2f,std::vector_int|arg[0] (std.vector<cv.KeyPoint>) is not supported|
+|Skip|cv.KeyPoint.convert|1|void|std::vector_Point2f,std::vector_KeyPoint,float,float,int,int|arg[1] (std.vector<cv.KeyPoint>) is not supported|
+|Generate|cv.KeyPoint.overlap|0|float|KeyPoint,KeyPoint||
+|Generate|cv.DMatch.DMatch|0||||
+|Generate|cv.DMatch.DMatch|1||int,int,float||
+|Generate|cv.DMatch.DMatch|2||int,int,int,float||
+|Skip|cv.rectangleIntersectionArea|0|double|Rect2d,Rect2d|arg[0] (cv.Rect2d) is not supported|
+|Generate|cv.setNumThreads|0|void|int||
+|Generate|cv.getNumThreads|0|int|||
+|Generate|cv.getThreadNum|0|int|||
+|Generate|cv.getBuildInformation|0|String|||
+|Generate|cv.getVersionString|0|String|||
+|Generate|cv.getVersionMajor|0|int|||
+|Generate|cv.getVersionMinor|0|int|||
+|Generate|cv.getVersionRevision|0|int|||
+|Skip|cv.getTickCount|0|int64||rettype (int64) is not supported|
+|Generate|cv.getTickFrequency|0|double|||
+|Generate|cv.TickMeter.TickMeter|0||||
+|Generate|cv.TickMeter.start|0|void|||
+|Generate|cv.TickMeter.stop|0|void|||
+|Skip|cv.TickMeter.getTimeTicks|0|int64||rettype (int64) is not supported|
+|Generate|cv.TickMeter.getTimeMicro|0|double|||
+|Generate|cv.TickMeter.getTimeMilli|0|double|||
+|Generate|cv.TickMeter.getTimeSec|0|double|||
+|Skip|cv.TickMeter.getCounter|0|int64||rettype (int64) is not supported|
+|Generate|cv.TickMeter.getFPS|0|double|||
+|Generate|cv.TickMeter.getAvgTimeSec|0|double|||
+|Generate|cv.TickMeter.getAvgTimeMilli|0|double|||
+|Generate|cv.TickMeter.reset|0|void|||
+|Skip|cv.getCPUTickCount|0|int64||rettype (int64) is not supported|
+|Generate|cv.checkHardwareSupport|0|bool|int||
+|Generate|cv.getHardwareFeatureName|0|String|int||
+|Generate|cv.getCPUFeaturesLine|0|std::string|||
+|Generate|cv.getNumberOfCPUs|0|int|||
+|Generate|cv.setUseOptimized|0|void|bool||
+|Generate|cv.useOptimized|0|bool|||
+|Generate|cv.samples.findFile|0|cv::String|cv::String,bool,bool||
+|Generate|cv.samples.findFileOrKeep|0|cv::String|cv::String,bool||
+|Generate|cv.samples.addSamplesDataSearchPath|0|void|cv::String||
+|Generate|cv.samples.addSamplesDataSearchSubDirectory|0|void|cv::String||
+|Generate|cv.dnn.DictValue.DictValue|0||int||
+|Generate|cv.dnn.DictValue.DictValue|1||double||
+|Generate|cv.dnn.DictValue.DictValue|2||String||
+|Generate|cv.dnn.DictValue.isInt|0|bool|||
+|Generate|cv.dnn.DictValue.isString|0|bool|||
+|Generate|cv.dnn.DictValue.isReal|0|bool|||
+|Generate|cv.dnn.DictValue.getIntValue|0|int|int||
+|Generate|cv.dnn.DictValue.getRealValue|0|double|int||
+|Generate|cv.dnn.DictValue.getStringValue|0|String|int||
+|Skip|cv.dnn.getAvailableTargets|0|std::vector<Target>|dnn::Backend|rettype (std.vector<cv.dnn.Target>) is not supported|
+|Generate|cv.dnn.Layer.finalize|0|void|vector_Mat,vector_Mat||
+|Generate|cv.dnn.Layer.run|0|void|std::vector_Mat,std::vector_Mat,std::vector_Mat||
+|Generate|cv.dnn.Layer.outputNameToIndex|0|int|String||
+|Generate|cv.dnn.Net.Net|0||||
+|Generate|cv.dnn.Net.readFromModelOptimizer|0|Net|String,String||
+|Generate|cv.dnn.Net.readFromModelOptimizer|1|Net|std::vector_uchar,std::vector_uchar||
+|Generate|cv.dnn.Net.empty|0|bool|||
+|Generate|cv.dnn.Net.dump|0|String|||
+|Generate|cv.dnn.Net.dumpToFile|0|void|String||
+|Generate|cv.dnn.Net.getLayerId|0|int|String||
+|Generate|cv.dnn.Net.getLayerNames|0|std::vector<String>|||
+|Generate|cv.dnn.Net.getLayer|0|Ptr<Layer>|int||
+|Generate|cv.dnn.Net.getLayer|1|Ptr<Layer>|String||
+|Skip|cv.dnn.Net.getLayer|2|Ptr<Layer>|LayerId|arg[0] (cv.dnn.Net.LayerId) is not supported|
+|Generate|cv.dnn.Net.connect|0|void|String,String||
+|Generate|cv.dnn.Net.setInputsNames|0|void|std::vector_String||
+|Skip|cv.dnn.Net.setInputShape|0|void|String,MatShape|arg[1] (cv.dnn.MatShape) is not supported|
+|Generate|cv.dnn.Net.forward|0|Mat|String||
+|Generate|cv.dnn.Net.forward|1|void|vector_Mat,String||
+|Generate|cv.dnn.Net.forward|2|void|vector_Mat,std::vector_String||
+|Generate|cv.dnn.Net.forwardAsync|0|AsyncArray|String||
+|Skip|cv.dnn.Net.forwardAndRetrieve|0|void|std::vector_std::vector_Mat,std::vector_String|arg[0] (std.vector<std.vector<cv.Mat>>) is not supported|
+|Generate|cv.dnn.Net.quantize|0|Net|vector_Mat,int,int,bool||
+|Generate|cv.dnn.Net.getInputDetails|0|void|std::vector_float,std::vector_int||
+|Generate|cv.dnn.Net.getOutputDetails|0|void|std::vector_float,std::vector_int||
+|Generate|cv.dnn.Net.setHalideScheduler|0|void|String||
+|Generate|cv.dnn.Net.setPreferableBackend|0|void|int||
+|Generate|cv.dnn.Net.setPreferableTarget|0|void|int||
+|Generate|cv.dnn.Net.setInput|0|void|Mat,String,double,Scalar||
+|Generate|cv.dnn.Net.setParam|0|void|int,int,Mat||
+|Generate|cv.dnn.Net.setParam|1|void|String,int,Mat||
+|Generate|cv.dnn.Net.getParam|0|Mat|int,int||
+|Generate|cv.dnn.Net.getParam|1|Mat|String,int||
+|Generate|cv.dnn.Net.getUnconnectedOutLayers|0|std::vector<int>|||
+|Generate|cv.dnn.Net.getUnconnectedOutLayersNames|0|std::vector<String>|||
+|Skip|cv.dnn.Net.getLayersShapes|0|void|std::vector_MatShape,std::vector_int,std::vector_std::vector_MatShape,std::vector_std::vector_MatShape|arg[0] (std.vector<cv.dnn.MatShape>) is not supported|
+|Skip|cv.dnn.Net.getLayersShapes|1|void|MatShape,std::vector_int,std::vector_std::vector_MatShape,std::vector_std::vector_MatShape|arg[0] (cv.dnn.MatShape) is not supported|
+|Skip|cv.dnn.Net.getFLOPS|0|int64|std::vector_MatShape|arg[0] (std.vector<cv.dnn.MatShape>) is not supported|
+|Skip|cv.dnn.Net.getFLOPS|1|int64|MatShape|arg[0] (cv.dnn.MatShape) is not supported|
+|Skip|cv.dnn.Net.getFLOPS|2|int64|int,std::vector_MatShape|arg[1] (std.vector<cv.dnn.MatShape>) is not supported|
+|Skip|cv.dnn.Net.getFLOPS|3|int64|int,MatShape|arg[1] (cv.dnn.MatShape) is not supported|
+|Generate|cv.dnn.Net.getLayerTypes|0|void|std::vector_String||
+|Generate|cv.dnn.Net.getLayersCount|0|int|String||
+|Skip|cv.dnn.Net.getMemoryConsumption|0|void|MatShape,size_t,size_t|arg[0] (cv.dnn.MatShape) is not supported|
+|Skip|cv.dnn.Net.getMemoryConsumption|1|void|int,std::vector_MatShape,size_t,size_t|arg[1] (std.vector<cv.dnn.MatShape>) is not supported|
+|Skip|cv.dnn.Net.getMemoryConsumption|2|void|int,MatShape,size_t,size_t|arg[1] (cv.dnn.MatShape) is not supported|
+|Generate|cv.dnn.Net.enableFusion|0|void|bool||
+|Generate|cv.dnn.Net.enableWinograd|0|void|bool||
+|Skip|cv.dnn.Net.getPerfProfile|0|int64|std::vector_double|rettype (int64) is not supported|
+|Generate|cv.dnn.readNetFromDarknet|0|Net|String,String||
+|Generate|cv.dnn.readNetFromDarknet|1|Net|std::vector_uchar,std::vector_uchar||
+|Generate|cv.dnn.readNetFromCaffe|0|Net|String,String||
+|Generate|cv.dnn.readNetFromCaffe|1|Net|std::vector_uchar,std::vector_uchar||
+|Generate|cv.dnn.readNetFromTensorflow|0|Net|String,String||
+|Generate|cv.dnn.readNetFromTensorflow|1|Net|std::vector_uchar,std::vector_uchar||
+|Generate|cv.dnn.readNetFromTorch|0|Net|String,bool,bool||
+|Generate|cv.dnn.readNet|0|Net|String,String,String||
+|Generate|cv.dnn.readNet|1|Net|String,std::vector_uchar,std::vector_uchar||
+|Generate|cv.dnn.readTorchBlob|0|Mat|String,bool||
+|Generate|cv.dnn.readNetFromModelOptimizer|0|Net|String,String||
+|Generate|cv.dnn.readNetFromModelOptimizer|1|Net|std::vector_uchar,std::vector_uchar||
+|Generate|cv.dnn.readNetFromONNX|0|Net|String||
+|Generate|cv.dnn.readNetFromONNX|1|Net|std::vector_uchar||
+|Generate|cv.dnn.readTensorFromONNX|0|Mat|String||
+|Generate|cv.dnn.blobFromImage|0|Mat|Mat,double,Size,Scalar,bool,bool,int||
+|Generate|cv.dnn.blobFromImages|0|Mat|vector_Mat,double,Size,Scalar,bool,bool,int||
+|Generate|cv.dnn.imagesFromBlob|0|void|cv::Mat,vector_Mat||
+|Generate|cv.dnn.shrinkCaffeModel|0|void|String,String,std::vector_String||
+|Generate|cv.dnn.writeTextGraph|0|void|String,String||
+|Skip|cv.dnn.NMSBoxes|0|void|std::vector_Rect2d,std::vector_float,float,float,std::vector_int,float,int|arg[0] (std.vector<cv.Rect2d>) is not supported|
+|Generate|cv.dnn.NMSBoxesRotated|0|void|std::vector_RotatedRect,std::vector_float,float,float,std::vector_int,float,int||
+|Skip|cv.dnn.NMSBoxesBatched|0|void|std::vector_Rect2d,std::vector_float,std::vector_int,float,float,std::vector_int,float,int|arg[0] (std.vector<cv.Rect2d>) is not supported|
+|Generate|cv.dnn.softNMSBoxes|0|void|std::vector_Rect,std::vector_float,std::vector_float,float,float,std::vector_int,size_t,float,SoftNMSMethod||
+|Generate|cv.dnn.Model.Model|0||String,String||
+|Generate|cv.dnn.Model.Model|1||Net||
+|Generate|cv.dnn.Model.setInputSize|0|Model|Size||
+|Generate|cv.dnn.Model.setInputSize|1|Model|int,int||
+|Generate|cv.dnn.Model.setInputMean|0|Model|Scalar||
+|Generate|cv.dnn.Model.setInputScale|0|Model|double||
+|Generate|cv.dnn.Model.setInputCrop|0|Model|bool||
+|Generate|cv.dnn.Model.setInputSwapRB|0|Model|bool||
+|Generate|cv.dnn.Model.setInputParams|0|void|double,Size,Scalar,bool,bool||
+|Generate|cv.dnn.Model.predict|0|void|Mat,vector_Mat||
+|Generate|cv.dnn.Model.setPreferableBackend|0|Model|dnn::Backend||
+|Generate|cv.dnn.Model.setPreferableTarget|0|Model|dnn::Target||
+|Generate|cv.dnn.ClassificationModel.ClassificationModel|0||String,String||
+|Generate|cv.dnn.ClassificationModel.ClassificationModel|1||Net||
+|Generate|cv.dnn.ClassificationModel.setEnableSoftmaxPostProcessing|0|ClassificationModel|bool||
+|Generate|cv.dnn.ClassificationModel.getEnableSoftmaxPostProcessing|0|bool|||
+|Generate|cv.dnn.ClassificationModel.classify|0|void|Mat,int,float||
+|Generate|cv.dnn.KeypointsModel.KeypointsModel|0||String,String||
+|Generate|cv.dnn.KeypointsModel.KeypointsModel|1||Net||
+|Generate|cv.dnn.KeypointsModel.estimate|0|std::vector<Point2f>|Mat,float||
+|Generate|cv.dnn.SegmentationModel.SegmentationModel|0||String,String||
+|Generate|cv.dnn.SegmentationModel.SegmentationModel|1||Net||
+|Generate|cv.dnn.SegmentationModel.segment|0|void|Mat,Mat||
+|Generate|cv.dnn.DetectionModel.DetectionModel|0||String,String||
+|Generate|cv.dnn.DetectionModel.DetectionModel|1||Net||
+|Generate|cv.dnn.DetectionModel.setNmsAcrossClasses|0|DetectionModel|bool||
+|Generate|cv.dnn.DetectionModel.getNmsAcrossClasses|0|bool|||
+|Generate|cv.dnn.DetectionModel.detect|0|void|Mat,std::vector_int,std::vector_float,std::vector_Rect,float,float||
+|Generate|cv.dnn.TextRecognitionModel.TextRecognitionModel|0||Net||
+|Generate|cv.dnn.TextRecognitionModel.TextRecognitionModel|1||std::string,std::string||
+|Generate|cv.dnn.TextRecognitionModel.setDecodeType|0|TextRecognitionModel|std::string||
+|Generate|cv.dnn.TextRecognitionModel.getDecodeType|0|std::string|||
+|Generate|cv.dnn.TextRecognitionModel.setDecodeOptsCTCPrefixBeamSearch|0|TextRecognitionModel|int,int||
+|Generate|cv.dnn.TextRecognitionModel.setVocabulary|0|TextRecognitionModel|std::vector_std::string||
+|Generate|cv.dnn.TextRecognitionModel.getVocabulary|0|std::vector<std::string>|||
+|Generate|cv.dnn.TextRecognitionModel.recognize|0|std::string|Mat||
+|Generate|cv.dnn.TextRecognitionModel.recognize|1|void|Mat,vector_Mat,std::vector_std::string||
+|Generate|cv.dnn.TextDetectionModel.detect|0|void|Mat,std::vector_std::vector_Point,std::vector_float||
+|Generate|cv.dnn.TextDetectionModel.detect|1|void|Mat,std::vector_std::vector_Point||
+|Generate|cv.dnn.TextDetectionModel.detectTextRectangles|0|void|Mat,std::vector_cv::RotatedRect,std::vector_float||
+|Generate|cv.dnn.TextDetectionModel.detectTextRectangles|1|void|Mat,std::vector_cv::RotatedRect||
+|Generate|cv.dnn.TextDetectionModel_EAST.TextDetectionModel_EAST|0||Net||
+|Generate|cv.dnn.TextDetectionModel_EAST.TextDetectionModel_EAST|1||std::string,std::string||
+|Generate|cv.dnn.TextDetectionModel_EAST.setConfidenceThreshold|0|TextDetectionModel_EAST|float||
+|Generate|cv.dnn.TextDetectionModel_EAST.getConfidenceThreshold|0|float|||
+|Generate|cv.dnn.TextDetectionModel_EAST.setNMSThreshold|0|TextDetectionModel_EAST|float||
+|Generate|cv.dnn.TextDetectionModel_EAST.getNMSThreshold|0|float|||
+|Generate|cv.dnn.TextDetectionModel_DB.TextDetectionModel_DB|0||Net||
+|Generate|cv.dnn.TextDetectionModel_DB.TextDetectionModel_DB|1||std::string,std::string||
+|Generate|cv.dnn.TextDetectionModel_DB.setBinaryThreshold|0|TextDetectionModel_DB|float||
+|Generate|cv.dnn.TextDetectionModel_DB.getBinaryThreshold|0|float|||
+|Generate|cv.dnn.TextDetectionModel_DB.setPolygonThreshold|0|TextDetectionModel_DB|float||
+|Generate|cv.dnn.TextDetectionModel_DB.getPolygonThreshold|0|float|||
+|Generate|cv.dnn.TextDetectionModel_DB.setUnclipRatio|0|TextDetectionModel_DB|double||
+|Generate|cv.dnn.TextDetectionModel_DB.getUnclipRatio|0|double|||
+|Generate|cv.dnn.TextDetectionModel_DB.setMaxCandidates|0|TextDetectionModel_DB|int||
+|Generate|cv.dnn.TextDetectionModel_DB.getMaxCandidates|0|int|||
+|Generate|cv.dnn.getInferenceEngineBackendType|0|cv::String|||
+|Generate|cv.dnn.setInferenceEngineBackendType|0|cv::String|cv::String||
+|Generate|cv.dnn.resetMyriadDevice|0|void|||
+|Generate|cv.dnn.getInferenceEngineVPUType|0|cv::String|||
+|Generate|cv.dnn.getInferenceEngineCPUType|0|cv::String|||
+|Generate|cv.dnn.releaseHDDLPlugin|0|void|||
+|Skip|cv.Feature2D.detect|0|void|Mat,std::vector_KeyPoint,Mat|arg[1] (std.vector<cv.KeyPoint>) is not supported|
+|Skip|cv.Feature2D.detect|1|void|vector_Mat,std::vector_std::vector_KeyPoint,vector_Mat|arg[1] (std.vector<std.vector<cv.KeyPoint>>) is not supported|
+|Skip|cv.Feature2D.compute|0|void|Mat,std::vector_KeyPoint,Mat|arg[1] (std.vector<cv.KeyPoint>) is not supported|
+|Skip|cv.Feature2D.compute|1|void|vector_Mat,std::vector_std::vector_KeyPoint,vector_Mat|arg[1] (std.vector<std.vector<cv.KeyPoint>>) is not supported|
+|Skip|cv.Feature2D.detectAndCompute|0|void|Mat,Mat,std::vector_KeyPoint,Mat,bool|arg[2] (std.vector<cv.KeyPoint>) is not supported|
+|Generate|cv.Feature2D.descriptorSize|0|int|||
+|Generate|cv.Feature2D.descriptorType|0|int|||
+|Generate|cv.Feature2D.defaultNorm|0|int|||
+|Generate|cv.Feature2D.write|0|void|String||
+|Generate|cv.Feature2D.write|1|void|FileStorage,String||
+|Generate|cv.Feature2D.read|0|void|String||
+|Generate|cv.Feature2D.read|1|void|FileNode||
+|Generate|cv.Feature2D.empty|0|bool|||
+|Generate|cv.Feature2D.getDefaultName|0|String|||
+|Skip|cv.AffineFeature.create|0|Ptr<AffineFeature>|Ptr<Feature2D>,int,int,float,float|arg[0] (Ptr<cv.Feature2D>) is not supported|
+|Generate|cv.AffineFeature.setViewParams|0|void|std::vector_float,std::vector_float||
+|Generate|cv.AffineFeature.getViewParams|0|void|std::vector_float,std::vector_float||
+|Generate|cv.AffineFeature.getDefaultName|0|String|||
+|Generate|cv.SIFT.create|0|Ptr<SIFT>|int,int,double,double,double||
+|Generate|cv.SIFT.create|1|Ptr<SIFT>|int,int,double,double,double,int||
+|Generate|cv.SIFT.getDefaultName|0|String|||
+|Generate|cv.SIFT.setNFeatures|0|void|int||
+|Generate|cv.SIFT.getNFeatures|0|int|||
+|Generate|cv.SIFT.setNOctaveLayers|0|void|int||
+|Generate|cv.SIFT.getNOctaveLayers|0|int|||
+|Generate|cv.SIFT.setContrastThreshold|0|void|double||
+|Generate|cv.SIFT.getContrastThreshold|0|double|||
+|Generate|cv.SIFT.setEdgeThreshold|0|void|double||
+|Generate|cv.SIFT.getEdgeThreshold|0|double|||
+|Generate|cv.SIFT.setSigma|0|void|double||
+|Generate|cv.SIFT.getSigma|0|double|||
+|Generate|cv.BRISK.create|0|Ptr<BRISK>|int,int,float||
+|Generate|cv.BRISK.create|1|Ptr<BRISK>|std::vector_float,std::vector_int,float,float,std::vector_int||
+|Generate|cv.BRISK.create|2|Ptr<BRISK>|int,int,std::vector_float,std::vector_int,float,float,std::vector_int||
+|Generate|cv.BRISK.getDefaultName|0|String|||
+|Generate|cv.BRISK.setThreshold|0|void|int||
+|Generate|cv.BRISK.getThreshold|0|int|||
+|Generate|cv.BRISK.setOctaves|0|void|int||
+|Generate|cv.BRISK.getOctaves|0|int|||
+|Generate|cv.BRISK.setPatternScale|0|void|float||
+|Generate|cv.BRISK.getPatternScale|0|float|||
+|Generate|cv.ORB.create|0|Ptr<ORB>|int,float,int,int,int,int,ORB::ScoreType,int,int||
+|Generate|cv.ORB.setMaxFeatures|0|void|int||
+|Generate|cv.ORB.getMaxFeatures|0|int|||
+|Generate|cv.ORB.setScaleFactor|0|void|double||
+|Generate|cv.ORB.getScaleFactor|0|double|||
+|Generate|cv.ORB.setNLevels|0|void|int||
+|Generate|cv.ORB.getNLevels|0|int|||
+|Generate|cv.ORB.setEdgeThreshold|0|void|int||
+|Generate|cv.ORB.getEdgeThreshold|0|int|||
+|Generate|cv.ORB.setFirstLevel|0|void|int||
+|Generate|cv.ORB.getFirstLevel|0|int|||
+|Generate|cv.ORB.setWTA_K|0|void|int||
+|Generate|cv.ORB.getWTA_K|0|int|||
+|Generate|cv.ORB.setScoreType|0|void|ORB::ScoreType||
+|Generate|cv.ORB.getScoreType|0|ORB::ScoreType|||
+|Generate|cv.ORB.setPatchSize|0|void|int||
+|Generate|cv.ORB.getPatchSize|0|int|||
+|Generate|cv.ORB.setFastThreshold|0|void|int||
+|Generate|cv.ORB.getFastThreshold|0|int|||
+|Generate|cv.ORB.getDefaultName|0|String|||
+|Generate|cv.MSER.create|0|Ptr<MSER>|int,int,int,double,double,int,double,double,int||
+|Generate|cv.MSER.detectRegions|0|void|Mat,std::vector_std::vector_Point,std::vector_Rect||
+|Generate|cv.MSER.setDelta|0|void|int||
+|Generate|cv.MSER.getDelta|0|int|||
+|Generate|cv.MSER.setMinArea|0|void|int||
+|Generate|cv.MSER.getMinArea|0|int|||
+|Generate|cv.MSER.setMaxArea|0|void|int||
+|Generate|cv.MSER.getMaxArea|0|int|||
+|Generate|cv.MSER.setMaxVariation|0|void|double||
+|Generate|cv.MSER.getMaxVariation|0|double|||
+|Generate|cv.MSER.setMinDiversity|0|void|double||
+|Generate|cv.MSER.getMinDiversity|0|double|||
+|Generate|cv.MSER.setMaxEvolution|0|void|int||
+|Generate|cv.MSER.getMaxEvolution|0|int|||
+|Generate|cv.MSER.setAreaThreshold|0|void|double||
+|Generate|cv.MSER.getAreaThreshold|0|double|||
+|Generate|cv.MSER.setMinMargin|0|void|double||
+|Generate|cv.MSER.getMinMargin|0|double|||
+|Generate|cv.MSER.setEdgeBlurSize|0|void|int||
+|Generate|cv.MSER.getEdgeBlurSize|0|int|||
+|Generate|cv.MSER.setPass2Only|0|void|bool||
+|Generate|cv.MSER.getPass2Only|0|bool|||
+|Generate|cv.MSER.getDefaultName|0|String|||
+|Generate|cv.FastFeatureDetector.create|0|Ptr<FastFeatureDetector>|int,bool,FastFeatureDetector::DetectorType||
+|Generate|cv.FastFeatureDetector.setThreshold|0|void|int||
+|Generate|cv.FastFeatureDetector.getThreshold|0|int|||
+|Generate|cv.FastFeatureDetector.setNonmaxSuppression|0|void|bool||
+|Generate|cv.FastFeatureDetector.getNonmaxSuppression|0|bool|||
+|Generate|cv.FastFeatureDetector.setType|0|void|FastFeatureDetector::DetectorType||
+|Generate|cv.FastFeatureDetector.getType|0|FastFeatureDetector::DetectorType|||
+|Generate|cv.FastFeatureDetector.getDefaultName|0|String|||
+|Generate|cv.AgastFeatureDetector.create|0|Ptr<AgastFeatureDetector>|int,bool,AgastFeatureDetector::DetectorType||
+|Generate|cv.AgastFeatureDetector.setThreshold|0|void|int||
+|Generate|cv.AgastFeatureDetector.getThreshold|0|int|||
+|Generate|cv.AgastFeatureDetector.setNonmaxSuppression|0|void|bool||
+|Generate|cv.AgastFeatureDetector.getNonmaxSuppression|0|bool|||
+|Generate|cv.AgastFeatureDetector.setType|0|void|AgastFeatureDetector::DetectorType||
+|Generate|cv.AgastFeatureDetector.getType|0|AgastFeatureDetector::DetectorType|||
+|Generate|cv.AgastFeatureDetector.getDefaultName|0|String|||
+|Generate|cv.GFTTDetector.create|0|Ptr<GFTTDetector>|int,double,double,int,bool,double||
+|Generate|cv.GFTTDetector.create|1|Ptr<GFTTDetector>|int,double,double,int,int,bool,double||
+|Generate|cv.GFTTDetector.setMaxFeatures|0|void|int||
+|Generate|cv.GFTTDetector.getMaxFeatures|0|int|||
+|Generate|cv.GFTTDetector.setQualityLevel|0|void|double||
+|Generate|cv.GFTTDetector.getQualityLevel|0|double|||
+|Generate|cv.GFTTDetector.setMinDistance|0|void|double||
+|Generate|cv.GFTTDetector.getMinDistance|0|double|||
+|Generate|cv.GFTTDetector.setBlockSize|0|void|int||
+|Generate|cv.GFTTDetector.getBlockSize|0|int|||
+|Generate|cv.GFTTDetector.setGradientSize|0|void|int||
+|Generate|cv.GFTTDetector.getGradientSize|0|int|||
+|Generate|cv.GFTTDetector.setHarrisDetector|0|void|bool||
+|Generate|cv.GFTTDetector.getHarrisDetector|0|bool|||
+|Generate|cv.GFTTDetector.setK|0|void|double||
+|Generate|cv.GFTTDetector.getK|0|double|||
+|Generate|cv.GFTTDetector.getDefaultName|0|String|||
+|Generate|cv.SimpleBlobDetector.Params.Params|0||||
+|Generate|cv.SimpleBlobDetector.create|0|Ptr<SimpleBlobDetector>|SimpleBlobDetector::Params||
+|Generate|cv.SimpleBlobDetector.setParams|0|void|SimpleBlobDetector::Params||
+|Generate|cv.SimpleBlobDetector.getParams|0|SimpleBlobDetector::Params|||
+|Generate|cv.SimpleBlobDetector.getDefaultName|0|String|||
+|Skip|cv.SimpleBlobDetector.getBlobContours|0|std::vector<std::vector<cv::Point> >||rettype (std.vector<std.vector<cv.Point>>) is not supported|
+|Generate|cv.KAZE.create|0|Ptr<KAZE>|bool,bool,float,int,int,KAZE::DiffusivityType||
+|Generate|cv.KAZE.setExtended|0|void|bool||
+|Generate|cv.KAZE.getExtended|0|bool|||
+|Generate|cv.KAZE.setUpright|0|void|bool||
+|Generate|cv.KAZE.getUpright|0|bool|||
+|Generate|cv.KAZE.setThreshold|0|void|double||
+|Generate|cv.KAZE.getThreshold|0|double|||
+|Generate|cv.KAZE.setNOctaves|0|void|int||
+|Generate|cv.KAZE.getNOctaves|0|int|||
+|Generate|cv.KAZE.setNOctaveLayers|0|void|int||
+|Generate|cv.KAZE.getNOctaveLayers|0|int|||
+|Generate|cv.KAZE.setDiffusivity|0|void|KAZE::DiffusivityType||
+|Generate|cv.KAZE.getDiffusivity|0|KAZE::DiffusivityType|||
+|Generate|cv.KAZE.getDefaultName|0|String|||
+|Generate|cv.AKAZE.create|0|Ptr<AKAZE>|AKAZE::DescriptorType,int,int,float,int,int,KAZE::DiffusivityType||
+|Generate|cv.AKAZE.setDescriptorType|0|void|AKAZE::DescriptorType||
+|Generate|cv.AKAZE.getDescriptorType|0|AKAZE::DescriptorType|||
+|Generate|cv.AKAZE.setDescriptorSize|0|void|int||
+|Generate|cv.AKAZE.getDescriptorSize|0|int|||
+|Generate|cv.AKAZE.setDescriptorChannels|0|void|int||
+|Generate|cv.AKAZE.getDescriptorChannels|0|int|||
+|Generate|cv.AKAZE.setThreshold|0|void|double||
+|Generate|cv.AKAZE.getThreshold|0|double|||
+|Generate|cv.AKAZE.setNOctaves|0|void|int||
+|Generate|cv.AKAZE.getNOctaves|0|int|||
+|Generate|cv.AKAZE.setNOctaveLayers|0|void|int||
+|Generate|cv.AKAZE.getNOctaveLayers|0|int|||
+|Generate|cv.AKAZE.setDiffusivity|0|void|KAZE::DiffusivityType||
+|Generate|cv.AKAZE.getDiffusivity|0|KAZE::DiffusivityType|||
+|Generate|cv.AKAZE.getDefaultName|0|String|||
+|Generate|cv.DescriptorMatcher.add|0|void|vector_Mat||
+|Generate|cv.DescriptorMatcher.getTrainDescriptors|0|std::vector<Mat>|||
+|Generate|cv.DescriptorMatcher.clear|0|void|||
+|Generate|cv.DescriptorMatcher.empty|0|bool|||
+|Generate|cv.DescriptorMatcher.isMaskSupported|0|bool|||
+|Generate|cv.DescriptorMatcher.train|0|void|||
+|Skip|cv.DescriptorMatcher.match|0|void|Mat,Mat,std::vector_DMatch,Mat|arg[2] (std.vector<cv.DMatch>) is not supported|
+|Skip|cv.DescriptorMatcher.match|1|void|Mat,std::vector_DMatch,vector_Mat|arg[1] (std.vector<cv.DMatch>) is not supported|
+|Skip|cv.DescriptorMatcher.knnMatch|0|void|Mat,Mat,std::vector_std::vector_DMatch,int,Mat,bool|arg[2] (std.vector<std.vector<cv.DMatch>>) is not supported|
+|Skip|cv.DescriptorMatcher.knnMatch|1|void|Mat,std::vector_std::vector_DMatch,int,vector_Mat,bool|arg[1] (std.vector<std.vector<cv.DMatch>>) is not supported|
+|Skip|cv.DescriptorMatcher.radiusMatch|0|void|Mat,Mat,std::vector_std::vector_DMatch,float,Mat,bool|arg[2] (std.vector<std.vector<cv.DMatch>>) is not supported|
+|Skip|cv.DescriptorMatcher.radiusMatch|1|void|Mat,std::vector_std::vector_DMatch,float,vector_Mat,bool|arg[1] (std.vector<std.vector<cv.DMatch>>) is not supported|
+|Generate|cv.DescriptorMatcher.write|0|void|String||
+|Generate|cv.DescriptorMatcher.write|1|void|FileStorage,String||
+|Generate|cv.DescriptorMatcher.read|0|void|String||
+|Generate|cv.DescriptorMatcher.read|1|void|FileNode||
+|Generate|cv.DescriptorMatcher.clone|0|Ptr<DescriptorMatcher>|bool||
+|Generate|cv.DescriptorMatcher.create|0|Ptr<DescriptorMatcher>|String||
+|Generate|cv.DescriptorMatcher.create|1|Ptr<DescriptorMatcher>|DescriptorMatcher::MatcherType||
+|Generate|cv.BFMatcher.BFMatcher|0||int,bool||
+|Generate|cv.BFMatcher.create|0|Ptr<BFMatcher>|int,bool||
+|Skip|cv.FlannBasedMatcher.FlannBasedMatcher|0||Ptr<flann::IndexParams>,Ptr<flann::SearchParams>|arg[0] (Ptr<cv.flann.IndexParams>) is not supported|
+|Generate|cv.FlannBasedMatcher.create|0|Ptr<FlannBasedMatcher>|||
+|Skip|cv.drawKeypoints|0|void|Mat,std::vector_KeyPoint,Mat,Scalar,DrawMatchesFlags|arg[1] (std.vector<cv.KeyPoint>) is not supported|
+|Skip|cv.drawMatches|0|void|Mat,std::vector_KeyPoint,Mat,std::vector_KeyPoint,std::vector_DMatch,Mat,Scalar,Scalar,std::vector_char,DrawMatchesFlags|arg[1] (std.vector<cv.KeyPoint>) is not supported|
+|Skip|cv.drawMatches|1|void|Mat,std::vector_KeyPoint,Mat,std::vector_KeyPoint,std::vector_DMatch,Mat,int,Scalar,Scalar,std::vector_char,DrawMatchesFlags|arg[1] (std.vector<cv.KeyPoint>) is not supported|
+|Skip|cv.drawMatchesKnn|0|void|Mat,std::vector_KeyPoint,Mat,std::vector_KeyPoint,std::vector_std::vector_DMatch,Mat,Scalar,Scalar,std::vector_std::vector_char,DrawMatchesFlags|arg[1] (std.vector<cv.KeyPoint>) is not supported|
+|Generate|cv.BOWTrainer.add|0|void|Mat||
+|Generate|cv.BOWTrainer.getDescriptors|0|std::vector<Mat>|||
+|Generate|cv.BOWTrainer.descriptorsCount|0|int|||
+|Generate|cv.BOWTrainer.clear|0|void|||
+|Generate|cv.BOWTrainer.cluster|0|Mat|||
+|Generate|cv.BOWTrainer.cluster|1|Mat|Mat||
+|Generate|cv.BOWKMeansTrainer.BOWKMeansTrainer|0||int,TermCriteria,int,int||
+|Generate|cv.BOWKMeansTrainer.cluster|0|Mat|||
+|Generate|cv.BOWKMeansTrainer.cluster|1|Mat|Mat||
+|Skip|cv.BOWImgDescriptorExtractor.BOWImgDescriptorExtractor|0||Ptr<DescriptorExtractor>,Ptr<DescriptorMatcher>|arg[0] (Ptr<cv.DescriptorExtractor>) is not supported|
+|Generate|cv.BOWImgDescriptorExtractor.setVocabulary|0|void|Mat||
+|Generate|cv.BOWImgDescriptorExtractor.getVocabulary|0|Mat|||
+|Skip|cv.BOWImgDescriptorExtractor.compute|0|void|Mat,std::vector_KeyPoint,Mat|arg[1] (std.vector<cv.KeyPoint>) is not supported|
+|Generate|cv.BOWImgDescriptorExtractor.descriptorSize|0|int|||
+|Generate|cv.BOWImgDescriptorExtractor.descriptorType|0|int|||
+|Generate|cv.flann.Index.Index|0||||
+|Generate|cv.flann.Index.Index|1||Mat,IndexParams,cvflann::flann_distance_t||
+|Generate|cv.flann.Index.build|0|void|Mat,IndexParams,cvflann::flann_distance_t||
+|Skip|cv.flann.Index.knnSearch|0|void|Mat,Mat,Mat,int,SearchParams|arg[4] (cv.flann.SearchParams) is not supported|
+|Skip|cv.flann.Index.radiusSearch|0|int|Mat,Mat,Mat,double,int,SearchParams|arg[5] (cv.flann.SearchParams) is not supported|
+|Generate|cv.flann.Index.save|0|void|String||
+|Generate|cv.flann.Index.load|0|bool|Mat,String||
+|Generate|cv.flann.Index.release|0|void|||
+|Generate|cv.flann.Index.getDistance|0|cvflann::flann_distance_t|||
+|Generate|cv.flann.Index.getAlgorithm|0|cvflann::flann_algorithm_t|||
+|Generate|cv.namedWindow|0|void|String,int||
+|Generate|cv.destroyWindow|0|void|String||
+|Generate|cv.destroyAllWindows|0|void|||
+|Generate|cv.startWindowThread|0|int|||
+|Generate|cv.waitKeyEx|0|int|int||
+|Generate|cv.waitKey|0|int|int||
+|Generate|cv.pollKey|0|int|||
+|Generate|cv.imshow|0|void|String,Mat||
+|Generate|cv.resizeWindow|0|void|String,int,int||
+|Generate|cv.resizeWindow|1|void|String,cv::Size||
+|Generate|cv.moveWindow|0|void|String,int,int||
+|Generate|cv.setWindowProperty|0|void|String,int,double||
+|Generate|cv.setWindowTitle|0|void|String,String||
+|Generate|cv.getWindowProperty|0|double|String,int||
+|Generate|cv.getWindowImageRect|0|Rect|String||
+|Generate|cv.selectROI|0|Rect|String,Mat,bool,bool||
+|Generate|cv.selectROI|1|Rect|Mat,bool,bool||
+|Generate|cv.selectROIs|0|void|String,Mat,std::vector_Rect,bool,bool||
+|Generate|cv.getTrackbarPos|0|int|String,String||
+|Generate|cv.setTrackbarPos|0|void|String,String,int||
+|Generate|cv.setTrackbarMax|0|void|String,String,int||
+|Generate|cv.setTrackbarMin|0|void|String,String,int||
+|Generate|cv.addText|0|void|Mat,String,Point,String,int,Scalar,int,int,int||
+|Generate|cv.displayOverlay|0|void|String,String,int||
+|Generate|cv.displayStatusBar|0|void|String,String,int||
+|Generate|cv.imread|0|Mat|String,int||
+|Generate|cv.imreadmulti|0|bool|String,std::vector_Mat,int||
+|Generate|cv.imreadmulti|1|bool|String,std::vector_Mat,int,int,int||
+|Generate|cv.imcount|0|size_t|String,int||
+|Generate|cv.imwrite|0|bool|String,Mat,std::vector_int||
+|Generate|cv.imwritemulti|0|bool|String,vector_Mat,std::vector_int||
+|Generate|cv.imdecode|0|Mat|Mat,int||
+|Generate|cv.imdecodemulti|0|bool|Mat,int,std::vector_Mat||
+|Generate|cv.imencode|0|bool|String,Mat,std::vector_uchar,std::vector_int||
+|Generate|cv.haveImageReader|0|bool|String||
+|Generate|cv.haveImageWriter|0|bool|String||
+|Generate|cv.GeneralizedHough.setTemplate|0|void|Mat,Point||
+|Generate|cv.GeneralizedHough.setTemplate|1|void|Mat,Mat,Mat,Point||
+|Generate|cv.GeneralizedHough.detect|0|void|Mat,Mat,Mat||
+|Generate|cv.GeneralizedHough.detect|1|void|Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.GeneralizedHough.setCannyLowThresh|0|void|int||
+|Generate|cv.GeneralizedHough.getCannyLowThresh|0|int|||
+|Generate|cv.GeneralizedHough.setCannyHighThresh|0|void|int||
+|Generate|cv.GeneralizedHough.getCannyHighThresh|0|int|||
+|Generate|cv.GeneralizedHough.setMinDist|0|void|double||
+|Generate|cv.GeneralizedHough.getMinDist|0|double|||
+|Generate|cv.GeneralizedHough.setDp|0|void|double||
+|Generate|cv.GeneralizedHough.getDp|0|double|||
+|Generate|cv.GeneralizedHough.setMaxBufferSize|0|void|int||
+|Generate|cv.GeneralizedHough.getMaxBufferSize|0|int|||
+|Generate|cv.GeneralizedHoughBallard.setLevels|0|void|int||
+|Generate|cv.GeneralizedHoughBallard.getLevels|0|int|||
+|Generate|cv.GeneralizedHoughBallard.setVotesThreshold|0|void|int||
+|Generate|cv.GeneralizedHoughBallard.getVotesThreshold|0|int|||
+|Generate|cv.GeneralizedHoughGuil.setXi|0|void|double||
+|Generate|cv.GeneralizedHoughGuil.getXi|0|double|||
+|Generate|cv.GeneralizedHoughGuil.setLevels|0|void|int||
+|Generate|cv.GeneralizedHoughGuil.getLevels|0|int|||
+|Generate|cv.GeneralizedHoughGuil.setAngleEpsilon|0|void|double||
+|Generate|cv.GeneralizedHoughGuil.getAngleEpsilon|0|double|||
+|Generate|cv.GeneralizedHoughGuil.setMinAngle|0|void|double||
+|Generate|cv.GeneralizedHoughGuil.getMinAngle|0|double|||
+|Generate|cv.GeneralizedHoughGuil.setMaxAngle|0|void|double||
+|Generate|cv.GeneralizedHoughGuil.getMaxAngle|0|double|||
+|Generate|cv.GeneralizedHoughGuil.setAngleStep|0|void|double||
+|Generate|cv.GeneralizedHoughGuil.getAngleStep|0|double|||
+|Generate|cv.GeneralizedHoughGuil.setAngleThresh|0|void|int||
+|Generate|cv.GeneralizedHoughGuil.getAngleThresh|0|int|||
+|Generate|cv.GeneralizedHoughGuil.setMinScale|0|void|double||
+|Generate|cv.GeneralizedHoughGuil.getMinScale|0|double|||
+|Generate|cv.GeneralizedHoughGuil.setMaxScale|0|void|double||
+|Generate|cv.GeneralizedHoughGuil.getMaxScale|0|double|||
+|Generate|cv.GeneralizedHoughGuil.setScaleStep|0|void|double||
+|Generate|cv.GeneralizedHoughGuil.getScaleStep|0|double|||
+|Generate|cv.GeneralizedHoughGuil.setScaleThresh|0|void|int||
+|Generate|cv.GeneralizedHoughGuil.getScaleThresh|0|int|||
+|Generate|cv.GeneralizedHoughGuil.setPosThresh|0|void|int||
+|Generate|cv.GeneralizedHoughGuil.getPosThresh|0|int|||
+|Generate|cv.CLAHE.apply|0|void|Mat,Mat||
+|Generate|cv.CLAHE.setClipLimit|0|void|double||
+|Generate|cv.CLAHE.getClipLimit|0|double|||
+|Generate|cv.CLAHE.setTilesGridSize|0|void|Size||
+|Generate|cv.CLAHE.getTilesGridSize|0|Size|||
+|Generate|cv.CLAHE.collectGarbage|0|void|||
+|Generate|cv.Subdiv2D.Subdiv2D|0||||
+|Generate|cv.Subdiv2D.Subdiv2D|1||Rect||
+|Generate|cv.Subdiv2D.initDelaunay|0|void|Rect||
+|Generate|cv.Subdiv2D.insert|0|int|Point2f||
+|Generate|cv.Subdiv2D.insert|1|void|std::vector_Point2f||
+|Generate|cv.Subdiv2D.locate|0|int|Point2f,int,int||
+|Generate|cv.Subdiv2D.findNearest|0|int|Point2f,Point2f*||
+|Skip|cv.Subdiv2D.getEdgeList|0|void|std::vector_Vec4f|arg[0] (std.vector<cv.Vec4f>) is not supported|
+|Generate|cv.Subdiv2D.getLeadingEdgeList|0|void|std::vector_int||
+|Skip|cv.Subdiv2D.getTriangleList|0|void|std::vector_Vec6f|arg[0] (std.vector<cv.Vec6f>) is not supported|
+|Generate|cv.Subdiv2D.getVoronoiFacetList|0|void|std::vector_int,std::vector_std::vector_Point2f,std::vector_Point2f||
+|Skip|cv.Subdiv2D.getVertex|0|Point2f|int,int*|rettype (cv.Point2f) is not supported|
+|Generate|cv.Subdiv2D.getEdge|0|int|int,int||
+|Generate|cv.Subdiv2D.nextEdge|0|int|int||
+|Generate|cv.Subdiv2D.rotateEdge|0|int|int,int||
+|Generate|cv.Subdiv2D.symEdge|0|int|int||
+|Generate|cv.Subdiv2D.edgeOrg|0|int|int,Point2f*||
+|Generate|cv.Subdiv2D.edgeDst|0|int|int,Point2f*||
+|Generate|cv.LineSegmentDetector.detect|0|void|Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.LineSegmentDetector.drawSegments|0|void|Mat,Mat||
+|Generate|cv.LineSegmentDetector.compareSegments|0|int|Size,Mat,Mat,Mat||
+|Generate|cv.createLineSegmentDetector|0|Ptr<LineSegmentDetector>|int,double,double,double,double,double,double,int||
+|Generate|cv.getGaussianKernel|0|Mat|int,double,int||
+|Generate|cv.getDerivKernels|0|void|Mat,Mat,int,int,int,bool,int||
+|Generate|cv.getGaborKernel|0|Mat|Size,double,double,double,double,double,int||
+|Generate|cv.getStructuringElement|0|Mat|int,Size,Point||
+|Generate|cv.medianBlur|0|void|Mat,Mat,int||
+|Generate|cv.GaussianBlur|0|void|Mat,Mat,Size,double,double,int||
+|Generate|cv.bilateralFilter|0|void|Mat,Mat,int,double,double,int||
+|Generate|cv.boxFilter|0|void|Mat,Mat,int,Size,Point,bool,int||
+|Generate|cv.sqrBoxFilter|0|void|Mat,Mat,int,Size,Point,bool,int||
+|Generate|cv.blur|0|void|Mat,Mat,Size,Point,int||
+|Generate|cv.stackBlur|0|void|Mat,Mat,Size||
+|Generate|cv.filter2D|0|void|Mat,Mat,int,Mat,Point,double,int||
+|Generate|cv.sepFilter2D|0|void|Mat,Mat,int,Mat,Mat,Point,double,int||
+|Generate|cv.Sobel|0|void|Mat,Mat,int,int,int,int,double,double,int||
+|Generate|cv.spatialGradient|0|void|Mat,Mat,Mat,int,int||
+|Generate|cv.Scharr|0|void|Mat,Mat,int,int,int,double,double,int||
+|Generate|cv.Laplacian|0|void|Mat,Mat,int,int,double,double,int||
+|Generate|cv.Canny|0|void|Mat,Mat,double,double,int,bool||
+|Generate|cv.Canny|1|void|Mat,Mat,Mat,double,double,bool||
+|Generate|cv.cornerMinEigenVal|0|void|Mat,Mat,int,int,int||
+|Generate|cv.cornerHarris|0|void|Mat,Mat,int,int,double,int||
+|Generate|cv.cornerEigenValsAndVecs|0|void|Mat,Mat,int,int,int||
+|Generate|cv.preCornerDetect|0|void|Mat,Mat,int,int||
+|Generate|cv.cornerSubPix|0|void|Mat,Mat,Size,Size,TermCriteria||
+|Generate|cv.goodFeaturesToTrack|0|void|Mat,Mat,int,double,double,Mat,int,bool,double||
+|Generate|cv.goodFeaturesToTrack|1|void|Mat,Mat,int,double,double,Mat,int,int,bool,double||
+|Generate|cv.goodFeaturesToTrackWithQuality|0|void|Mat,Mat,int,double,double,Mat,Mat,int,int,bool,double||
+|Generate|cv.HoughLines|0|void|Mat,Mat,double,double,int,double,double,double,double||
+|Generate|cv.HoughLinesP|0|void|Mat,Mat,double,double,int,double,double||
+|Generate|cv.HoughLinesPointSet|0|void|Mat,Mat,int,int,double,double,double,double,double,double||
+|Generate|cv.HoughCircles|0|void|Mat,Mat,int,double,double,double,double,int,int||
+|Generate|cv.erode|0|void|Mat,Mat,Mat,Point,int,int,Scalar||
+|Generate|cv.dilate|0|void|Mat,Mat,Mat,Point,int,int,Scalar||
+|Generate|cv.morphologyEx|0|void|Mat,Mat,int,Mat,Point,int,int,Scalar||
+|Generate|cv.resize|0|void|Mat,Mat,Size,double,double,int||
+|Generate|cv.warpAffine|0|void|Mat,Mat,Mat,Size,int,int,Scalar||
+|Generate|cv.warpPerspective|0|void|Mat,Mat,Mat,Size,int,int,Scalar||
+|Generate|cv.remap|0|void|Mat,Mat,Mat,Mat,int,int,Scalar||
+|Generate|cv.convertMaps|0|void|Mat,Mat,Mat,Mat,int,bool||
+|Generate|cv.getRotationMatrix2D|0|Mat|Point2f,double,double||
+|Generate|cv.invertAffineTransform|0|void|Mat,Mat||
+|Generate|cv.getPerspectiveTransform|0|Mat|Mat,Mat,int||
+|Generate|cv.getAffineTransform|0|Mat|Mat,Mat||
+|Generate|cv.getRectSubPix|0|void|Mat,Size,Point2f,Mat,int||
+|Generate|cv.logPolar|0|void|Mat,Mat,Point2f,double,int||
+|Generate|cv.linearPolar|0|void|Mat,Mat,Point2f,double,int||
+|Generate|cv.warpPolar|0|void|Mat,Mat,Size,Point2f,double,int||
+|Generate|cv.integral3|0|void|Mat,Mat,Mat,Mat,int,int||
+|Generate|cv.integral|0|void|Mat,Mat,int||
+|Generate|cv.integral2|0|void|Mat,Mat,Mat,int,int||
+|Generate|cv.accumulate|0|void|Mat,Mat,Mat||
+|Generate|cv.accumulateSquare|0|void|Mat,Mat,Mat||
+|Generate|cv.accumulateProduct|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.accumulateWeighted|0|void|Mat,Mat,double,Mat||
+|Generate|cv.phaseCorrelate|0|Point2d|Mat,Mat,Mat,double*||
+|Generate|cv.createHanningWindow|0|void|Mat,Size,int||
+|Generate|cv.divSpectrums|0|void|Mat,Mat,Mat,int,bool||
+|Generate|cv.threshold|0|double|Mat,Mat,double,double,int||
+|Generate|cv.adaptiveThreshold|0|void|Mat,Mat,double,int,int,int,double||
+|Generate|cv.pyrDown|0|void|Mat,Mat,Size,int||
+|Generate|cv.pyrUp|0|void|Mat,Mat,Size,int||
+|Generate|cv.calcHist|0|void|vector_Mat,std::vector_int,Mat,Mat,std::vector_int,std::vector_float,bool||
+|Generate|cv.calcBackProject|0|void|vector_Mat,std::vector_int,Mat,Mat,std::vector_float,double||
+|Generate|cv.compareHist|0|double|Mat,Mat,int||
+|Generate|cv.equalizeHist|0|void|Mat,Mat||
+|Generate|cv.createCLAHE|0|Ptr<CLAHE>|double,Size||
+|Skip|cv.EMD|0|float|Mat,Mat,int,Mat,Ptr<float>,Mat|arg[4] (Ptr<float>) is not supported|
+|Generate|cv.watershed|0|void|Mat,Mat||
+|Generate|cv.pyrMeanShiftFiltering|0|void|Mat,Mat,double,double,int,TermCriteria||
+|Generate|cv.grabCut|0|void|Mat,Mat,Rect,Mat,Mat,int,int||
+|Generate|cv.distanceTransformWithLabels|0|void|Mat,Mat,Mat,int,int,int||
+|Generate|cv.distanceTransform|0|void|Mat,Mat,int,int,int||
+|Generate|cv.floodFill|0|int|Mat,Mat,Point,Scalar,Rect*,Scalar,Scalar,int||
+|Generate|cv.blendLinear|0|void|Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.cvtColor|0|void|Mat,Mat,int,int||
+|Generate|cv.cvtColorTwoPlane|0|void|Mat,Mat,Mat,int||
+|Generate|cv.demosaicing|0|void|Mat,Mat,int,int||
+|Generate|cv.moments|0|Moments|Mat,bool||
+|Generate|cv.HuMoments|0|void|Moments,Mat||
+|Generate|cv.matchTemplate|0|void|Mat,Mat,Mat,int,Mat||
+|Generate|cv.connectedComponentsWithAlgorithm|0|int|Mat,Mat,int,int,int||
+|Generate|cv.connectedComponents|0|int|Mat,Mat,int,int||
+|Generate|cv.connectedComponentsWithStatsWithAlgorithm|0|int|Mat,Mat,Mat,Mat,int,int,int||
+|Generate|cv.connectedComponentsWithStats|0|int|Mat,Mat,Mat,Mat,int,int||
+|Generate|cv.findContours|0|void|Mat,vector_Mat,Mat,int,int,Point||
+|Generate|cv.approxPolyDP|0|void|Mat,Mat,double,bool||
+|Generate|cv.arcLength|0|double|Mat,bool||
+|Generate|cv.boundingRect|0|Rect|Mat||
+|Generate|cv.contourArea|0|double|Mat,bool||
+|Generate|cv.minAreaRect|0|RotatedRect|Mat||
+|Generate|cv.boxPoints|0|void|RotatedRect,Mat||
+|Generate|cv.minEnclosingCircle|0|void|Mat,Point2f,float||
+|Generate|cv.minEnclosingTriangle|0|double|Mat,Mat||
+|Generate|cv.matchShapes|0|double|Mat,Mat,int,double||
+|Generate|cv.convexHull|0|void|Mat,Mat,bool,bool||
+|Generate|cv.convexityDefects|0|void|Mat,Mat,Mat||
+|Generate|cv.isContourConvex|0|bool|Mat||
+|Generate|cv.intersectConvexConvex|0|float|Mat,Mat,Mat,bool||
+|Generate|cv.fitEllipse|0|RotatedRect|Mat||
+|Generate|cv.fitEllipseAMS|0|RotatedRect|Mat||
+|Generate|cv.fitEllipseDirect|0|RotatedRect|Mat||
+|Generate|cv.fitLine|0|void|Mat,Mat,int,double,double,double||
+|Generate|cv.pointPolygonTest|0|double|Mat,Point2f,bool||
+|Generate|cv.rotatedRectangleIntersection|0|int|RotatedRect,RotatedRect,Mat||
+|Generate|cv.createGeneralizedHoughBallard|0|Ptr<GeneralizedHoughBallard>|||
+|Generate|cv.createGeneralizedHoughGuil|0|Ptr<GeneralizedHoughGuil>|||
+|Generate|cv.applyColorMap|0|void|Mat,Mat,int||
+|Generate|cv.applyColorMap|1|void|Mat,Mat,Mat||
+|Generate|cv.line|0|void|Mat,Point,Point,Scalar,int,int,int||
+|Generate|cv.arrowedLine|0|void|Mat,Point,Point,Scalar,int,int,int,double||
+|Generate|cv.rectangle|0|void|Mat,Point,Point,Scalar,int,int,int||
+|Generate|cv.rectangle|1|void|Mat,Rect,Scalar,int,int,int||
+|Generate|cv.circle|0|void|Mat,Point,int,Scalar,int,int,int||
+|Generate|cv.ellipse|0|void|Mat,Point,Size,double,double,double,Scalar,int,int,int||
+|Generate|cv.ellipse|1|void|Mat,RotatedRect,Scalar,int,int||
+|Generate|cv.drawMarker|0|void|Mat,Point,Scalar,int,int,int,int||
+|Generate|cv.fillConvexPoly|0|void|Mat,Mat,Scalar,int,int||
+|Generate|cv.fillPoly|0|void|Mat,vector_Mat,Scalar,int,int,Point||
+|Generate|cv.polylines|0|void|Mat,vector_Mat,bool,Scalar,int,int,int||
+|Generate|cv.drawContours|0|void|Mat,vector_Mat,int,Scalar,int,int,Mat,int,Point||
+|Generate|cv.clipLine|0|bool|Rect,Point,Point||
+|Generate|cv.ellipse2Poly|0|void|Point,Size,int,int,int,int,std::vector_Point||
+|Generate|cv.putText|0|void|Mat,String,Point,int,double,Scalar,int,int,bool||
+|Generate|cv.getTextSize|0|Size|String,int,double,int,int*||
+|Generate|cv.getFontScaleFromHeight|0|double|int,int,int||
+|Generate|cv.segmentation.IntelligentScissorsMB.IntelligentScissorsMB|0||||
+|Generate|cv.segmentation.IntelligentScissorsMB.setWeights|0|IntelligentScissorsMB|float,float,float||
+|Generate|cv.segmentation.IntelligentScissorsMB.setGradientMagnitudeMaxLimit|0|IntelligentScissorsMB|float||
+|Generate|cv.segmentation.IntelligentScissorsMB.setEdgeFeatureZeroCrossingParameters|0|IntelligentScissorsMB|float||
+|Generate|cv.segmentation.IntelligentScissorsMB.setEdgeFeatureCannyParameters|0|IntelligentScissorsMB|double,double,int,bool||
+|Generate|cv.segmentation.IntelligentScissorsMB.applyImage|0|IntelligentScissorsMB|Mat||
+|Generate|cv.segmentation.IntelligentScissorsMB.applyImageFeatures|0|IntelligentScissorsMB|Mat,Mat,Mat,Mat||
+|Generate|cv.segmentation.IntelligentScissorsMB.buildMap|0|void|Point||
+|Generate|cv.segmentation.IntelligentScissorsMB.getContour|0|void|Point,Mat,bool||
+|Generate|cv.ml.ParamGrid.create|0|Ptr<ParamGrid>|double,double,double||
+|Generate|cv.ml.TrainData.getLayout|0|int|||
+|Generate|cv.ml.TrainData.getNTrainSamples|0|int|||
+|Generate|cv.ml.TrainData.getNTestSamples|0|int|||
+|Generate|cv.ml.TrainData.getNSamples|0|int|||
+|Generate|cv.ml.TrainData.getNVars|0|int|||
+|Generate|cv.ml.TrainData.getNAllVars|0|int|||
+|Skip|cv.ml.TrainData.getSample|0|void|Mat,int,float*|arg[2] (float*) is not supported|
+|Generate|cv.ml.TrainData.getSamples|0|Mat|||
+|Generate|cv.ml.TrainData.getMissing|0|Mat|||
+|Generate|cv.ml.TrainData.getTrainSamples|0|Mat|int,bool,bool||
+|Generate|cv.ml.TrainData.getTrainResponses|0|Mat|||
+|Generate|cv.ml.TrainData.getTrainNormCatResponses|0|Mat|||
+|Generate|cv.ml.TrainData.getTestResponses|0|Mat|||
+|Generate|cv.ml.TrainData.getTestNormCatResponses|0|Mat|||
+|Generate|cv.ml.TrainData.getResponses|0|Mat|||
+|Generate|cv.ml.TrainData.getNormCatResponses|0|Mat|||
+|Generate|cv.ml.TrainData.getSampleWeights|0|Mat|||
+|Generate|cv.ml.TrainData.getTrainSampleWeights|0|Mat|||
+|Generate|cv.ml.TrainData.getTestSampleWeights|0|Mat|||
+|Generate|cv.ml.TrainData.getVarIdx|0|Mat|||
+|Generate|cv.ml.TrainData.getVarType|0|Mat|||
+|Generate|cv.ml.TrainData.getVarSymbolFlags|0|Mat|||
+|Generate|cv.ml.TrainData.getResponseType|0|int|||
+|Generate|cv.ml.TrainData.getTrainSampleIdx|0|Mat|||
+|Generate|cv.ml.TrainData.getTestSampleIdx|0|Mat|||
+|Skip|cv.ml.TrainData.getValues|0|void|int,Mat,float*|arg[2] (float*) is not supported|
+|Generate|cv.ml.TrainData.getDefaultSubstValues|0|Mat|||
+|Generate|cv.ml.TrainData.getCatCount|0|int|int||
+|Generate|cv.ml.TrainData.getClassLabels|0|Mat|||
+|Generate|cv.ml.TrainData.getCatOfs|0|Mat|||
+|Generate|cv.ml.TrainData.getCatMap|0|Mat|||
+|Generate|cv.ml.TrainData.setTrainTestSplit|0|void|int,bool||
+|Generate|cv.ml.TrainData.setTrainTestSplitRatio|0|void|double,bool||
+|Generate|cv.ml.TrainData.shuffleTrainTest|0|void|||
+|Generate|cv.ml.TrainData.getTestSamples|0|Mat|||
+|Generate|cv.ml.TrainData.getNames|0|void|std::vector_String||
+|Generate|cv.ml.TrainData.getSubVector|0|Mat|Mat,Mat||
+|Generate|cv.ml.TrainData.getSubMatrix|0|Mat|Mat,Mat,int||
+|Generate|cv.ml.TrainData.create|0|Ptr<TrainData>|Mat,int,Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.ml.StatModel.getVarCount|0|int|||
+|Generate|cv.ml.StatModel.empty|0|bool|||
+|Generate|cv.ml.StatModel.isTrained|0|bool|||
+|Generate|cv.ml.StatModel.isClassifier|0|bool|||
+|Skip|cv.ml.StatModel.train|0|bool|Ptr<TrainData>,int|arg[0] (Ptr<cv.ml.TrainData>) is not supported|
+|Generate|cv.ml.StatModel.train|1|bool|Mat,int,Mat||
+|Skip|cv.ml.StatModel.calcError|0|float|Ptr<TrainData>,bool,Mat|arg[0] (Ptr<cv.ml.TrainData>) is not supported|
+|Generate|cv.ml.StatModel.predict|0|float|Mat,Mat,int||
+|Generate|cv.ml.NormalBayesClassifier.predictProb|0|float|Mat,Mat,Mat,int||
+|Generate|cv.ml.NormalBayesClassifier.create|0|Ptr<NormalBayesClassifier>|||
+|Generate|cv.ml.NormalBayesClassifier.load|0|Ptr<NormalBayesClassifier>|String,String||
+|Generate|cv.ml.KNearest.getDefaultK|0|int|||
+|Generate|cv.ml.KNearest.setDefaultK|0|void|int||
+|Generate|cv.ml.KNearest.getIsClassifier|0|bool|||
+|Generate|cv.ml.KNearest.setIsClassifier|0|void|bool||
+|Generate|cv.ml.KNearest.getEmax|0|int|||
+|Generate|cv.ml.KNearest.setEmax|0|void|int||
+|Generate|cv.ml.KNearest.getAlgorithmType|0|int|||
+|Generate|cv.ml.KNearest.setAlgorithmType|0|void|int||
+|Generate|cv.ml.KNearest.findNearest|0|float|Mat,int,Mat,Mat,Mat||
+|Generate|cv.ml.KNearest.create|0|Ptr<KNearest>|||
+|Generate|cv.ml.KNearest.load|0|Ptr<KNearest>|String||
+|Generate|cv.ml.SVM.getType|0|int|||
+|Generate|cv.ml.SVM.setType|0|void|int||
+|Generate|cv.ml.SVM.getGamma|0|double|||
+|Generate|cv.ml.SVM.setGamma|0|void|double||
+|Generate|cv.ml.SVM.getCoef0|0|double|||
+|Generate|cv.ml.SVM.setCoef0|0|void|double||
+|Generate|cv.ml.SVM.getDegree|0|double|||
+|Generate|cv.ml.SVM.setDegree|0|void|double||
+|Generate|cv.ml.SVM.getC|0|double|||
+|Generate|cv.ml.SVM.setC|0|void|double||
+|Generate|cv.ml.SVM.getNu|0|double|||
+|Generate|cv.ml.SVM.setNu|0|void|double||
+|Generate|cv.ml.SVM.getP|0|double|||
+|Generate|cv.ml.SVM.setP|0|void|double||
+|Generate|cv.ml.SVM.getClassWeights|0|cv::Mat|||
+|Generate|cv.ml.SVM.setClassWeights|0|void|cv::Mat||
+|Generate|cv.ml.SVM.getTermCriteria|0|cv::TermCriteria|||
+|Generate|cv.ml.SVM.setTermCriteria|0|void|cv::TermCriteria||
+|Generate|cv.ml.SVM.getKernelType|0|int|||
+|Generate|cv.ml.SVM.setKernel|0|void|int||
+|Skip|cv.ml.SVM.trainAuto|0|bool|Mat,int,Mat,int,Ptr<ParamGrid>,Ptr<ParamGrid>,Ptr<ParamGrid>,Ptr<ParamGrid>,Ptr<ParamGrid>,Ptr<ParamGrid>,bool|arg[4] (Ptr<cv.ml.ParamGrid>) is not supported|
+|Generate|cv.ml.SVM.getSupportVectors|0|Mat|||
+|Generate|cv.ml.SVM.getUncompressedSupportVectors|0|Mat|||
+|Generate|cv.ml.SVM.getDecisionFunction|0|double|int,Mat,Mat||
+|Generate|cv.ml.SVM.getDefaultGridPtr|0|Ptr<ParamGrid>|int||
+|Generate|cv.ml.SVM.create|0|Ptr<SVM>|||
+|Generate|cv.ml.SVM.load|0|Ptr<SVM>|String||
+|Generate|cv.ml.EM.getClustersNumber|0|int|||
+|Generate|cv.ml.EM.setClustersNumber|0|void|int||
+|Generate|cv.ml.EM.getCovarianceMatrixType|0|int|||
+|Generate|cv.ml.EM.setCovarianceMatrixType|0|void|int||
+|Generate|cv.ml.EM.getTermCriteria|0|TermCriteria|||
+|Generate|cv.ml.EM.setTermCriteria|0|void|TermCriteria||
+|Generate|cv.ml.EM.getWeights|0|Mat|||
+|Generate|cv.ml.EM.getMeans|0|Mat|||
+|Generate|cv.ml.EM.getCovs|0|void|std::vector_Mat||
+|Generate|cv.ml.EM.predict|0|float|Mat,Mat,int||
+|Skip|cv.ml.EM.predict2|0|Vec2d|Mat,Mat|rettype (cv.Vec2d) is not supported|
+|Generate|cv.ml.EM.trainEM|0|bool|Mat,Mat,Mat,Mat||
+|Generate|cv.ml.EM.trainE|0|bool|Mat,Mat,Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.ml.EM.trainM|0|bool|Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.ml.EM.create|0|Ptr<EM>|||
+|Generate|cv.ml.EM.load|0|Ptr<EM>|String,String||
+|Generate|cv.ml.DTrees.getMaxCategories|0|int|||
+|Generate|cv.ml.DTrees.setMaxCategories|0|void|int||
+|Generate|cv.ml.DTrees.getMaxDepth|0|int|||
+|Generate|cv.ml.DTrees.setMaxDepth|0|void|int||
+|Generate|cv.ml.DTrees.getMinSampleCount|0|int|||
+|Generate|cv.ml.DTrees.setMinSampleCount|0|void|int||
+|Generate|cv.ml.DTrees.getCVFolds|0|int|||
+|Generate|cv.ml.DTrees.setCVFolds|0|void|int||
+|Generate|cv.ml.DTrees.getUseSurrogates|0|bool|||
+|Generate|cv.ml.DTrees.setUseSurrogates|0|void|bool||
+|Generate|cv.ml.DTrees.getUse1SERule|0|bool|||
+|Generate|cv.ml.DTrees.setUse1SERule|0|void|bool||
+|Generate|cv.ml.DTrees.getTruncatePrunedTree|0|bool|||
+|Generate|cv.ml.DTrees.setTruncatePrunedTree|0|void|bool||
+|Generate|cv.ml.DTrees.getRegressionAccuracy|0|float|||
+|Generate|cv.ml.DTrees.setRegressionAccuracy|0|void|float||
+|Generate|cv.ml.DTrees.getPriors|0|cv::Mat|||
+|Generate|cv.ml.DTrees.setPriors|0|void|cv::Mat||
+|Generate|cv.ml.DTrees.create|0|Ptr<DTrees>|||
+|Generate|cv.ml.DTrees.load|0|Ptr<DTrees>|String,String||
+|Generate|cv.ml.RTrees.getCalculateVarImportance|0|bool|||
+|Generate|cv.ml.RTrees.setCalculateVarImportance|0|void|bool||
+|Generate|cv.ml.RTrees.getActiveVarCount|0|int|||
+|Generate|cv.ml.RTrees.setActiveVarCount|0|void|int||
+|Generate|cv.ml.RTrees.getTermCriteria|0|TermCriteria|||
+|Generate|cv.ml.RTrees.setTermCriteria|0|void|TermCriteria||
+|Generate|cv.ml.RTrees.getVarImportance|0|Mat|||
+|Generate|cv.ml.RTrees.getVotes|0|void|Mat,Mat,int||
+|Generate|cv.ml.RTrees.getOOBError|0|double|||
+|Generate|cv.ml.RTrees.create|0|Ptr<RTrees>|||
+|Generate|cv.ml.RTrees.load|0|Ptr<RTrees>|String,String||
+|Generate|cv.ml.Boost.getBoostType|0|int|||
+|Generate|cv.ml.Boost.setBoostType|0|void|int||
+|Generate|cv.ml.Boost.getWeakCount|0|int|||
+|Generate|cv.ml.Boost.setWeakCount|0|void|int||
+|Generate|cv.ml.Boost.getWeightTrimRate|0|double|||
+|Generate|cv.ml.Boost.setWeightTrimRate|0|void|double||
+|Generate|cv.ml.Boost.create|0|Ptr<Boost>|||
+|Generate|cv.ml.Boost.load|0|Ptr<Boost>|String,String||
+|Generate|cv.ml.ANN_MLP.setTrainMethod|0|void|int,double,double||
+|Generate|cv.ml.ANN_MLP.getTrainMethod|0|int|||
+|Generate|cv.ml.ANN_MLP.setActivationFunction|0|void|int,double,double||
+|Generate|cv.ml.ANN_MLP.setLayerSizes|0|void|Mat||
+|Generate|cv.ml.ANN_MLP.getLayerSizes|0|cv::Mat|||
+|Generate|cv.ml.ANN_MLP.getTermCriteria|0|TermCriteria|||
+|Generate|cv.ml.ANN_MLP.setTermCriteria|0|void|TermCriteria||
+|Generate|cv.ml.ANN_MLP.getBackpropWeightScale|0|double|||
+|Generate|cv.ml.ANN_MLP.setBackpropWeightScale|0|void|double||
+|Generate|cv.ml.ANN_MLP.getBackpropMomentumScale|0|double|||
+|Generate|cv.ml.ANN_MLP.setBackpropMomentumScale|0|void|double||
+|Generate|cv.ml.ANN_MLP.getRpropDW0|0|double|||
+|Generate|cv.ml.ANN_MLP.setRpropDW0|0|void|double||
+|Generate|cv.ml.ANN_MLP.getRpropDWPlus|0|double|||
+|Generate|cv.ml.ANN_MLP.setRpropDWPlus|0|void|double||
+|Generate|cv.ml.ANN_MLP.getRpropDWMinus|0|double|||
+|Generate|cv.ml.ANN_MLP.setRpropDWMinus|0|void|double||
+|Generate|cv.ml.ANN_MLP.getRpropDWMin|0|double|||
+|Generate|cv.ml.ANN_MLP.setRpropDWMin|0|void|double||
+|Generate|cv.ml.ANN_MLP.getRpropDWMax|0|double|||
+|Generate|cv.ml.ANN_MLP.setRpropDWMax|0|void|double||
+|Generate|cv.ml.ANN_MLP.getAnnealInitialT|0|double|||
+|Generate|cv.ml.ANN_MLP.setAnnealInitialT|0|void|double||
+|Generate|cv.ml.ANN_MLP.getAnnealFinalT|0|double|||
+|Generate|cv.ml.ANN_MLP.setAnnealFinalT|0|void|double||
+|Generate|cv.ml.ANN_MLP.getAnnealCoolingRatio|0|double|||
+|Generate|cv.ml.ANN_MLP.setAnnealCoolingRatio|0|void|double||
+|Generate|cv.ml.ANN_MLP.getAnnealItePerStep|0|int|||
+|Generate|cv.ml.ANN_MLP.setAnnealItePerStep|0|void|int||
+|Generate|cv.ml.ANN_MLP.getWeights|0|Mat|int||
+|Generate|cv.ml.ANN_MLP.create|0|Ptr<ANN_MLP>|||
+|Generate|cv.ml.ANN_MLP.load|0|Ptr<ANN_MLP>|String||
+|Generate|cv.ml.LogisticRegression.getLearningRate|0|double|||
+|Generate|cv.ml.LogisticRegression.setLearningRate|0|void|double||
+|Generate|cv.ml.LogisticRegression.getIterations|0|int|||
+|Generate|cv.ml.LogisticRegression.setIterations|0|void|int||
+|Generate|cv.ml.LogisticRegression.getRegularization|0|int|||
+|Generate|cv.ml.LogisticRegression.setRegularization|0|void|int||
+|Generate|cv.ml.LogisticRegression.getTrainMethod|0|int|||
+|Generate|cv.ml.LogisticRegression.setTrainMethod|0|void|int||
+|Generate|cv.ml.LogisticRegression.getMiniBatchSize|0|int|||
+|Generate|cv.ml.LogisticRegression.setMiniBatchSize|0|void|int||
+|Generate|cv.ml.LogisticRegression.getTermCriteria|0|TermCriteria|||
+|Generate|cv.ml.LogisticRegression.setTermCriteria|0|void|TermCriteria||
+|Generate|cv.ml.LogisticRegression.predict|0|float|Mat,Mat,int||
+|Generate|cv.ml.LogisticRegression.get_learnt_thetas|0|Mat|||
+|Generate|cv.ml.LogisticRegression.create|0|Ptr<LogisticRegression>|||
+|Generate|cv.ml.LogisticRegression.load|0|Ptr<LogisticRegression>|String,String||
+|Generate|cv.ml.SVMSGD.getWeights|0|Mat|||
+|Generate|cv.ml.SVMSGD.getShift|0|float|||
+|Generate|cv.ml.SVMSGD.create|0|Ptr<SVMSGD>|||
+|Generate|cv.ml.SVMSGD.load|0|Ptr<SVMSGD>|String,String||
+|Generate|cv.ml.SVMSGD.setOptimalParameters|0|void|int,int||
+|Generate|cv.ml.SVMSGD.getSvmsgdType|0|int|||
+|Generate|cv.ml.SVMSGD.setSvmsgdType|0|void|int||
+|Generate|cv.ml.SVMSGD.getMarginType|0|int|||
+|Generate|cv.ml.SVMSGD.setMarginType|0|void|int||
+|Generate|cv.ml.SVMSGD.getMarginRegularization|0|float|||
+|Generate|cv.ml.SVMSGD.setMarginRegularization|0|void|float||
+|Generate|cv.ml.SVMSGD.getInitialStepSize|0|float|||
+|Generate|cv.ml.SVMSGD.setInitialStepSize|0|void|float||
+|Generate|cv.ml.SVMSGD.getStepDecreasingPower|0|float|||
+|Generate|cv.ml.SVMSGD.setStepDecreasingPower|0|void|float||
+|Generate|cv.ml.SVMSGD.getTermCriteria|0|TermCriteria|||
+|Generate|cv.ml.SVMSGD.setTermCriteria|0|void|cv::TermCriteria||
+|Generate|cv.groupRectangles|0|void|std::vector_Rect,std::vector_int,int,double||
+|Generate|cv.CascadeClassifier.CascadeClassifier|0||||
+|Generate|cv.CascadeClassifier.CascadeClassifier|1||String||
+|Generate|cv.CascadeClassifier.empty|0|bool|||
+|Generate|cv.CascadeClassifier.load|0|bool|String||
+|Generate|cv.CascadeClassifier.read|0|bool|FileNode||
+|Generate|cv.CascadeClassifier.detectMultiScale|0|void|Mat,std::vector_Rect,double,int,int,Size,Size||
+|Generate|cv.CascadeClassifier.detectMultiScale2|0|void|Mat,std::vector_Rect,std::vector_int,double,int,int,Size,Size||
+|Generate|cv.CascadeClassifier.detectMultiScale3|0|void|Mat,std::vector_Rect,std::vector_int,std::vector_double,double,int,int,Size,Size,bool||
+|Generate|cv.CascadeClassifier.isOldFormatCascade|0|bool|||
+|Generate|cv.CascadeClassifier.getOriginalWindowSize|0|Size|||
+|Generate|cv.CascadeClassifier.getFeatureType|0|int|||
+|Generate|cv.CascadeClassifier.convert|0|bool|String,String||
+|Generate|cv.HOGDescriptor.HOGDescriptor|0||||
+|Generate|cv.HOGDescriptor.HOGDescriptor|1||Size,Size,Size,Size,int,int,double,HOGDescriptor::HistogramNormType,double,bool,int,bool||
+|Generate|cv.HOGDescriptor.HOGDescriptor|2||String||
+|Generate|cv.HOGDescriptor.getDescriptorSize|0|size_t|||
+|Generate|cv.HOGDescriptor.checkDetectorSize|0|bool|||
+|Generate|cv.HOGDescriptor.getWinSigma|0|double|||
+|Generate|cv.HOGDescriptor.setSVMDetector|0|void|Mat||
+|Generate|cv.HOGDescriptor.load|0|bool|String,String||
+|Generate|cv.HOGDescriptor.save|0|void|String,String||
+|Generate|cv.HOGDescriptor.compute|0|void|Mat,std::vector_float,Size,Size,std::vector_Point||
+|Generate|cv.HOGDescriptor.detect|0|void|Mat,std::vector_Point,std::vector_double,double,Size,Size,std::vector_Point||
+|Generate|cv.HOGDescriptor.detectMultiScale|0|void|Mat,std::vector_Rect,std::vector_double,double,Size,Size,double,double,bool||
+|Generate|cv.HOGDescriptor.computeGradient|0|void|Mat,Mat,Mat,Size,Size||
+|Generate|cv.HOGDescriptor.getDefaultPeopleDetector|0|std::vector<float>|||
+|Generate|cv.HOGDescriptor.getDaimlerPeopleDetector|0|std::vector<float>|||
+|Generate|cv.QRCodeEncoder.Params.Params|0||||
+|Generate|cv.QRCodeEncoder.create|0|Ptr<QRCodeEncoder>|QRCodeEncoder::Params||
+|Generate|cv.QRCodeEncoder.encode|0|void|String,Mat||
+|Generate|cv.QRCodeEncoder.encodeStructuredAppend|0|void|String,vector_Mat||
+|Generate|cv.QRCodeDetector.QRCodeDetector|0||||
+|Generate|cv.QRCodeDetector.setEpsX|0|void|double||
+|Generate|cv.QRCodeDetector.setEpsY|0|void|double||
+|Generate|cv.QRCodeDetector.setUseAlignmentMarkers|0|void|bool||
+|Generate|cv.QRCodeDetector.detect|0|bool|Mat,Mat||
+|Generate|cv.QRCodeDetector.decode|0|std::string|Mat,Mat,Mat||
+|Generate|cv.QRCodeDetector.decodeCurved|0|cv::String|Mat,Mat,Mat||
+|Generate|cv.QRCodeDetector.detectAndDecode|0|std::string|Mat,Mat,Mat||
+|Generate|cv.QRCodeDetector.detectAndDecodeCurved|0|std::string|Mat,Mat,Mat||
+|Generate|cv.QRCodeDetector.detectMulti|0|bool|Mat,Mat||
+|Generate|cv.QRCodeDetector.decodeMulti|0|bool|Mat,Mat,std::vector_std::string,vector_Mat||
+|Generate|cv.QRCodeDetector.detectAndDecodeMulti|0|bool|Mat,std::vector_std::string,Mat,vector_Mat||
+|Generate|cv.aruco.Board.Board|0||vector_Mat,Dictionary,Mat||
+|Generate|cv.aruco.Board.getDictionary|0|Dictionary|||
+|Skip|cv.aruco.Board.getObjPoints|0|std::vector<std::vector<Point3f> >||rettype (std.vector<std.vector<cv.Point3f>>) is not supported|
+|Generate|cv.aruco.Board.getIds|0|std::vector<int>|||
+|Skip|cv.aruco.Board.getRightBottomCorner|0|Point3f||rettype (cv.Point3f) is not supported|
+|Generate|cv.aruco.Board.matchImagePoints|0|void|vector_Mat,Mat,Mat,Mat||
+|Generate|cv.aruco.Board.generateImage|0|void|Size,Mat,int,int||
+|Generate|cv.aruco.GridBoard.GridBoard|0||Size,float,float,Dictionary,Mat||
+|Generate|cv.aruco.GridBoard.getGridSize|0|Size|||
+|Generate|cv.aruco.GridBoard.getMarkerLength|0|float|||
+|Generate|cv.aruco.GridBoard.getMarkerSeparation|0|float|||
+|Generate|cv.aruco.CharucoBoard.CharucoBoard|0||Size,float,float,Dictionary,Mat||
+|Generate|cv.aruco.CharucoBoard.getChessboardSize|0|Size|||
+|Generate|cv.aruco.CharucoBoard.getSquareLength|0|float|||
+|Generate|cv.aruco.CharucoBoard.getMarkerLength|0|float|||
+|Skip|cv.aruco.CharucoBoard.getChessboardCorners|0|std::vector<Point3f>||rettype (std.vector<cv.Point3f>) is not supported|
+|Generate|cv.aruco.CharucoBoard.checkCharucoCornersCollinear|0|bool|Mat||
+|Generate|cv.aruco.DetectorParameters.DetectorParameters|0||||
+|Generate|cv.aruco.DetectorParameters.readDetectorParameters|0|bool|FileNode||
+|Generate|cv.aruco.DetectorParameters.writeDetectorParameters|0|bool|FileStorage,String||
+|Generate|cv.aruco.RefineParameters.RefineParameters|0||float,float,bool||
+|Generate|cv.aruco.RefineParameters.readRefineParameters|0|bool|FileNode||
+|Generate|cv.aruco.RefineParameters.writeRefineParameters|0|bool|FileStorage,String||
+|Generate|cv.aruco.ArucoDetector.ArucoDetector|0||Dictionary,DetectorParameters,RefineParameters||
+|Generate|cv.aruco.ArucoDetector.detectMarkers|0|void|Mat,vector_Mat,Mat,vector_Mat||
+|Generate|cv.aruco.ArucoDetector.refineDetectedMarkers|0|void|Mat,Board,vector_Mat,Mat,vector_Mat,Mat,Mat,Mat||
+|Generate|cv.aruco.ArucoDetector.getDictionary|0|Dictionary|||
+|Generate|cv.aruco.ArucoDetector.setDictionary|0|void|Dictionary||
+|Generate|cv.aruco.ArucoDetector.getDetectorParameters|0|DetectorParameters|||
+|Generate|cv.aruco.ArucoDetector.setDetectorParameters|0|void|DetectorParameters||
+|Generate|cv.aruco.ArucoDetector.getRefineParameters|0|RefineParameters|||
+|Generate|cv.aruco.ArucoDetector.setRefineParameters|0|void|RefineParameters||
+|Generate|cv.aruco.ArucoDetector.write|0|void|FileStorage,String||
+|Generate|cv.aruco.ArucoDetector.read|0|void|FileNode||
+|Generate|cv.aruco.drawDetectedMarkers|0|void|Mat,vector_Mat,Mat,Scalar||
+|Generate|cv.aruco.generateImageMarker|0|void|Dictionary,int,int,Mat,int||
+|Generate|cv.aruco.Dictionary.Dictionary|0||||
+|Generate|cv.aruco.Dictionary.Dictionary|1||Mat,int,int||
+|Generate|cv.aruco.Dictionary.readDictionary|0|bool|cv::FileNode||
+|Generate|cv.aruco.Dictionary.writeDictionary|0|void|FileStorage,String||
+|Generate|cv.aruco.Dictionary.identify|0|bool|Mat,int,int,double||
+|Generate|cv.aruco.Dictionary.getDistanceToId|0|int|Mat,int,bool||
+|Generate|cv.aruco.Dictionary.generateImageMarker|0|void|int,int,Mat,int||
+|Generate|cv.aruco.Dictionary.getByteListFromBits|0|Mat|Mat||
+|Generate|cv.aruco.Dictionary.getBitsFromByteList|0|Mat|Mat,int||
+|Generate|cv.aruco.getPredefinedDictionary|0|Dictionary|int||
+|Generate|cv.aruco.extendDictionary|0|Dictionary|int,int,Dictionary,int||
+|Generate|cv.aruco.CharucoDetector.CharucoDetector|0||CharucoBoard,CharucoParameters,DetectorParameters,RefineParameters||
+|Generate|cv.aruco.CharucoDetector.getBoard|0|CharucoBoard|||
+|Generate|cv.aruco.CharucoDetector.setBoard|0|void|CharucoBoard||
+|Generate|cv.aruco.CharucoDetector.getCharucoParameters|0|CharucoParameters|||
+|Generate|cv.aruco.CharucoDetector.setCharucoParameters|0|void|CharucoParameters||
+|Generate|cv.aruco.CharucoDetector.getDetectorParameters|0|DetectorParameters|||
+|Generate|cv.aruco.CharucoDetector.setDetectorParameters|0|void|DetectorParameters||
+|Generate|cv.aruco.CharucoDetector.getRefineParameters|0|RefineParameters|||
+|Generate|cv.aruco.CharucoDetector.setRefineParameters|0|void|RefineParameters||
+|Generate|cv.aruco.CharucoDetector.detectBoard|0|void|Mat,Mat,Mat,vector_Mat,Mat||
+|Generate|cv.aruco.CharucoDetector.detectDiamonds|0|void|Mat,vector_Mat,Mat,vector_Mat,vector_Mat||
+|Generate|cv.aruco.drawDetectedCornersCharuco|0|void|Mat,Mat,Mat,Scalar||
+|Generate|cv.aruco.drawDetectedDiamonds|0|void|Mat,vector_Mat,Mat,Scalar||
+|Generate|cv.FaceDetectorYN.setInputSize|0|void|Size||
+|Generate|cv.FaceDetectorYN.getInputSize|0|Size|||
+|Generate|cv.FaceDetectorYN.setScoreThreshold|0|void|float||
+|Generate|cv.FaceDetectorYN.getScoreThreshold|0|float|||
+|Generate|cv.FaceDetectorYN.setNMSThreshold|0|void|float||
+|Generate|cv.FaceDetectorYN.getNMSThreshold|0|float|||
+|Generate|cv.FaceDetectorYN.setTopK|0|void|int||
+|Generate|cv.FaceDetectorYN.getTopK|0|int|||
+|Generate|cv.FaceDetectorYN.detect|0|int|Mat,Mat||
+|Generate|cv.FaceDetectorYN.create|0|Ptr<FaceDetectorYN>|String,String,Size,float,float,int,int,int||
+|Generate|cv.FaceRecognizerSF.alignCrop|0|void|Mat,Mat,Mat||
+|Generate|cv.FaceRecognizerSF.feature|0|void|Mat,Mat||
+|Generate|cv.FaceRecognizerSF.match|0|double|Mat,Mat,int||
+|Generate|cv.FaceRecognizerSF.create|0|Ptr<FaceRecognizerSF>|String,String,int,int||
+|Generate|cv.inpaint|0|void|Mat,Mat,Mat,double,int||
+|Generate|cv.fastNlMeansDenoising|0|void|Mat,Mat,float,int,int||
+|Generate|cv.fastNlMeansDenoising|1|void|Mat,Mat,std::vector_float,int,int,int||
+|Generate|cv.fastNlMeansDenoisingColored|0|void|Mat,Mat,float,float,int,int||
+|Generate|cv.fastNlMeansDenoisingMulti|0|void|vector_Mat,Mat,int,int,float,int,int||
+|Generate|cv.fastNlMeansDenoisingMulti|1|void|vector_Mat,Mat,int,int,std::vector_float,int,int,int||
+|Generate|cv.fastNlMeansDenoisingColoredMulti|0|void|vector_Mat,Mat,int,int,float,float,int,int||
+|Generate|cv.denoise_TVL1|0|void|std::vector_Mat,Mat,double,int||
+|Generate|cv.Tonemap.process|0|void|Mat,Mat||
+|Generate|cv.Tonemap.getGamma|0|float|||
+|Generate|cv.Tonemap.setGamma|0|void|float||
+|Generate|cv.createTonemap|0|Ptr<Tonemap>|float||
+|Generate|cv.TonemapDrago.getSaturation|0|float|||
+|Generate|cv.TonemapDrago.setSaturation|0|void|float||
+|Generate|cv.TonemapDrago.getBias|0|float|||
+|Generate|cv.TonemapDrago.setBias|0|void|float||
+|Generate|cv.createTonemapDrago|0|Ptr<TonemapDrago>|float,float,float||
+|Generate|cv.TonemapReinhard.getIntensity|0|float|||
+|Generate|cv.TonemapReinhard.setIntensity|0|void|float||
+|Generate|cv.TonemapReinhard.getLightAdaptation|0|float|||
+|Generate|cv.TonemapReinhard.setLightAdaptation|0|void|float||
+|Generate|cv.TonemapReinhard.getColorAdaptation|0|float|||
+|Generate|cv.TonemapReinhard.setColorAdaptation|0|void|float||
+|Generate|cv.createTonemapReinhard|0|Ptr<TonemapReinhard>|float,float,float,float||
+|Generate|cv.TonemapMantiuk.getScale|0|float|||
+|Generate|cv.TonemapMantiuk.setScale|0|void|float||
+|Generate|cv.TonemapMantiuk.getSaturation|0|float|||
+|Generate|cv.TonemapMantiuk.setSaturation|0|void|float||
+|Generate|cv.createTonemapMantiuk|0|Ptr<TonemapMantiuk>|float,float,float||
+|Generate|cv.AlignExposures.process|0|void|vector_Mat,std::vector_Mat,Mat,Mat||
+|Generate|cv.AlignMTB.process|0|void|vector_Mat,std::vector_Mat,Mat,Mat||
+|Generate|cv.AlignMTB.process|1|void|vector_Mat,std::vector_Mat||
+|Generate|cv.AlignMTB.calculateShift|0|Point|Mat,Mat||
+|Generate|cv.AlignMTB.shiftMat|0|void|Mat,Mat,Point||
+|Generate|cv.AlignMTB.computeBitmaps|0|void|Mat,Mat,Mat||
+|Generate|cv.AlignMTB.getMaxBits|0|int|||
+|Generate|cv.AlignMTB.setMaxBits|0|void|int||
+|Generate|cv.AlignMTB.getExcludeRange|0|int|||
+|Generate|cv.AlignMTB.setExcludeRange|0|void|int||
+|Generate|cv.AlignMTB.getCut|0|bool|||
+|Generate|cv.AlignMTB.setCut|0|void|bool||
+|Generate|cv.createAlignMTB|0|Ptr<AlignMTB>|int,int,bool||
+|Generate|cv.CalibrateCRF.process|0|void|vector_Mat,Mat,Mat||
+|Generate|cv.CalibrateDebevec.getLambda|0|float|||
+|Generate|cv.CalibrateDebevec.setLambda|0|void|float||
+|Generate|cv.CalibrateDebevec.getSamples|0|int|||
+|Generate|cv.CalibrateDebevec.setSamples|0|void|int||
+|Generate|cv.CalibrateDebevec.getRandom|0|bool|||
+|Generate|cv.CalibrateDebevec.setRandom|0|void|bool||
+|Generate|cv.createCalibrateDebevec|0|Ptr<CalibrateDebevec>|int,float,bool||
+|Generate|cv.CalibrateRobertson.getMaxIter|0|int|||
+|Generate|cv.CalibrateRobertson.setMaxIter|0|void|int||
+|Generate|cv.CalibrateRobertson.getThreshold|0|float|||
+|Generate|cv.CalibrateRobertson.setThreshold|0|void|float||
+|Generate|cv.CalibrateRobertson.getRadiance|0|Mat|||
+|Generate|cv.createCalibrateRobertson|0|Ptr<CalibrateRobertson>|int,float||
+|Generate|cv.MergeExposures.process|0|void|vector_Mat,Mat,Mat,Mat||
+|Generate|cv.MergeDebevec.process|0|void|vector_Mat,Mat,Mat,Mat||
+|Generate|cv.MergeDebevec.process|1|void|vector_Mat,Mat,Mat||
+|Generate|cv.createMergeDebevec|0|Ptr<MergeDebevec>|||
+|Generate|cv.MergeMertens.process|0|void|vector_Mat,Mat,Mat,Mat||
+|Generate|cv.MergeMertens.process|1|void|vector_Mat,Mat||
+|Generate|cv.MergeMertens.getContrastWeight|0|float|||
+|Generate|cv.MergeMertens.setContrastWeight|0|void|float||
+|Generate|cv.MergeMertens.getSaturationWeight|0|float|||
+|Generate|cv.MergeMertens.setSaturationWeight|0|void|float||
+|Generate|cv.MergeMertens.getExposureWeight|0|float|||
+|Generate|cv.MergeMertens.setExposureWeight|0|void|float||
+|Generate|cv.createMergeMertens|0|Ptr<MergeMertens>|float,float,float||
+|Generate|cv.MergeRobertson.process|0|void|vector_Mat,Mat,Mat,Mat||
+|Generate|cv.MergeRobertson.process|1|void|vector_Mat,Mat,Mat||
+|Generate|cv.createMergeRobertson|0|Ptr<MergeRobertson>|||
+|Generate|cv.decolor|0|void|Mat,Mat,Mat||
+|Generate|cv.seamlessClone|0|void|Mat,Mat,Mat,Point,Mat,int||
+|Generate|cv.colorChange|0|void|Mat,Mat,Mat,float,float,float||
+|Generate|cv.illuminationChange|0|void|Mat,Mat,Mat,float,float||
+|Generate|cv.textureFlattening|0|void|Mat,Mat,Mat,float,float,int||
+|Generate|cv.edgePreservingFilter|0|void|Mat,Mat,int,float,float||
+|Generate|cv.detailEnhance|0|void|Mat,Mat,float,float||
+|Generate|cv.pencilSketch|0|void|Mat,Mat,Mat,float,float,float||
+|Generate|cv.stylization|0|void|Mat,Mat,float,float||
+|Generate|cv.Stitcher.create|0|Ptr<Stitcher>|Mode||
+|Generate|cv.Stitcher.registrationResol|0|double|||
+|Generate|cv.Stitcher.setRegistrationResol|0|void|double||
+|Generate|cv.Stitcher.seamEstimationResol|0|double|||
+|Generate|cv.Stitcher.setSeamEstimationResol|0|void|double||
+|Generate|cv.Stitcher.compositingResol|0|double|||
+|Generate|cv.Stitcher.setCompositingResol|0|void|double||
+|Generate|cv.Stitcher.panoConfidenceThresh|0|double|||
+|Generate|cv.Stitcher.setPanoConfidenceThresh|0|void|double||
+|Generate|cv.Stitcher.waveCorrection|0|bool|||
+|Generate|cv.Stitcher.setWaveCorrection|0|void|bool||
+|Generate|cv.Stitcher.interpolationFlags|0|InterpolationFlags|||
+|Generate|cv.Stitcher.setInterpolationFlags|0|void|InterpolationFlags||
+|Generate|cv.Stitcher.estimateTransform|0|Status|vector_Mat,vector_Mat||
+|Generate|cv.Stitcher.composePanorama|0|Status|Mat||
+|Generate|cv.Stitcher.composePanorama|1|Status|vector_Mat,Mat||
+|Generate|cv.Stitcher.stitch|0|Status|vector_Mat,Mat||
+|Generate|cv.Stitcher.stitch|1|Status|vector_Mat,vector_Mat,Mat||
+|Generate|cv.Stitcher.workScale|0|double|||
+|Generate|cv.detail.Blender.createDefault|0|Ptr<Blender>|int,bool||
+|Generate|cv.detail.Blender.prepare|0|void|std::vector_Point,std::vector_Size||
+|Generate|cv.detail.Blender.prepare|1|void|Rect||
+|Generate|cv.detail.Blender.feed|0|void|Mat,Mat,Point||
+|Generate|cv.detail.Blender.blend|0|void|Mat,Mat||
+|Generate|cv.detail.FeatherBlender.FeatherBlender|0||float||
+|Generate|cv.detail.FeatherBlender.sharpness|0|float|||
+|Generate|cv.detail.FeatherBlender.setSharpness|0|void|float||
+|Generate|cv.detail.FeatherBlender.prepare|0|void|Rect||
+|Generate|cv.detail.FeatherBlender.feed|0|void|Mat,Mat,Point||
+|Generate|cv.detail.FeatherBlender.blend|0|void|Mat,Mat||
+|Skip|cv.detail.FeatherBlender.createWeightMaps|0|Rect|std::vector_UMat,std::vector_Point,std::vector_UMat|arg[0] (std.vector<cv.UMat>) is not supported|
+|Generate|cv.detail.MultiBandBlender.MultiBandBlender|0||int,int,int||
+|Generate|cv.detail.MultiBandBlender.numBands|0|int|||
+|Generate|cv.detail.MultiBandBlender.setNumBands|0|void|int||
+|Generate|cv.detail.MultiBandBlender.prepare|0|void|Rect||
+|Generate|cv.detail.MultiBandBlender.feed|0|void|Mat,Mat,Point||
+|Generate|cv.detail.MultiBandBlender.blend|0|void|Mat,Mat||
+|Generate|cv.detail.normalizeUsingWeightMap|0|void|Mat,Mat||
+|Generate|cv.detail.createWeightMap|0|void|Mat,float,Mat||
+|Skip|cv.detail.createLaplacePyr|0|void|Mat,int,std::vector_UMat|arg[2] (std.vector<cv.UMat>) is not supported|
+|Skip|cv.detail.createLaplacePyrGpu|0|void|Mat,int,std::vector_UMat|arg[2] (std.vector<cv.UMat>) is not supported|
+|Skip|cv.detail.restoreImageFromLaplacePyr|0|void|std::vector_UMat|arg[0] (std.vector<cv.UMat>) is not supported|
+|Skip|cv.detail.restoreImageFromLaplacePyrGpu|0|void|std::vector_UMat|arg[0] (std.vector<cv.UMat>) is not supported|
+|Generate|cv.detail.CameraParams.K|0|Mat|||
+|Generate|cv.detail.ExposureCompensator.createDefault|0|Ptr<ExposureCompensator>|int||
+|Skip|cv.detail.ExposureCompensator.feed|0|void|std::vector_Point,std::vector_UMat,std::vector_UMat|arg[1] (std.vector<cv.UMat>) is not supported|
+|Generate|cv.detail.ExposureCompensator.apply|0|void|int,Point,Mat,Mat||
+|Generate|cv.detail.ExposureCompensator.getMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.ExposureCompensator.setMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.ExposureCompensator.setUpdateGain|0|void|bool||
+|Generate|cv.detail.ExposureCompensator.getUpdateGain|0|bool|||
+|Generate|cv.detail.NoExposureCompensator.apply|0|void|int,Point,Mat,Mat||
+|Generate|cv.detail.NoExposureCompensator.getMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.NoExposureCompensator.setMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.GainCompensator.GainCompensator|0||||
+|Generate|cv.detail.GainCompensator.GainCompensator|1||int||
+|Generate|cv.detail.GainCompensator.apply|0|void|int,Point,Mat,Mat||
+|Generate|cv.detail.GainCompensator.getMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.GainCompensator.setMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.GainCompensator.setNrFeeds|0|void|int||
+|Generate|cv.detail.GainCompensator.getNrFeeds|0|int|||
+|Generate|cv.detail.GainCompensator.setSimilarityThreshold|0|void|double||
+|Generate|cv.detail.GainCompensator.getSimilarityThreshold|0|double|||
+|Generate|cv.detail.ChannelsCompensator.ChannelsCompensator|0||int||
+|Generate|cv.detail.ChannelsCompensator.apply|0|void|int,Point,Mat,Mat||
+|Generate|cv.detail.ChannelsCompensator.getMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.ChannelsCompensator.setMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.ChannelsCompensator.setNrFeeds|0|void|int||
+|Generate|cv.detail.ChannelsCompensator.getNrFeeds|0|int|||
+|Generate|cv.detail.ChannelsCompensator.setSimilarityThreshold|0|void|double||
+|Generate|cv.detail.ChannelsCompensator.getSimilarityThreshold|0|double|||
+|Generate|cv.detail.BlocksCompensator.apply|0|void|int,Point,Mat,Mat||
+|Generate|cv.detail.BlocksCompensator.getMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.BlocksCompensator.setMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.BlocksCompensator.setNrFeeds|0|void|int||
+|Generate|cv.detail.BlocksCompensator.getNrFeeds|0|int|||
+|Generate|cv.detail.BlocksCompensator.setSimilarityThreshold|0|void|double||
+|Generate|cv.detail.BlocksCompensator.getSimilarityThreshold|0|double|||
+|Generate|cv.detail.BlocksCompensator.setBlockSize|0|void|int,int||
+|Generate|cv.detail.BlocksCompensator.setBlockSize|1|void|Size||
+|Generate|cv.detail.BlocksCompensator.getBlockSize|0|Size|||
+|Generate|cv.detail.BlocksCompensator.setNrGainsFilteringIterations|0|void|int||
+|Generate|cv.detail.BlocksCompensator.getNrGainsFilteringIterations|0|int|||
+|Generate|cv.detail.BlocksGainCompensator.BlocksGainCompensator|0||int,int||
+|Generate|cv.detail.BlocksGainCompensator.BlocksGainCompensator|1||int,int,int||
+|Generate|cv.detail.BlocksGainCompensator.apply|0|void|int,Point,Mat,Mat||
+|Generate|cv.detail.BlocksGainCompensator.getMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.BlocksGainCompensator.setMatGains|0|void|std::vector_Mat||
+|Generate|cv.detail.BlocksChannelsCompensator.BlocksChannelsCompensator|0||int,int,int||
+|Skip|cv.detail.ImageFeatures.getKeypoints|0|std::vector<KeyPoint>||rettype (std.vector<cv.KeyPoint>) is not supported|
+|Skip|cv.detail.computeImageFeatures|0|void|Ptr<Feature2D>,vector_Mat,std::vector_ImageFeatures,vector_Mat|arg[0] (Ptr<cv.Feature2D>) is not supported|
+|Skip|cv.detail.computeImageFeatures2|0|void|Ptr<Feature2D>,Mat,ImageFeatures,Mat|arg[0] (Ptr<cv.Feature2D>) is not supported|
+|Skip|cv.detail.MatchesInfo.getMatches|0|std::vector<DMatch>||rettype (std.vector<cv.DMatch>) is not supported|
+|Generate|cv.detail.MatchesInfo.getInliers|0|std::vector<uchar>|||
+|Generate|cv.detail.FeaturesMatcher.apply|0|void|ImageFeatures,ImageFeatures,MatchesInfo||
+|Skip|cv.detail.FeaturesMatcher.apply2|0|void|std::vector_ImageFeatures,std::vector_MatchesInfo,cv::UMat|arg[0] (std.vector<cv.detail.ImageFeatures>) is not supported|
+|Generate|cv.detail.FeaturesMatcher.isThreadSafe|0|bool|||
+|Generate|cv.detail.FeaturesMatcher.collectGarbage|0|void|||
+|Generate|cv.detail.BestOf2NearestMatcher.BestOf2NearestMatcher|0||bool,float,int,int,double||
+|Generate|cv.detail.BestOf2NearestMatcher.collectGarbage|0|void|||
+|Generate|cv.detail.BestOf2NearestMatcher.create|0|Ptr<BestOf2NearestMatcher>|bool,float,int,int,double||
+|Generate|cv.detail.BestOf2NearestRangeMatcher.BestOf2NearestRangeMatcher|0||int,bool,float,int,int||
+|Generate|cv.detail.AffineBestOf2NearestMatcher.AffineBestOf2NearestMatcher|0||bool,bool,float,int||
+|Skip|cv.detail.Estimator.apply|0|bool|std::vector_ImageFeatures,std::vector_MatchesInfo,std::vector_CameraParams|arg[0] (std.vector<cv.detail.ImageFeatures>) is not supported|
+|Generate|cv.detail.HomographyBasedEstimator.HomographyBasedEstimator|0||bool||
+|Generate|cv.detail.AffineBasedEstimator.AffineBasedEstimator|0||||
+|Generate|cv.detail.BundleAdjusterBase.refinementMask|0|Mat|||
+|Generate|cv.detail.BundleAdjusterBase.setRefinementMask|0|void|Mat||
+|Generate|cv.detail.BundleAdjusterBase.confThresh|0|double|||
+|Generate|cv.detail.BundleAdjusterBase.setConfThresh|0|void|double||
+|Generate|cv.detail.BundleAdjusterBase.termCriteria|0|TermCriteria|||
+|Generate|cv.detail.BundleAdjusterBase.setTermCriteria|0|void|TermCriteria||
+|Generate|cv.detail.NoBundleAdjuster.NoBundleAdjuster|0||||
+|Generate|cv.detail.BundleAdjusterReproj.BundleAdjusterReproj|0||||
+|Generate|cv.detail.BundleAdjusterRay.BundleAdjusterRay|0||||
+|Generate|cv.detail.BundleAdjusterAffine.BundleAdjusterAffine|0||||
+|Generate|cv.detail.BundleAdjusterAffinePartial.BundleAdjusterAffinePartial|0||||
+|Generate|cv.detail.waveCorrect|0|void|std::vector_Mat,WaveCorrectKind||
+|Skip|cv.detail.matchesGraphAsString|0|String|std::vector_String,std::vector_MatchesInfo,float|arg[1] (std.vector<cv.detail.MatchesInfo>) is not supported|
+|Skip|cv.detail.leaveBiggestComponent|0|std::vector<int>|std::vector_ImageFeatures,std::vector_MatchesInfo,float|arg[0] (std.vector<cv.detail.ImageFeatures>) is not supported|
+|Skip|cv.detail.SeamFinder.find|0|void|std::vector_UMat,std::vector_Point,std::vector_UMat|arg[0] (std.vector<cv.UMat>) is not supported|
+|Generate|cv.detail.SeamFinder.createDefault|0|Ptr<SeamFinder>|int||
+|Skip|cv.detail.NoSeamFinder.find|0|void|std::vector_UMat,std::vector_Point,std::vector_UMat|arg[0] (std.vector<cv.UMat>) is not supported|
+|Skip|cv.detail.PairwiseSeamFinder.find|0|void|std::vector_UMat,std::vector_Point,std::vector_UMat|arg[0] (std.vector<cv.UMat>) is not supported|
+|Skip|cv.detail.VoronoiSeamFinder.find|0|void|std::vector_UMat,std::vector_Point,std::vector_UMat|arg[0] (std.vector<cv.UMat>) is not supported|
+|Generate|cv.detail.DpSeamFinder.DpSeamFinder|0||String||
+|Generate|cv.detail.DpSeamFinder.setCostFunction|0|void|String||
+|Generate|cv.detail.GraphCutSeamFinder.GraphCutSeamFinder|0||String,float,float||
+|Skip|cv.detail.GraphCutSeamFinder.find|0|void|std::vector_UMat,std::vector_Point,std::vector_UMat|arg[0] (std.vector<cv.UMat>) is not supported|
+|Generate|cv.detail.overlapRoi|0|bool|Point,Point,Size,Size,Rect||
+|Skip|cv.detail.resultRoi|0|Rect|std::vector_Point,std::vector_UMat|arg[1] (std.vector<cv.UMat>) is not supported|
+|Generate|cv.detail.resultRoi|1|Rect|std::vector_Point,std::vector_Size||
+|Generate|cv.detail.resultRoiIntersection|0|Rect|std::vector_Point,std::vector_Size||
+|Generate|cv.detail.resultTl|0|Point|std::vector_Point||
+|Generate|cv.detail.selectRandomSubset|0|void|int,int,std::vector_int||
+|Generate|cv.detail.stitchingLogLevel|0|int|||
+|Generate|cv.detail.SphericalProjector.mapForward|0|void|float,float,float,float||
+|Generate|cv.detail.SphericalProjector.mapBackward|0|void|float,float,float,float||
+|Generate|cv.PyRotationWarper.PyRotationWarper|0||String,float||
+|Generate|cv.PyRotationWarper.PyRotationWarper|1||||
+|Skip|cv.PyRotationWarper.warpPoint|0|Point2f|Point2f,Mat,Mat|rettype (cv.Point2f) is not supported|
+|Skip|cv.PyRotationWarper.warpPointBackward|0|Point2f|Point2f,Mat,Mat|rettype (cv.Point2f) is not supported|
+|Skip|cv.PyRotationWarper.warpPointBackward|1|Point2f|Point2f,Mat,Mat|rettype (cv.Point2f) is not supported|
+|Generate|cv.PyRotationWarper.buildMaps|0|Rect|Size,Mat,Mat,Mat,Mat||
+|Generate|cv.PyRotationWarper.warp|0|Point|Mat,Mat,Mat,int,int,Mat||
+|Generate|cv.PyRotationWarper.warpBackward|0|void|Mat,Mat,Mat,int,int,Size,Mat||
+|Generate|cv.PyRotationWarper.warpRoi|0|Rect|Size,Mat,Mat||
+|Generate|cv.PyRotationWarper.getScale|0|float|||
+|Generate|cv.PyRotationWarper.setScale|0|void|float||
+|Generate|cv.BackgroundSubtractor.apply|0|void|Mat,Mat,double||
+|Generate|cv.BackgroundSubtractor.getBackgroundImage|0|void|Mat||
+|Generate|cv.BackgroundSubtractorMOG2.getHistory|0|int|||
+|Generate|cv.BackgroundSubtractorMOG2.setHistory|0|void|int||
+|Generate|cv.BackgroundSubtractorMOG2.getNMixtures|0|int|||
+|Generate|cv.BackgroundSubtractorMOG2.setNMixtures|0|void|int||
+|Generate|cv.BackgroundSubtractorMOG2.getBackgroundRatio|0|double|||
+|Generate|cv.BackgroundSubtractorMOG2.setBackgroundRatio|0|void|double||
+|Generate|cv.BackgroundSubtractorMOG2.getVarThreshold|0|double|||
+|Generate|cv.BackgroundSubtractorMOG2.setVarThreshold|0|void|double||
+|Generate|cv.BackgroundSubtractorMOG2.getVarThresholdGen|0|double|||
+|Generate|cv.BackgroundSubtractorMOG2.setVarThresholdGen|0|void|double||
+|Generate|cv.BackgroundSubtractorMOG2.getVarInit|0|double|||
+|Generate|cv.BackgroundSubtractorMOG2.setVarInit|0|void|double||
+|Generate|cv.BackgroundSubtractorMOG2.getVarMin|0|double|||
+|Generate|cv.BackgroundSubtractorMOG2.setVarMin|0|void|double||
+|Generate|cv.BackgroundSubtractorMOG2.getVarMax|0|double|||
+|Generate|cv.BackgroundSubtractorMOG2.setVarMax|0|void|double||
+|Generate|cv.BackgroundSubtractorMOG2.getComplexityReductionThreshold|0|double|||
+|Generate|cv.BackgroundSubtractorMOG2.setComplexityReductionThreshold|0|void|double||
+|Generate|cv.BackgroundSubtractorMOG2.getDetectShadows|0|bool|||
+|Generate|cv.BackgroundSubtractorMOG2.setDetectShadows|0|void|bool||
+|Generate|cv.BackgroundSubtractorMOG2.getShadowValue|0|int|||
+|Generate|cv.BackgroundSubtractorMOG2.setShadowValue|0|void|int||
+|Generate|cv.BackgroundSubtractorMOG2.getShadowThreshold|0|double|||
+|Generate|cv.BackgroundSubtractorMOG2.setShadowThreshold|0|void|double||
+|Generate|cv.BackgroundSubtractorMOG2.apply|0|void|Mat,Mat,double||
+|Generate|cv.createBackgroundSubtractorMOG2|0|Ptr<BackgroundSubtractorMOG2>|int,double,bool||
+|Generate|cv.BackgroundSubtractorKNN.getHistory|0|int|||
+|Generate|cv.BackgroundSubtractorKNN.setHistory|0|void|int||
+|Generate|cv.BackgroundSubtractorKNN.getNSamples|0|int|||
+|Generate|cv.BackgroundSubtractorKNN.setNSamples|0|void|int||
+|Generate|cv.BackgroundSubtractorKNN.getDist2Threshold|0|double|||
+|Generate|cv.BackgroundSubtractorKNN.setDist2Threshold|0|void|double||
+|Generate|cv.BackgroundSubtractorKNN.getkNNSamples|0|int|||
+|Generate|cv.BackgroundSubtractorKNN.setkNNSamples|0|void|int||
+|Generate|cv.BackgroundSubtractorKNN.getDetectShadows|0|bool|||
+|Generate|cv.BackgroundSubtractorKNN.setDetectShadows|0|void|bool||
+|Generate|cv.BackgroundSubtractorKNN.getShadowValue|0|int|||
+|Generate|cv.BackgroundSubtractorKNN.setShadowValue|0|void|int||
+|Generate|cv.BackgroundSubtractorKNN.getShadowThreshold|0|double|||
+|Generate|cv.BackgroundSubtractorKNN.setShadowThreshold|0|void|double||
+|Generate|cv.createBackgroundSubtractorKNN|0|Ptr<BackgroundSubtractorKNN>|int,double,bool||
+|Generate|cv.CamShift|0|RotatedRect|Mat,Rect,TermCriteria||
+|Generate|cv.meanShift|0|int|Mat,Rect,TermCriteria||
+|Generate|cv.buildOpticalFlowPyramid|0|int|Mat,vector_Mat,Size,int,bool,int,int,bool||
+|Generate|cv.calcOpticalFlowPyrLK|0|void|Mat,Mat,Mat,Mat,Mat,Mat,Size,int,TermCriteria,int,double||
+|Generate|cv.calcOpticalFlowFarneback|0|void|Mat,Mat,Mat,double,int,int,int,int,double,int||
+|Generate|cv.computeECC|0|double|Mat,Mat,Mat||
+|Generate|cv.findTransformECC|0|double|Mat,Mat,Mat,int,TermCriteria,Mat,int||
+|Generate|cv.findTransformECC|1|double|Mat,Mat,Mat,int,TermCriteria,Mat||
+|Generate|cv.KalmanFilter.KalmanFilter|0||||
+|Generate|cv.KalmanFilter.KalmanFilter|1||int,int,int,int||
+|Generate|cv.KalmanFilter.predict|0|Mat|Mat||
+|Generate|cv.KalmanFilter.correct|0|Mat|Mat||
+|Generate|cv.readOpticalFlow|0|Mat|String||
+|Generate|cv.writeOpticalFlow|0|bool|String,Mat||
+|Generate|cv.DenseOpticalFlow.calc|0|void|Mat,Mat,Mat||
+|Generate|cv.DenseOpticalFlow.collectGarbage|0|void|||
+|Generate|cv.SparseOpticalFlow.calc|0|void|Mat,Mat,Mat,Mat,Mat,Mat||
+|Generate|cv.FarnebackOpticalFlow.getNumLevels|0|int|||
+|Generate|cv.FarnebackOpticalFlow.setNumLevels|0|void|int||
+|Generate|cv.FarnebackOpticalFlow.getPyrScale|0|double|||
+|Generate|cv.FarnebackOpticalFlow.setPyrScale|0|void|double||
+|Generate|cv.FarnebackOpticalFlow.getFastPyramids|0|bool|||
+|Generate|cv.FarnebackOpticalFlow.setFastPyramids|0|void|bool||
+|Generate|cv.FarnebackOpticalFlow.getWinSize|0|int|||
+|Generate|cv.FarnebackOpticalFlow.setWinSize|0|void|int||
+|Generate|cv.FarnebackOpticalFlow.getNumIters|0|int|||
+|Generate|cv.FarnebackOpticalFlow.setNumIters|0|void|int||
+|Generate|cv.FarnebackOpticalFlow.getPolyN|0|int|||
+|Generate|cv.FarnebackOpticalFlow.setPolyN|0|void|int||
+|Generate|cv.FarnebackOpticalFlow.getPolySigma|0|double|||
+|Generate|cv.FarnebackOpticalFlow.setPolySigma|0|void|double||
+|Generate|cv.FarnebackOpticalFlow.getFlags|0|int|||
+|Generate|cv.FarnebackOpticalFlow.setFlags|0|void|int||
+|Generate|cv.FarnebackOpticalFlow.create|0|Ptr<FarnebackOpticalFlow>|int,double,bool,int,int,int,double,int||
+|Generate|cv.VariationalRefinement.calcUV|0|void|Mat,Mat,Mat,Mat||
+|Generate|cv.VariationalRefinement.getFixedPointIterations|0|int|||
+|Generate|cv.VariationalRefinement.setFixedPointIterations|0|void|int||
+|Generate|cv.VariationalRefinement.getSorIterations|0|int|||
+|Generate|cv.VariationalRefinement.setSorIterations|0|void|int||
+|Generate|cv.VariationalRefinement.getOmega|0|float|||
+|Generate|cv.VariationalRefinement.setOmega|0|void|float||
+|Generate|cv.VariationalRefinement.getAlpha|0|float|||
+|Generate|cv.VariationalRefinement.setAlpha|0|void|float||
+|Generate|cv.VariationalRefinement.getDelta|0|float|||
+|Generate|cv.VariationalRefinement.setDelta|0|void|float||
+|Generate|cv.VariationalRefinement.getGamma|0|float|||
+|Generate|cv.VariationalRefinement.setGamma|0|void|float||
+|Generate|cv.VariationalRefinement.create|0|Ptr<VariationalRefinement>|||
+|Generate|cv.DISOpticalFlow.getFinestScale|0|int|||
+|Generate|cv.DISOpticalFlow.setFinestScale|0|void|int||
+|Generate|cv.DISOpticalFlow.getPatchSize|0|int|||
+|Generate|cv.DISOpticalFlow.setPatchSize|0|void|int||
+|Generate|cv.DISOpticalFlow.getPatchStride|0|int|||
+|Generate|cv.DISOpticalFlow.setPatchStride|0|void|int||
+|Generate|cv.DISOpticalFlow.getGradientDescentIterations|0|int|||
+|Generate|cv.DISOpticalFlow.setGradientDescentIterations|0|void|int||
+|Generate|cv.DISOpticalFlow.getVariationalRefinementIterations|0|int|||
+|Generate|cv.DISOpticalFlow.setVariationalRefinementIterations|0|void|int||
+|Generate|cv.DISOpticalFlow.getVariationalRefinementAlpha|0|float|||
+|Generate|cv.DISOpticalFlow.setVariationalRefinementAlpha|0|void|float||
+|Generate|cv.DISOpticalFlow.getVariationalRefinementDelta|0|float|||
+|Generate|cv.DISOpticalFlow.setVariationalRefinementDelta|0|void|float||
+|Generate|cv.DISOpticalFlow.getVariationalRefinementGamma|0|float|||
+|Generate|cv.DISOpticalFlow.setVariationalRefinementGamma|0|void|float||
+|Generate|cv.DISOpticalFlow.getUseMeanNormalization|0|bool|||
+|Generate|cv.DISOpticalFlow.setUseMeanNormalization|0|void|bool||
+|Generate|cv.DISOpticalFlow.getUseSpatialPropagation|0|bool|||
+|Generate|cv.DISOpticalFlow.setUseSpatialPropagation|0|void|bool||
+|Generate|cv.DISOpticalFlow.create|0|Ptr<DISOpticalFlow>|int||
+|Generate|cv.SparsePyrLKOpticalFlow.getWinSize|0|Size|||
+|Generate|cv.SparsePyrLKOpticalFlow.setWinSize|0|void|Size||
+|Generate|cv.SparsePyrLKOpticalFlow.getMaxLevel|0|int|||
+|Generate|cv.SparsePyrLKOpticalFlow.setMaxLevel|0|void|int||
+|Generate|cv.SparsePyrLKOpticalFlow.getTermCriteria|0|TermCriteria|||
+|Generate|cv.SparsePyrLKOpticalFlow.setTermCriteria|0|void|TermCriteria||
+|Generate|cv.SparsePyrLKOpticalFlow.getFlags|0|int|||
+|Generate|cv.SparsePyrLKOpticalFlow.setFlags|0|void|int||
+|Generate|cv.SparsePyrLKOpticalFlow.getMinEigThreshold|0|double|||
+|Generate|cv.SparsePyrLKOpticalFlow.setMinEigThreshold|0|void|double||
+|Generate|cv.SparsePyrLKOpticalFlow.create|0|Ptr<SparsePyrLKOpticalFlow>|Size,int,TermCriteria,int,double||
+|Generate|cv.Tracker.init|0|void|Mat,Rect||
+|Generate|cv.Tracker.update|0|bool|Mat,Rect||
+|Generate|cv.TrackerMIL.Params.Params|0||||
+|Generate|cv.TrackerMIL.create|0|Ptr<TrackerMIL>|TrackerMIL::Params||
+|Generate|cv.TrackerGOTURN.Params.Params|0||||
+|Generate|cv.TrackerGOTURN.create|0|Ptr<TrackerGOTURN>|TrackerGOTURN::Params||
+|Generate|cv.TrackerDaSiamRPN.Params.Params|0||||
+|Generate|cv.TrackerDaSiamRPN.create|0|Ptr<TrackerDaSiamRPN>|TrackerDaSiamRPN::Params||
+|Generate|cv.TrackerDaSiamRPN.getTrackingScore|0|float|||
+|Generate|cv.TrackerNano.Params.Params|0||||
+|Generate|cv.TrackerNano.create|0|Ptr<TrackerNano>|TrackerNano::Params||
+|Generate|cv.TrackerNano.getTrackingScore|0|float|||
+|Generate|cv.VideoCapture.VideoCapture|0||||
+|Generate|cv.VideoCapture.VideoCapture|1||String,int||
+|Generate|cv.VideoCapture.VideoCapture|2||String,int,std::vector_int||
+|Generate|cv.VideoCapture.VideoCapture|3||int,int||
+|Generate|cv.VideoCapture.VideoCapture|4||int,int,std::vector_int||
+|Generate|cv.VideoCapture.open|0|bool|String,int||
+|Generate|cv.VideoCapture.open|1|bool|String,int,std::vector_int||
+|Generate|cv.VideoCapture.open|2|bool|int,int||
+|Generate|cv.VideoCapture.open|3|bool|int,int,std::vector_int||
+|Generate|cv.VideoCapture.isOpened|0|bool|||
+|Generate|cv.VideoCapture.release|0|void|||
+|Generate|cv.VideoCapture.grab|0|bool|||
+|Generate|cv.VideoCapture.retrieve|0|bool|Mat,int||
+|Generate|cv.VideoCapture.read|0|bool|Mat||
+|Generate|cv.VideoCapture.set|0|bool|int,double||
+|Generate|cv.VideoCapture.get|0|double|int||
+|Generate|cv.VideoCapture.getBackendName|0|String|||
+|Generate|cv.VideoCapture.setExceptionMode|0|void|bool||
+|Generate|cv.VideoCapture.getExceptionMode|0|bool|||
+|Skip|cv.VideoCapture.waitAny|0|bool|std::vector_VideoCapture,std::vector_int,int64|arg[0] (std.vector<cv.VideoCapture>) is not supported|
+|Generate|cv.VideoWriter.VideoWriter|0||||
+|Generate|cv.VideoWriter.VideoWriter|1||String,int,double,Size,bool||
+|Generate|cv.VideoWriter.VideoWriter|2||String,int,int,double,Size,bool||
+|Generate|cv.VideoWriter.VideoWriter|3||String,int,double,Size,std::vector_int||
+|Generate|cv.VideoWriter.VideoWriter|4||String,int,int,double,Size,std::vector_int||
+|Generate|cv.VideoWriter.open|0|bool|String,int,double,Size,bool||
+|Generate|cv.VideoWriter.open|1|bool|String,int,int,double,Size,bool||
+|Generate|cv.VideoWriter.open|2|bool|String,int,double,Size,std::vector_int||
+|Generate|cv.VideoWriter.open|3|bool|String,int,int,double,Size,std::vector_int||
+|Generate|cv.VideoWriter.isOpened|0|bool|||
+|Generate|cv.VideoWriter.release|0|void|||
+|Generate|cv.VideoWriter.write|0|void|Mat||
+|Generate|cv.VideoWriter.set|0|bool|int,double||
+|Generate|cv.VideoWriter.get|0|double|int||
+|Generate|cv.VideoWriter.fourcc|0|int|char,char,char,char||
+|Generate|cv.VideoWriter.getBackendName|0|String|||
