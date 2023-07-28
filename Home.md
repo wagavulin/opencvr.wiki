@@ -8,7 +8,7 @@
   * Ubuntu: `sudo apt install libopencv-dev`
   * Mac: `brew install opencv`。これを書いている時点では4.7.0_2
   * ソースコードからビルドしたもの: CMakeオプション`-DOPENCV_GENERATE_PKGCONFIG=YES`を指定したもの
-* Python: 3.9以上
+* Python: 3.11以上
   * バインディングコードの生成ツールがPythonのため必要
 * Ruby: 3系。`rbenv install 3.1.3`
 * Numo::NArray: `gem install numo-narray`
@@ -87,7 +87,7 @@ img = CV2::imread("input.jpg", CV2::IMREAD_COLOR)
   * `cv::Size`, `cv::Point`, `cv::Rect`などは`Array`になる。 
     * 例えば`cv::Size`は数値2つを持つ`Array`、`cv::Rect`は数値4つを持つ`Array`。
 
-OpenCVのAPIは[公式サイト](http://d.hatena.ne.jp/keyword/API) を参照。Ruby版はPython版とほぼ同じ。例えば以下の`cv::clipLine()`は、C++では3つの引数`imgSize`, `pt1`, `pt2`を受け取り`bool`を返すが、`pt1`, `pt2`は非const参照で出力にも使われる。そのためPython/Rubyでは戻り値が3つになる。
+OpenCVのAPIは公式サイトを参照。Ruby版はPython版とほぼ同じ。例えば以下の`cv::clipLine()`は、C++では3つの引数`imgSize`, `pt1`, `pt2`を受け取り`bool`を返すが、`pt1`, `pt2`は非const参照で出力にも使われる。そのためPython/Rubyでは戻り値が3つになる。
 
 ![api-sample1](https://user-images.githubusercontent.com/12276122/227715848-446d9ba4-25e2-4bd3-b785-9a9e626f8900.png)
 
@@ -101,36 +101,20 @@ OpenCVのAPIは[公式サイト](http://d.hatena.ne.jp/keyword/API) を参照。
 
 ### 未対応ヘッダ
 
-一部ヘッダは正しくバインディングコードを生成できずビルドエラーになるため除外している。除外するファイルは`dev-tools/gen-headers-txt.rb`内の`$unsupported_headers`に記載されている。
-
-### 引数・戻り値型
-
-引数・戻り値の型によっても対応していないものがあるため、現状では対応可能なものを`gen2rb.py`内で明示的にリストアップしている。対応している引数型は`supported_argtypes`、戻り値型`is_supported_rettype()`関数にある。
-
-### その他
-
-上記以外にもいくつかの理由でサポートされない機能がある。すべてを列挙はできないが、以下のものは未サポート。
-
-* 関数オブジェクト（ファンクタ）
-* 一部オーバーロードメソッド
-* 必須引数が10個以上あるメソッド
+CUDA関連は未対応のためヘッダパス中に`cuda`が含まれているものは除外している。
 
 ### 対応状況
 
-メソッドが対応しているかどうかは`gen2rb.py`実行時に出力される`autogen/support-status.csv`にある。カラムの意味は以下。
+以下は未対応
 
-* サポートしているか (True or False)
-* メソッド名
-* 引数の型
-* サポートされていない場合の理由
-* 宣言されているヘッダファイル名
+* 公開メンバ変数
+* CUDA関連機能
+* いくつかのクラス
 
-```
-True,cv::watershed,"Mat,Mat",,imgproc.hpp
-False,cv::wrapperEMD,"Mat,Mat,int,Mat,Ptr<float>,Mat",input argument type is not supported: lowerBound Ptr<float>,imgproc.hpp
-```
-
+メソッドが対応しているかどうかは`gen2rb.py`実行時に出力される`autogen/log-support-status.csv`にある。
 なお、ここでの判定はあくまで引数・戻り値の型が対応可能でバインディングコードを生成していることを意味しているだけで、実際にどうさせて確認しているわけではない。
+
+また、OpenCV-4.7.0での対応状況は[Wiki](https://github.com/wagavulin/opencvr/wiki/Supported-functions)に記載している。
 
 # やりたいこと
 
